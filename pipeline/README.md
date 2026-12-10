@@ -33,13 +33,29 @@ Note for the cost section: Claude Code adds its own context (an Agent SDK preamb
 account email; about 1,000 input tokens, measured 2026-12-10), so its token counts are higher than a bare API call.
 `input_tokens` in the run log is the uncached part only: total input = `input_tokens + cache_read_tokens + cache_write_tokens`.
 Report which backend each number comes from. Cost at scale uses Anthropic list prices
-(`costs/pricing.yaml`); OpenRouter's own price may differ slightly, so say which one you used.
+(`costs/pricing.yaml`). On 2026-12-10 OpenRouter's per-token prices for Opus/Sonnet/Haiku 5.5 matched those list
+prices (openrouter.ai/api/v1/models); re-check before the final report and say which one you used.
+
+## OpenRouter backend
+
+```bash
+python -m pipeline.run_morning --date 2026-12-10 --profile all --backend openrouter --model claude-sonnet-5-5
+```
+
+- Needs `OPENROUTER_API_KEY=` in your `.env` (exactly that name). Leo shares the key privately.
+- `--model` takes the same names as Claude Code (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`). They map
+  to OpenRouter slugs, which use a dot: `anthropic/claude-opus-5.5` (checked on openrouter.ai/api/v1/models, 2026-12-10).
+  A full slug containing `/` is passed through as is. Web-search variants (`:online`) are refused.
+- No tools or plugins are sent, so the model only sees our prompt and no Claude Code context is added. These are the
+  clean token counts for the cost section. `cost_usd` is what OpenRouter billed (`cost_source: openrouter_billed`).
+- Retries twice on 429/5xx, then fails with the HTTP status and OpenRouter's error message. The key is never printed.
 
 ## Checking the brief step (`brief/check.py`)
 
 ```bash
 python -m pipeline.brief.check          # offline, no AI call: context filtering, injection escaping, JSON/schema routing
 python -m pipeline.brief.check --live   # + one real call on the fixture (fictional tickers); output goes to a temp folder
+python -m pipeline.brief.check --live --backend openrouter --model claude-haiku-5-5   # same, via OpenRouter
 ```
 
 The fixture in `brief/fixtures/mini/` is hand-made (fictional companies, made-up numbers). It exists so the brief

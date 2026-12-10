@@ -107,3 +107,10 @@ class RunLog(TypedDict):
     context: NotRequired[dict]              # sources sent / dropped / truncated / ignored as after as_of
     num_turns: NotRequired[int]             # claude_code only
     model_usage: NotRequired[dict]          # claude_code only: per-model tokens and cost from Claude Code
+    cost_source: NotRequired[Literal["claude_code_list_price_estimate", "openrouter_billed"]]
+    finish_reason: NotRequired[str | None]
+    # openrouter only (issue #21):
+    model_slug: NotRequired[str]            # e.g. "anthropic/claude-opus-5.5"
+    provider: NotRequired[str | None]       # host that served the call
+    reasoning_tokens: NotRequired[int]
+    generation_id: NotRequired[str | None]
