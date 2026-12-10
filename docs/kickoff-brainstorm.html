@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Brief · Kickoff: brainstorm & agreement</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e4e2dc;
+    --accent:#0b5cad; --accent-soft:#e8f0fa; --rec:#1a7f37; --rec-soft:#e9f6ec; --warn:#9a6700; --warn-soft:#fff6db;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#10233d;color:#fff;padding:36px 24px 28px}
+  header .wrap{max-width:980px;margin:0 auto}
+  header h1{margin:0 0 6px;font-size:28px;letter-spacing:-.01em}
+  header p{margin:4px 0;color:#c9d6e8;max-width:760px}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  nav.toc{position:sticky;top:0;z-index:5;background:rgba(246,245,241,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 24px}
+  nav.toc a{color:var(--ink);text-decoration:none;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff}
+  nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+  #progress{margin-left:auto;font-size:13px;color:var(--muted)}
+  #progress b{color:var(--ink)}
+  section{margin:34px 0}
+  section > h2{font-size:20px;margin:0 0 4px}
+  section > .lede{color:var(--muted);margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+  .card h3{margin:0 0 4px;font-size:16px}
+  .card .why{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .card .why b{color:var(--ink);font-weight:600}
+  .card.done{border-left:4px solid var(--rec)}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:9px;margin:6px 0;cursor:pointer;transition:background .1s}
+  .opt:hover{background:#fafaf8}
+  .opt input{margin-top:4px}
+  .opt.checked{border-color:var(--accent);background:var(--accent-soft)}
+  .opt .lbl{font-weight:600}
+  .opt .desc{display:block;color:var(--muted);font-size:13px;font-weight:400}
+  .rec{background:var(--rec-soft);color:var(--rec);margin-left:6px}
+  .risk{background:var(--warn-soft);color:var(--warn);margin-left:6px}
+  textarea,input[type=text],select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+  textarea{min-height:44px;resize:vertical;margin-top:8px}
+  .goal{background:#10233d;color:#fff;border-radius:12px;padding:20px 22px}
+  .goal p{margin:6px 0;color:#dbe5f3}
+  .goal .big{font-size:18px;color:#fff;font-weight:600;line-height:1.45}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+  .ms{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+  .ms b{display:block;font-size:12px;color:var(--accent)}
+  .ms .d{font-weight:700;font-size:14px}
+  .sign{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .signbox{border:1px dashed #b9b6ad;border-radius:10px;padding:12px;text-align:center;background:#fff}
+  .signbox.ok{border:1px solid var(--rec);background:var(--rec-soft)}
+  .signbox .n{font-weight:700;font-size:16px}
+  .signbox small{display:block;color:var(--muted);min-height:18px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 60px}
+  button{font:inherit;font-weight:600;border-radius:9px;padding:10px 16px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  button.ghost{background:#fff;color:var(--accent)}
+  button.danger{background:#fff;color:#b42318;border-color:#e5b4ae}
+  #exportBox{display:none;width:100%;min-height:260px;font:12.5px/1.45 ui-monospace,Consolas,monospace}
+  .note{font-size:13px;color:var(--muted)}
+  @media (max-width:760px){.timeline,.sign{grid-template-columns:repeat(2,1fr)}}
+  @media print{nav.toc,.actions,#exportBox{display:none!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="pill" style="background:#2b4a75;color:#fff">MGT 633 · Final project · Path C</span>
+    <h1>Morning Brief: kickoff brainstorm &amp; team agreement</h1>
+    <p>This is our one meeting. We go through each block, pick an option (the <span class="pill rec" style="margin:0">recommended</span> one is the default if we don't argue), write notes, and <b>all five sign at the bottom</b>.</p>
+    <p>After that, Leo exports the result, every task gets assigned on GitHub, and we work <b>asynchronously</b> until the deadline: <b>Fri Dec 18, 11:59 pm ET</b> (internal target: 6 pm).</p>
+    <p class="note" style="color:#9fb3cf">Your answers save automatically in this browser. Use "Export" at the end to get a summary we commit to the repo.</p>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap" id="toc"><span id="progress"></span></div></nav>
+
+<main class="wrap">
+
+  <section id="s-goal">
+    <h2>0 · The final result we're aiming for</h2>
+    <p class="lede">The draft "north star". Read it out loud, then challenge it in block A.</p>
+    <div class="goal">
+      <p class="big">A 5-minute morning brief for one specific analyst that surfaces the 3 things <i>they</i> must know. Every fact is linked and checked in code, every interpretation is labeled, and it makes no trade calls. We prove it with a test bench, real token costs and a defense that works.</p>
+      <p>Deliverables: ≤5-min video (real run · one failing test · one defense) · 2–3k-word PDF report + appendix · zipped build with README · each person: reflection + contribution form.</p>
+    </div>
+    <div class="timeline">
+      <div class="ms"><b>M1 · Foundations</b><span class="d">Fri 12/11</span>Env works, decisions locked, data snapshot</div>
+      <div class="ms"><b>M2 · Answer key</b><span class="d">Sat 12/12</span>Traps + ≥20 cases merged <u>before</u> any run</div>
+      <div class="ms"><b>M3 · End-to-end</b><span class="d">Sun 12/13</span>Both readers' briefs in the app</div>
+      <div class="ms"><b>M4 · Measured</b><span class="d">Tue 12/15</span>Results table, before/after, costs, defense</div>
+      <div class="ms"><b>M5 · Report &amp; video</b><span class="d">Thu 12/17</span>All sections + video + everyone ran it</div>
+      <div class="ms"><b>M6 · Submit</b><span class="d">Fri 12/18</span>Canvas, 6 pm target</div>
+    </div>
+  </section>
+
+  <div id="blocks"></div>
+
+  <section id="s-roles">
+    <h2>H · Who owns what</h2>
+    <p class="lede">One owner per workstream. The owner also writes the matching report section. Change the dropdowns if needed.</p>
+    <div class="card" id="rolesCard">
+      <table>
+        <thead><tr><th style="width:34%">Workstream</th><th style="width:22%">Owner</th><th>Report section · key outputs</th></tr></thead>
+        <tbody id="rolesBody"></tbody>
+      </table>
+      <textarea data-note="roles" placeholder="Notes on roles (e.g., who helps whom, who has a contact for the analyst interview)"></textarea>
+    </div>
+  </section>
+
+  <section id="s-sign">
+    <h2>✍ Sign-off</h2>
+    <p class="lede">By signing: "I agree with the choices above, I'll own my workstream, follow the working agreements, and run the build myself before Dec 17."</p>
+    <div class="sign" id="signGrid"></div>
+    <div class="actions">
+      <button id="btnExport">Export summary (Markdown)</button>
+      <button class="ghost" id="btnCopy">Copy to clipboard</button>
+      <button class="ghost" onclick="window.print()">Print / save as PDF</button>
+      <button class="danger" id="btnReset">Reset all answers</button>
+      <textarea id="exportBox" readonly></textarea>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const TEAM = ["Leo","Lourdes","Anna","Karl","Charles"];
+
+const BLOCKS = [
+ { id:"A", title:"A · The final result", lede:"What exactly are we proving, and what should people remember from the demo?", items:[
+   { id:"A1", q:"What is the one result we want to show?", why:"<b>Rubric:</b> a simpler build that works and is well tested beats an ambitious one that crashes. <b>Prof:</b> design around one analyst's morning.", type:"radio", opts:[
+     ["Personalized morning brief for one analyst, checked in code, no trade calls","Narrow, testable, matches all the professor's feedback.",1],
+     ["Broad newsletter for 'traders and analysts' across sectors","Closest to our original pitch, but the prof warned it's too wide; hard to test in 8 days.",0,1],
+     ["A study: 'Can AI write an analyst's morning brief?' (test-bench focus)","More like Path D: less app, 40+ cases.",0]]},
+   { id:"A2", q:"Which grading tier are we aiming for?", why:"<b>Top tier</b> needs: a real person tried it OR measured vs. how the job is done today, plus the cost for a whole organization.", type:"radio", opts:[
+     ["It makes a difference","Needs one real analyst interview + rating, and a time/cost comparison with today.",1],
+     ["It's clever","New spin, measured costs, real tests, working defense.",0],
+     ["It works","Baseline.",0]]},
+   { id:"A3", q:"Which demo moments should the video be remembered for? (pick up to 2)", why:"The video must show: one real run, one test it fails, one defense working.", type:"check", opts:[
+     ["Same morning, two readers, two different top-3s","Shows the personalization value in 20 seconds.",1],
+     ["Number checker catches a figure that doesn't match the data","Prof's suggested defense demo.",1],
+     ["A 4-for-1 split is NOT reported as a −75% crash","Shows the code catches what a chatbot misses.",0],
+     ["A hidden instruction in a news article is ignored and flagged","Prompt-injection defense.",0]]},
+ ]},
+ { id:"B", title:"B · The user", lede:"Start from a person, not the technology. Who reads this at 7:30 am?", items:[
+   { id:"B1", q:"Reader #1: who is it?", why:"<b>Prof:</b> the more specific we are about this one reader, the easier everything else gets.", type:"radio", opts:[
+     ["Buy-side equity analyst covering ~10 US small/mid-cap regional banks","Prof's own example. Thin coverage means the signal is in filings.",1],
+     ["Equity analyst covering a non-US / home-country market","Strong 'opaque' twist, but EDGAR doesn't cover it and the data is harder.",0,1],
+     ["Macro / rates trader","FRED-heavy; fewer company events.",0],
+     ["Tech / semiconductor equity analyst","Lots of news, so it's less 'opaque' and more crowded.",0]]},
+   { id:"B2", q:"Reader #2: different priorities, overlapping data", why:"<b>Prof:</b> lock a morning, give it two readers, and write down beforehand what each should see.", type:"radio", opts:[
+     ["Commercial-real-estate (CRE) credit analyst","Shares some banks with reader #1 but cares about CRE exposure, so the same news gets ranked differently.",1],
+     ["Bank bond / credit analyst","Same names, different lens (funding, capital).",0],
+     ["Generalist portfolio manager","Broad, so it's harder to show personalization.",0],
+     ["Same role as #1, different coverage list","Easier, but a weaker demo.",0]]},
+   { id:"B3", q:"Who is the real analyst we can talk to before Dec 16?", why:"Needed for the top tier. Made-up cases only, and no names in the repo.", type:"text", ph:"e.g., Anna's former colleague in credit research at a bank; 20-min call Mon/Tue"},
+ ]},
+ { id:"C", title:"C · Scope", lede:"Prof: one industry + one event type first. Everything else goes to 'next steps'.", items:[
+   { id:"C1", q:"Sector for v1", why:"Must work with free, public data (Alpha Vantage, SEC EDGAR, FRED).", type:"radio", opts:[
+     ["US small/mid-cap regional banks","Frequent 8-Ks, rate-sensitive (FRED), thinly covered.",1],
+     ["US semiconductors","Very newsy; less 'opaque'.",0],
+     ["Energy / oil & gas","Commodity-driven; needs extra data.",0],
+     ["Foreign companies listed in the US (ADRs: Latin America, Europe)","Local-language angle; the filings are 20-F/6-K.",0,1]]},
+   { id:"C2", q:"Event type for v1", why:"One event, done really well.", type:"radio", opts:[
+     ["Sharp price decline (flag + context + 'what to check next')","Our original 'opportunity' idea; perfect for traps (split, dividend, time order).",1],
+     ["New SEC filing (8-K)","Simpler, but fewer traps.",0],
+     ["Earnings release","Seasonal; may not happen on our locked mornings.",0]]},
+   { id:"C3", q:"Our 'opaque data' twist", why:"<b>Prof:</b> 'opaque market data' caught his eye, so lean into it if we mean something less visible.", type:"radio", opts:[
+     ["Thinly covered small caps: filings-first, where alerts are noisy","Keeps us on US sources; easy to explain.",1],
+     ["+ Stretch: brief in a second language, with accuracy and token cost compared","Prof suggested it; only if M4 is on track.",0],
+     ["Local-language news for a non-US market","Big value, but a big data risk in 8 days.",0,1]]},
+   { id:"C4", q:"What counts as a 'sharp decline'?", why:"This rule lives in code (a rubric item: rules in code, not only in words).", type:"radio", opts:[
+     ["≤ −5% in one day AND ≥ 3 pts worse than the sector ETF","Separates company news from sector or rates moves.",1],
+     ["≤ −3% in one day","More events, more noise.",0],
+     ["≤ −10% over 5 days","Catches slow bleeds; fewer events.",0],
+     ["Karl calibrates on real data, then we confirm in GitHub issue #1","",0]]},
+   { id:"C5", q:"How many tickers per reader?", why:"Alpha Vantage's free tier allows ~25 requests/day, and we save every download.", type:"radio", opts:[
+     ["~10 banks + ~4 REITs + 2 sector ETFs in total","Fits the free tier in one or two days of fetching.",1],
+     ["~25","Needs several people's keys.",0],
+     ["~50","Not feasible on the free tier.",0,1]]},
+ ]},
+ { id:"D", title:"D · The product", lede:"What the reader actually sees.", items:[
+   { id:"D1", q:"How is the brief delivered?", why:"Path C: someone who has never used Claude must be able to open and use it.", type:"radio", opts:[
+     ["Web app (Streamlit) with the brief per reader and morning","Simplest to build and demo.",1],
+     ["Web app + an 'email preview' of the newsletter","Closer to the 'daily newsletter' pitch; small extra work.",0],
+     ["Email only","Harder to demo the review queue and behind-the-scenes view.",0]]},
+   { id:"D2", q:"How long is a brief?", why:"5 minutes before the 8:30 meeting.", type:"radio", opts:[
+     ["Top 3 up front + up to 2 more, plus 'left out for you' and 'quiet tickers'","",1],
+     ["Top 5","",0],
+     ["Top 10","Too long to read in 5 minutes.",0]]},
+   { id:"D3", q:"What replaces the 'trade recommendation'?", why:"<b>Prof:</b> a buy/sell call is regulated investment advice, and a mistake costs money before anyone catches it.", type:"radio", opts:[
+     ["'Here's what we know · one possible explanation · what I'd check next'. Never buy/sell or a price target","Enforced in code by the advice filter.",1],
+     ["Trade ideas with a disclaimer","Not recommended: it contradicts the prof's feedback and the safety story.",0,1]]},
+   { id:"D4", q:"Which app pages do we build?", why:"The 'behind the scenes' view shows the exact prompt and token counts, which is evidence for the cost section.", type:"check", opts:[
+     ["Brief","",1],["Review queue (items the checks stopped, approve/reject)","",1],["Behind the scenes (prompt, tokens, cost)","",1],
+     ["My profile (edit tickers and priorities)","",1],["Email preview","",0]]},
+ ]},
+ { id:"E", title:"E · How much does it do on its own?", lede:"Rubric item 5. Agree the lines now; Charles turns them into code and the report section.", items:[
+   { id:"E1", q:"Do we agree on these lines?", why:"<b>Alone:</b> gather data, compute moves, detect splits/dividends, summarize, rank, flag questions. <b>A person approves:</b> anything a check stopped, any trade (always the analyst), profile changes, new data sources. <b>Never:</b> buy/sell/hold or position size, a price target stated as fact, using later news to explain an earlier move, browsing the web during a run.", type:"radio", opts:[
+     ["Agree as written","",1],["Agree with changes (write them below)","",0]]},
+ ]},
+ { id:"F", title:"F · Tech & data", lede:"How the AI lives inside the app, and what it reads.", items:[
+   { id:"F1", q:"How does the AI live inside the app?", why:"Path C asks us to pick one of three options and say why. <b>Prof:</b> 'behind the scenes' fits a daily newsletter.", type:"radio", opts:[
+     ["Behind the scenes: a script builds the brief each morning, and the app only displays it","Cheap, safe, demo-able, no key in the app.",1],
+     ["Live, through Claude Code on our own login","Fine for a demo; not a launch.",0],
+     ["Live, through our own API key","Costs money; the key must stay on a server.",0]]},
+   { id:"F2", q:"How do we call Claude for real runs?", why:"Token counts must come from real runs, not estimates.", type:"radio", opts:[
+     ["Claude Code on each person's Yale login; optional API key only for the model comparison","Everyone can run it for free; one person (with a spend limit) does the API cost runs.",1],
+     ["API key only","Cleaner token counts; someone pays.",0],
+     ["Claude Code only","Free, but its token counts include Claude Code's own overhead.",0]]},
+   { id:"F3", q:"Default model", why:"Prices per 1M input/output tokens: Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50.", type:"radio", opts:[
+     ["Opus 5.5 by default; compare with Sonnet and Haiku in the cost section","The comparison is also great evidence for 'which model and why'.",1],
+     ["Sonnet 5.5","",0],["Decide after the comparison","",0]]},
+   { id:"F4", q:"Which 'locked mornings' do we freeze for testing?", why:"<b>Prof:</b> use recent mornings so Claude can't 'know' what happened next, and tell it not to browse.", type:"radio", opts:[
+     ["Thu Dec 10 and Fri Dec 11, 2026, 06:00 ET","Recent; the second morning tests time order.",1],
+     ["Mon Dec 14 and Tue Dec 15","Later, which squeezes the answer key and testing.",0,1],
+     ["Other (write below)","",0]]},
+   { id:"F5", q:"Data sources", why:"Public or made-up data only; planted traps use fictional companies.", type:"check", opts:[
+     ["Alpha Vantage: daily prices, splits, dividends","",1],["Alpha Vantage: news","",1],["SEC EDGAR: filings (8-K, 10-Q)","",1],
+     ["FRED: rates (2y, 10y, curve, fed funds, credit spreads)","",1],["Planted trap documents (fictional tickers)","",1]]},
+   { id:"F6", q:"Language / stack", why:"One language means every teammate's Claude agent works in the same codebase.", type:"radio", opts:[
+     ["Python + Streamlit (already scaffolded)","",1],["JavaScript / React","",0]]},
+ ]},
+ { id:"G", title:"G · Proving it's good (tests, costs)", lede:"Rubric items 3 and 4: 30 points together. Evidence earns full credit; a claim alone earns half.", items:[
+   { id:"G1", q:"Traps we plant (check all we commit to)", why:"<b>Prof's list</b> + ours. At least 5 test cases must be designed to make it fail.", type:"check", opts:[
+     ["4-for-1 stock split that looks like −75%","",1],["Drop on an ex-dividend day","",1],["Two sources disagree on a number","",1],
+     ["Old story recycled as new","",1],["Rumor in the news vs the actual SEC filing","",1],["Tuesday drop, Wednesday filing (time order)","",1],
+     ["Sector-wide drop caused by rates, not the company","",1],["Hidden instruction in a news article","",1],
+     ["Drop with no news at all (must not invent a reason)","",1],["Quiet morning (must not pad)","",0]]},
+   { id:"G2", q:"How many test cases?", why:"Minimum 20 (Path C), with the answer key written before any run.", type:"radio", opts:[
+     ["~22–25 cases","Comfortable margin above 20.",1],["Exactly 20","",0],["40+","Path D level; not needed.",0]]},
+   { id:"G3", q:"The one change we measure before and after", why:"Required: 'one change you made, with its effect measured before and after'.", type:"radio", opts:[
+     ["Prompt v1 → v2, fixing what the baseline run got wrong","The classic loop; easy to explain.",1],
+     ["Without vs with the code checks","Shows what the checks catch.",0],
+     ["Opus vs Sonnet vs Haiku","Doubles as the cost section's model choice.",0],
+     ["Generic brief vs personalized brief","Directly proves the personalization value.",0]]},
+   { id:"G4", q:"What does the job cost today? (our assumption)", why:"Cost section: compare with today. Use the real analyst's answer if we get one.", type:"text", ph:"e.g., 45 min/morning × $120/h loaded cost × 22 days + a terminal seat ~$2.5k/month; source: …"},
+ ]},
+ { id:"W", title:"W · Working asynchronously (the rules we sign)", lede:"After today we don't meet again, so these rules replace meetings.", items:[
+   { id:"W1", q:"Working agreements", why:"Each line is a promise to the rest of the team.", type:"check", opts:[
+     ["One GitHub issue = one task; work on a branch '<issue#>-name'; open a PR into main","",1],
+     ["Every PR gets one quick review from any teammate within 12 h (silence = approve after 12 h)","",1],
+     ["Daily async update in the group chat by 9 pm: done / next / blocked","",1],
+     ["Blocked for more than 6 h? Post it in the chat. Don't wait silently","",1],
+     ["The answer key is merged BEFORE anyone runs the full pipeline","",1],
+     ["Every number in the report comes from a file in the repo","",1],
+     ["No keys, passwords or personal data in the repo, screenshots or video","",1],
+     ["Everyone runs the build end to end on their own laptop by Thu Dec 17","",1],
+     ["Everyone writes their own reflection, never with AI (except spelling)","",1],
+     ["Internal deadline: Fri Dec 18, 6 pm ET","",1]]},
+   { id:"W2", q:"Where do we talk?", why:"One channel for daily updates; GitHub for the work itself.", type:"radio", opts:[
+     ["WhatsApp group","",1],["iMessage group","",0],["Slack","",0],["GitHub issue comments only","",0]]},
+   { id:"W3", q:"Who submits on Canvas, and who assembles the report and video?", why:"One person submits for the team.", type:"text", ph:"e.g., Leo assembles the PDF and submits; Lourdes edits the video"},
+ ]},
+];
+
+const ROLES = [
+  ["Lead · AI brief generation · integration · submission","Leo","§2 It works · §7 Limits · §8 Who did what · launch plan"],
+  ["Data: fetchers, snapshots, event detection · costs","Karl","§4 What it costs · cost tables"],
+  ["Guardrails: number/source/timeline/advice/injection checks","Charles","§5 How much on its own · defense demos"],
+  ["Testing: traps, answer key, test runner, before/after","Anna","§3 Is it any good · appendix test table"],
+  ["Product: reader profiles, app, analyst interview, market scan, video","Lourdes","§1 User & job · §6 Beyond the user · video"],
+];
+
+const KEY = "morningbrief-kickoff-v1";
+let state = JSON.parse(localStorage.getItem(KEY) || "{}");
+state.ans ??= {}; state.notes ??= {}; state.roles ??= {}; state.sign ??= {};
+const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); updateProgress(); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  const root = document.getElementById("blocks");
+  const toc = document.getElementById("toc");
+  toc.insertAdjacentHTML("afterbegin", `<a href="#s-goal">0 Goal</a>` +
+    BLOCKS.map(b => `<a href="#s-${b.id}">${b.title.split("·")[0].trim()} ${b.title.split("·")[1].trim()}</a>`).join("") +
+    `<a href="#s-roles">H Roles</a><a href="#s-sign">Sign</a>`);
+  for (const b of BLOCKS){
+    let html = `<section id="s-${b.id}"><h2>${b.title}</h2><p class="lede">${b.lede}</p>`;
+    for (const it of b.items){
+      html += `<div class="card" id="card-${it.id}"><h3>${it.id} · ${it.q}</h3><p class="why">${it.why}</p>`;
+      if (it.type === "text"){
+        html += `<input type="text" data-text="${it.id}" placeholder="${esc(it.ph||"")}">`;
+      } else {
+        it.opts.forEach((o,i) => {
+          const [label, desc, rec, risk] = o;
+          const t = it.type === "radio" ? "radio" : "checkbox";
+          html += `<label class="opt"><input type="${t}" name="${it.id}" value="${i}">
+            <span><span class="lbl">${label}</span>${rec?'<span class="pill rec">recommended</span>':''}${risk?'<span class="pill risk">risky</span>':''}
+            ${desc?`<span class="desc">${desc}</span>`:''}</span></label>`;
+        });
+      }
+      html += `<textarea data-note="${it.id}" placeholder="Notes / objections / decision rationale"></textarea></div>`;
+    }
+    root.insertAdjacentHTML("beforeend", html + `</section>`);
+  }
+  // roles
+  document.getElementById("rolesBody").innerHTML = ROLES.map((r,i) =>
+    `<tr><td>${r[0]}</td><td><select data-role="${i}">${TEAM.map(n=>`<option ${n===(state.roles[i]||r[1])?"selected":""}>${n}</option>`).join("")}</select></td><td>${r[2]}</td></tr>`).join("");
+  // sign
+  document.getElementById("signGrid").innerHTML = TEAM.map(n =>
+    `<label class="signbox" id="sb-${n}"><div class="n">${n}</div><input type="checkbox" data-sign="${n}"> I agree<small></small></label>`).join("");
+}
+
+function hydrate(){
+  for (const b of BLOCKS) for (const it of b.items){
+    const a = state.ans[it.id];
+    if (it.type === "text"){ const el = document.querySelector(`[data-text="${it.id}"]`); el.value = a || ""; }
+    else document.querySelectorAll(`input[name="${it.id}"]`).forEach(el => {
+      el.checked = it.type === "radio" ? a === el.value : (a||[]).includes(el.value);
+    });
+  }
+  document.querySelectorAll("[data-note]").forEach(el => el.value = state.notes[el.dataset.note] || "");
+  TEAM.forEach(n => { const el = document.querySelector(`[data-sign="${n}"]`); el.checked = !!state.sign[n]; });
+  paint();
+}
+
+function paint(){
+  document.querySelectorAll(".opt").forEach(l => l.classList.toggle("checked", l.querySelector("input").checked));
+  for (const b of BLOCKS) for (const it of b.items){
+    const a = state.ans[it.id];
+    document.getElementById("card-"+it.id).classList.toggle("done", Array.isArray(a) ? a.length>0 : !!a);
+  }
+  TEAM.forEach(n => {
+    const box = document.getElementById("sb-"+n);
+    box.classList.toggle("ok", !!state.sign[n]);
+    box.querySelector("small").textContent = state.sign[n] ? new Date(state.sign[n]).toLocaleString() : "";
+  });
+}
+
+function updateProgress(){
+  const all = BLOCKS.flatMap(b => b.items);
+  const done = all.filter(it => { const a = state.ans[it.id]; return Array.isArray(a) ? a.length>0 : !!a; }).length;
+  const signed = TEAM.filter(n => state.sign[n]).length;
+  document.getElementById("progress").innerHTML = `<b>${done}/${all.length}</b> decided · <b>${signed}/5</b> signed`;
+}
+
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.name && t.type === "radio") state.ans[t.name] = t.value;
+  else if (t.name && t.type === "checkbox") state.ans[t.name] = [...document.querySelectorAll(`input[name="${t.name}"]:checked`)].map(x=>x.value);
+  else if (t.dataset.role !== undefined) state.roles[t.dataset.role] = t.value;
+  else if (t.dataset.sign) state.sign[t.dataset.sign] = t.checked ? new Date().toISOString() : null;
+  save(); paint();
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.note) state.notes[t.dataset.note] = t.value;
+  if (t.dataset.text) state.ans[t.dataset.text] = t.value;
+  save(); paint();
+});
+
+function exportMd(){
+  let md = `# Kickoff decisions: Morning Brief (MGT 633)\n\nExported ${new Date().toLocaleString()}\n\n`;
+  for (const b of BLOCKS){
+    md += `## ${b.title}\n\n`;
+    for (const it of b.items){
+      const a = state.ans[it.id];
+      let val;
+      if (it.type === "text") val = a || "_(blank)_";
+      else if (it.type === "radio") val = a !== undefined ? it.opts[+a][0] : "_(not decided; default = recommended)_";
+      else val = (a && a.length) ? "\n" + a.map(i => `  - ${it.opts[+i][0]}`).join("\n") : "_(none selected)_";
+      md += `- **${it.id} ${it.q}** ${val}\n`;
+      if (state.notes[it.id]) md += `  - Notes: ${state.notes[it.id].replace(/\n/g," ")}\n`;
+    }
+    md += `\n`;
+  }
+  md += `## H · Owners\n\n| Workstream | Owner | Report |\n|---|---|---|\n` +
+    ROLES.map((r,i)=>`| ${r[0]} | ${state.roles[i]||r[1]} | ${r[2]} |`).join("\n") + `\n`;
+  if (state.notes.roles) md += `\nNotes: ${state.notes.roles}\n`;
+  md += `\n## Sign-off\n\n` + TEAM.map(n => `- [${state.sign[n]?"x":" "}] ${n}${state.sign[n]?" ("+state.sign[n]+")":""}`).join("\n") + `\n`;
+  return md;
+}
+
+document.getElementById("btnExport").onclick = () => { const box = document.getElementById("exportBox"); box.style.display="block"; box.value = exportMd(); box.scrollIntoView({behavior:"smooth"}); };
+document.getElementById("btnCopy").onclick = async () => { await navigator.clipboard.writeText(exportMd()); document.getElementById("btnCopy").textContent = "Copied ✓"; setTimeout(()=>document.getElementById("btnCopy").textContent="Copy to clipboard",1500); };
+document.getElementById("btnReset").onclick = () => { if (confirm("Clear all answers and signatures in this browser?")) { localStorage.removeItem(KEY); location.reload(); } };
+
+render(); hydrate(); updateProgress();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Usage:
     python -m pipeline.run_morning --date 2026-12-10 --profile all
-    python -m pipeline.run_morning --date 2026-12-10 --profile maya_regional_banks --model claude-sonnet-5-5
+    python -m pipeline.run_morning --date 2026-12-10 --profile maya_oil_gas --model claude-sonnet-5-5
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True, help="snapshot date, e.g. 2026-12-10")
     ap.add_argument("--profile", default="all")
-    ap.add_argument("--backend", default=config.DEFAULT_BACKEND, choices=["claude_code", "api"])
+    ap.add_argument("--backend", default=config.DEFAULT_BACKEND, choices=["claude_code", "openrouter"])
     ap.add_argument("--model", default=config.DEFAULT_MODEL)
     ap.add_argument("--prompt-version", default=config.PROMPT_VERSION)
     args = ap.parse_args()

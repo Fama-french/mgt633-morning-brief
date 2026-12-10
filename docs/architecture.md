@@ -20,7 +20,7 @@ python -m pipeline.run_morning --date 2026-12-10 --profile all [--backend claude
 ## Contract 1: the snapshot (`data/snapshots/<YYYY-MM-DD>/`)
 
 ```
-manifest.json            {"as_of": "2026-12-10T06:00:00-05:00", "universe": [...], "benchmarks": ["KRE", ...],
+manifest.json            {"as_of": "2026-12-10T06:00:00-05:00", "universe": [...], "benchmarks": ["XOP", ...],
                           "fetched_at": "...", "fetched_by": "<first name>", "notes": "..."}
 prices/<TICKER>.json     daily OHLCV, only bars dated before as_of (raw Alpha Vantage JSON, trimmed)
 corporate_actions/<TICKER>.json   {"splits": [{"date", "ratio"}], "dividends": [{"ex_date", "amount"}]}
@@ -32,7 +32,7 @@ planted/                 trap documents (same formats), fictional tickers, "plan
 `sources.jsonl` line:
 ```json
 {"source_id": "edgar:0001234567-26-000123", "type": "filing|news|price|macro|planted",
- "tickers": ["HVBC"], "published_at": "2026-12-09T17:45:00-05:00", "url": "https://...",
+ "tickers": ["PRRX"], "published_at": "2026-12-09T17:45:00-05:00", "url": "https://...",
  "title": "8-K Item 2.02 ...", "text": "...", "planted": false, "origin": "edgar|alpha_vantage|fred|team"}
 ```
 Rule: **no source with `published_at` > `as_of` may exist in a snapshot.**
@@ -40,9 +40,9 @@ Rule: **no source with `published_at` > `as_of` may exist in a snapshot.**
 ## Contract 2: events (`runs/<date>/events.json`)
 
 ```json
-{"event_id": "drop:HVBC:2026-12-09", "ticker": "HVBC", "type": "price_decline", "date": "2026-12-09",
- "close": 24.10, "prev_close": 27.33, "pct_change": -11.8, "benchmark": "KRE", "benchmark_pct": -0.6,
- "relative_pct": -11.2, "volume_ratio": 3.1, "adjustments": [], "explain_cutoff": "2026-12-09T16:00:00-05:00"}
+{"event_id": "drop:PRRX:2026-12-09", "ticker": "PRRX", "type": "price_decline", "date": "2026-12-09",
+ "close": 8.42, "prev_close": 9.61, "pct_change": -12.4, "benchmark": "XOP", "benchmark_pct": -1.1,
+ "relative_pct": -11.3, "volume_ratio": 4.0, "adjustments": [], "explain_cutoff": "2026-12-09T16:00:00-05:00"}
 ```
 `adjustments` lists any split or ex-dividend on that date. A split-only "drop" is **not** emitted as an event.
 `explain_cutoff` is the latest time a source may be published and still be used to explain the event.
@@ -50,10 +50,10 @@ Rule: **no source with `published_at` > `as_of` may exist in a snapshot.**
 ## Contract 3: the brief (`pipeline/brief/brief_schema.json`)
 
 ```json
-{"profile_id": "maya_regional_banks", "as_of": "...", "items": [
-  {"rank": 1, "event_id": "drop:HVBC:2026-12-09", "headline": "...", "why_it_matters": "...",
-   "facts": [{"text": "...", "source_ids": ["price:HVBC"],
-              "figures": [{"label": "close", "value": 24.10, "unit": "USD", "source_id": "price:HVBC", "field": "close@2026-12-09"}]}],
+{"profile_id": "maya_oil_gas", "as_of": "...", "items": [
+  {"rank": 1, "event_id": "drop:PRRX:2026-12-09", "headline": "...", "why_it_matters": "...",
+   "facts": [{"text": "...", "source_ids": ["price:PRRX"],
+              "figures": [{"label": "close", "value": 8.42, "unit": "USD", "source_id": "price:PRRX", "field": "close@2026-12-09"}]}],
    "interpretation": {"text": "One possible explanation...", "source_ids": ["news:..."], "confidence": "low|medium|high"},
    "check_next": ["..."]}],
  "left_out": [{"source_id": "...", "reason": "..."}],
@@ -69,7 +69,7 @@ and `"status": "published|needs_review"`. Top level: `"summary": {"published": n
 ## Contract 5: run log (`runs/<date>/<profile>/run_log.json`, also appended to `costs/logs/runs.jsonl`)
 
 ```json
-{"run_id": "...", "date": "...", "profile_id": "...", "backend": "claude_code|api", "model": "claude-opus-5-5",
+{"run_id": "...", "date": "...", "profile_id": "...", "backend": "claude_code|openrouter", "model": "claude-opus-5-5",
  "prompt_version": "v1", "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0, "cache_write_tokens": 0,
  "cost_usd": 0.0, "duration_s": 0.0, "prompt_path": "runs/.../prompt.txt"}
 ```

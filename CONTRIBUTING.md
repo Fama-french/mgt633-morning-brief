@@ -17,8 +17,8 @@
    git push -u origin 12-number-checker
    ```
 5. **Open a pull request** into `main`: `gh pr create --fill`, and put `Closes #12` in the description.
-6. **Ask one teammate to review** (anyone; a quick look is fine). Merge with "Squash and merge" once approved.
-7. Comment on the issue if you're blocked. Don't wait silently — the deadline is tight.
+6. **Merge** with "Squash and merge" once it runs. A teammate's review is welcome but not required (we agreed to work async).
+7. Blocked? Say so in the **WhatsApp group** and comment on the issue. The internal deadline is **Fri Dec 18, 6 pm ET**.
 
 ## Conventions
 

@@ -1,9 +1,9 @@
-"""Morning Brief: Streamlit app (reads runs/ and profiles/ only; no AI runs here). Owner: Lodes.
+"""Morning Brief: Streamlit app (reads runs/ and profiles/ only; no AI runs here). Owner: Lourdes.
 
     streamlit run app/app.py
 
-v0 starter: Brief page + Behind the scenes. TODO (Lodes): My profile page, Review queue with approve/reject,
-styling (facts vs interpretation must look different), source links that open the original.
+v0 starter. Signed pages (D9): Brief (with a "Needs review" section), Behind the scenes, My profile.
+TODO (Lourdes): My profile page, Approve/Reject buttons in Needs review, styling (facts vs interpretation must look different), source links that open the original.
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ dates = sorted([p.name for p in RUNS.iterdir() if p.is_dir()], reverse=True)
 date = st.sidebar.selectbox("Morning", dates)
 profiles = sorted([p.name for p in (RUNS / date).iterdir() if p.is_dir()])
 profile = st.sidebar.selectbox("Reader", profiles)
-page = st.sidebar.radio("Page", ["Brief", "Review queue", "Behind the scenes"])
+page = st.sidebar.radio("Page", ["Brief", "Behind the scenes", "My profile"])
 
 run_dir = RUNS / date / profile
 verified = json.loads((run_dir / "verified.json").read_text(encoding="utf-8"))
@@ -43,18 +43,19 @@ if page == "Brief":
             for c in item["check_next"]:
                 st.markdown(f"- {c}")
         st.divider()
+    queue = [i for i in verified.get("items", []) if i.get("status") == "needs_review"]
+    with st.expander(f"Needs review ({len(queue)}): stopped by a check, a person decides"):
+        for item in queue:
+            st.markdown(f"**{item['headline']}**")
+            for c in item.get("checks", []):
+                if not c["passed"]:
+                    st.error(f"{c['check']}: {c['detail']}")
     with st.expander(f"Left out for you ({len(verified.get('left_out', []))})"):
         for lo in verified.get("left_out", []):
             st.write(f"`{lo['source_id']}`: {lo['reason']}")
 
-elif page == "Review queue":
-    queue = [i for i in verified.get("items", []) if i.get("status") == "needs_review"]
-    st.write(f"{len(queue)} item(s) need a person's review.")
-    for item in queue:
-        st.subheader(item["headline"])
-        for c in item.get("checks", []):
-            if not c["passed"]:
-                st.error(f"{c['check']}: {c['detail']}")
+elif page == "My profile":
+    st.info("TODO (Lourdes): edit profiles/<reader>.yaml here (tickers, priorities, thresholds).")
 
 else:  # Behind the scenes
     log_path = run_dir / "run_log.json"

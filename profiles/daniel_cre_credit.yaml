@@ -1,22 +1,22 @@
-# DRAFT: tickers to be confirmed in issue "Lock sector, readers and locked mornings"
+# Tickers to be filled in issue #1
 profile_id: daniel_cre_credit
 name: Daniel
 role: >
-  Credit analyst covering commercial-real-estate (CRE) lenders and office/retail REITs. Reads bank news
-  only through the lens of CRE exposure and funding costs.
+  Credit analyst covering commercial-real-estate (CRE) lenders and office/retail REITs. Cares about default and
+  refinancing risk, not about equity upside.
 morning: >
-  Same 7:15–8:25 ET window; leads a short credit call at 8:30. Cares about anything that changes
-  default risk or refinancing risk on CRE loans.
+  Same 7:15–8:25 ET window; leads a short credit call at 8:30.
 universe:
-  tickers: [TICKER3, TICKER5, TICKER7, REIT1, REIT2, REIT3, REIT4]   # TODO: overlap with Maya on some banks
-  benchmarks: [KRE, XLRE]
+  tickers: [CRE1, CRE2, CRE3, CRE4]   # TODO (#1). Tip: include one Texas/Houston-heavy office REIT or lender, so an
+                                      # oil shock matters to Daniel too and the two briefs overlap
+  benchmarks: [XLRE]
 priorities:
-  - Charge-offs, non-accruals or reserve builds tied to CRE/office loans
-  - Price drop in a CRE-heavy lender or REIT
-  - Moves in 10y yield and credit-sensitive rates (refinancing risk)
-  - Regulatory or rating-agency actions on CRE lenders
+  - Sharp price drop in a covered CRE lender or REIT
+  - Charge-offs, non-accruals, impairments or reserve builds tied to CRE/office loans (8-K, 10-Q)
+  - Moves in the 10y yield and credit spreads (refinancing risk)
+  - Energy-region stress only where it hits office occupancy or CRE loans
 ignore:
-  - Bank news with no CRE angle (e.g., a buyback, a deposit-product launch)
+  - Oil & gas company news with no CRE angle
   - Equity-only commentary such as analyst price targets
 indicators: [DGS10, BAMLC0A0CM, FEDFUNDS]
 thresholds:

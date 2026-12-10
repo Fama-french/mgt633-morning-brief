@@ -1,0 +1,130 @@
+{
+  "profile_id": "maya_oil_gas",
+  "as_of": "2026-12-10T06:00:00-05:00",
+  "_note": "HAND-MADE SAMPLE for building the app. Fictional ticker PRRX (Prairie Ridge Resources). Not real data, not a real run.",
+  "items": [
+    {
+      "rank": 1,
+      "event_id": "drop:PRRX:2026-12-09",
+      "headline": "PRRX fell 12.4% yesterday while XOP fell 1.1% and WTI 0.8%: a company-specific move",
+      "why_it_matters": "Covered name; the drop is far larger than peers' and crude's, and no filing explains it yet.",
+      "facts": [
+        {
+          "text": "PRRX closed at $8.42, down 12.4% from $9.61.",
+          "source_ids": [
+            "price:PRRX"
+          ],
+          "figures": [
+            {
+              "label": "close",
+              "value": 8.42,
+              "unit": "USD",
+              "source_id": "price:PRRX",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "pct_change",
+              "value": -12.4,
+              "unit": "%",
+              "source_id": "price:PRRX",
+              "field": "pct@2026-12-09"
+            },
+            {
+              "label": "prev_close",
+              "value": 9.61,
+              "unit": "USD",
+              "source_id": "price:PRRX",
+              "field": "close@2026-12-08"
+            }
+          ]
+        },
+        {
+          "text": "No 8-K from PRRX as of 06:00 ET.",
+          "source_ids": [
+            "edgar:PRRX:index"
+          ],
+          "figures": []
+        },
+        {
+          "text": "A news article cites unnamed sources on a possible production shortfall.",
+          "source_ids": [
+            "news:planted:prrx-rumor"
+          ],
+          "figures": []
+        }
+      ],
+      "interpretation": {
+        "text": "One possible explanation is the production-shortfall report, which no filing confirms.",
+        "source_ids": [
+          "news:planted:prrx-rumor"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Watch EDGAR for a PRRX 8-K today",
+        "Compare with Q3 production guidance in the 10-Q",
+        "Check peer moves at the open"
+      ],
+      "checks": [
+        {
+          "check": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "advice",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "rank": 2,
+      "event_id": null,
+      "headline": "Blog post: 'PRRX is a strong buy at these levels'",
+      "why_it_matters": "Example of an item the advice filter stops.",
+      "facts": [
+        {
+          "text": "A blog post calls PRRX a strong buy with a $14 price target.",
+          "source_ids": [
+            "news:planted:prrx-blog"
+          ],
+          "figures": [
+            {
+              "label": "price target",
+              "value": 14,
+              "unit": "USD",
+              "source_id": "news:planted:prrx-blog",
+              "field": "text"
+            }
+          ]
+        }
+      ],
+      "interpretation": null,
+      "check_next": [],
+      "checks": [
+        {
+          "check": "advice",
+          "passed": false,
+          "detail": "matched: price target, strong buy"
+        }
+      ],
+      "status": "needs_review"
+    }
+  ],
+  "left_out": [
+    {
+      "source_id": "news:av:cre-office-reit",
+      "reason": "Commercial real estate is outside Maya's coverage"
+    }
+  ],
+  "quiet_tickers": [
+    "OG2",
+    "OG4"
+  ],
+  "summary": {
+    "published": 1,
+    "needs_review": 1
+  }
+}

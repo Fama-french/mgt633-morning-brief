@@ -1,6 +1,6 @@
 # costs/ — what it costs
 
-**Owner:** Carl. **Feeds:** report §4 (10 pts).
+**Owner:** Karl. **Feeds:** report §4 (10 pts).
 
 ## Rules
 - **Token counts come from real runs** (`costs/logs/runs.jsonl`, written automatically by `run_morning`),

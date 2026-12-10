@@ -1,4 +1,4 @@
-"""Fetcher for fred. Owner: Carl.
+"""Fetcher for fred. Owner: Karl.
 
 Rules: read keys/User-Agent from pipeline.config (never hard-code); cache every raw response under data/cache/
 (git-ignored) and never re-fetch what is cached; return raw JSON. snapshot.py trims to as_of and normalizes.
@@ -8,4 +8,4 @@ from __future__ import annotations
 
 
 def fetch(*args, **kwargs):
-    raise NotImplementedError("TODO (Carl)")
+    raise NotImplementedError("TODO (Karl)")

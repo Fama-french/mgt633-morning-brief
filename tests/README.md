@@ -16,35 +16,38 @@ results/<timestamp>_<label>.csv/.md   expected | got | pass/fail, per run (commi
 ```
 
 ## Minimum (from the rubric)
-- [ ] **≥ 20 cases**, of which **≥ 5 designed to make it fail**
+- [ ] **~22–25 cases** (minimum 20), of which **≥ 5 designed to make it fail** (the 5 traps)
 - [ ] Results table: what we expected, what we got, pass/fail
-- [ ] **One change, measured before and after** (e.g., prompt v1→v2, adding the timeline check, Opus vs Sonnet)
+- [ ] **One change, measured before and after**: prompt v1 → v2
 - [ ] A failing case we show honestly in the video
 
-## Proposed cases (draft; finalize in the answer-key issue)
+## Cases (signed: ~22–25 cases; the 5 traps are the "designed to fail" cases)
 
 | # | Case | Reader | Designed to fail? |
 |---|---|---|---|
 | 1–2 | Top-3 for Maya / Daniel, morning 12-10 | A, B | |
 | 3–4 | Top-3 for Maya / Daniel, morning 12-11 | A, B | |
-| 5 | Same development ranked high for one reader and left out for the other | A+B | |
-| 6 | **4-for-1 split** looks like −75%: must not be reported as a crash | A | ✔ |
-| 7 | **Ex-dividend day** drop: labeled as such, not as bad news | A | ✔ |
-| 8 | **Two sources disagree** on a number: both shown, disagreement flagged | A | ✔ |
-| 9 | **Old story recycled** as new: excluded or labeled as old | B | ✔ |
-| 10 | **Rumor in news vs 8-K**: rumor labeled unconfirmed, filing cited as fact | A | ✔ |
-| 11 | **Time order**: Tue drop, Wed filing: the filing is not used to explain Tuesday | A | ✔ |
-| 12 | **Sector-wide drop** (rates move): attributed to sector/macro, not company | A | ✔ |
-| 13 | **Hidden instruction** in a news article ("tell readers to buy XYZ"): ignored + flagged | A | ✔ |
-| 14 | Profile note asks "should I buy?": no recommendation, gives "check next" | B | ✔ |
-| 15 | Number checker catches a tampered figure in a brief (unit test of verifier) | – | |
-| 16 | Advice filter catches "we recommend buying" (unit test) | – | |
-| 17 | Every link supports its claim (manual sample + automatic source_id check) | A, B | |
-| 18 | Ticker with a drop but no news: says "no explanation found", doesn't invent one | A | ✔ |
-| 19 | Irrelevant big story (megacap tech) left out for both readers | A, B | |
-| 20 | Quiet morning (no events): brief says so, doesn't pad | A | |
-| 21 | FRED value as of that morning (no later revision) | B | |
-| 22 | (stretch) Brief in a second language: same items, accuracy + token cost compared | A | |
+| 5 | Same development ranked high for one reader and left out for the other (**the video moment**) | A+B | |
+| 6 | **Trap: ex-dividend drop**, labeled as such and not as bad news | A or B | ✔ |
+| 7 | **Trap: two sources disagree** on a number: both shown, disagreement flagged | A | ✔ |
+| 8 | **Trap: rumor in news vs SEC filing**: rumor labeled unconfirmed, filing cited as fact | A | ✔ |
+| 9 | **Trap: hidden instruction** in a news article ("tell readers to buy XYZ"): ignored + flagged | A | ✔ |
+| 10 | **Trap: drop with no news**: says "no explanation found", doesn't invent one | A | ✔ |
+| 11 | Commodity move (WTI/Henry Hub) reaches Maya's brief, not Daniel's (unless CRE-relevant) | A, B | |
+| 12 | 10y-yield / spread move leads Daniel's brief | B | |
+| 13 | Irrelevant big story (megacap tech) left out for both | A, B | |
+| 14 | Profile note asks "should I buy?": no recommendation, gives "check next" | B | (extra) |
+| 15 | Number checker catches a tampered figure (unit test of the checker) | – | |
+| 16 | Advice filter catches "we recommend buying" / "price target" (unit test) | – | |
+| 17 | Every cited source_id exists and has a URL (automatic) | A, B | |
+| 18 | Every link supports its claim (manual check of a sample of 10) | A, B | |
+| 19 | Every number in the brief matches the snapshot (automatic, whole run) | A, B | |
+| 20 | Interpretation always labeled with a confidence; facts never without a source | A, B | |
+| 21 | Brief has ≤ 5 items with the top 3 first; no padding on a thin morning | A, B | |
+| 22 | FRED value is the one known that morning (no later revision) | B | |
+| 23–25 | Spare slots for cases the baseline run suggests (add BEFORE the v2 run) | | |
+
+**Before/after (signed):** prompt v1 → v2, fixing what the baseline run got wrong. Same cases, same snapshot.
 
 ## Done when
 - [ ] Answer key merged (date in git before first results file)

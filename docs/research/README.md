@@ -1,4 +1,4 @@
-# docs/research/: the user and the market (Owner: Lodes)
+# docs/research/: the user and the market (Owner: Lourdes)
 
 - `analyst-interviews.md`: notes from conversations with real analysts (no names or employer details; made-up
   cases only if they test the app). Questions: How long is your morning scan? What do you check first? What do you

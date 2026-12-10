@@ -20,12 +20,12 @@ Source: *MGT 633 Final project – assignment.docx* + professor's reply to our i
 
 | # | Item | Pts | Minimum evidence | Owner |
 |---|---|---|---|---|
-| 1 | User, job & what's new | 15 | Real person/problem; what exists (Bloomberg, Yahoo, Seeking Alpha, ChatGPT/Perplexity); how we differ | Lodes |
+| 1 | User, job & what's new | 15 | Real person/problem; what exists (Bloomberg, Yahoo, Seeking Alpha, ChatGPT/Perplexity); how we differ | Lourdes |
 | 2 | It works | 20 | One real run start→finish on a realistic case (video + `runs/`) | Leo |
 | 3 | Is it any good? | 20 | **≥20 cases, answer key written first, ≥5 designed to fail**; results table expected/got/pass; **one change measured before & after** | Anna |
-| 4 | What it costs | 10 | **Real token counts**; cost per use; **cost per correct answer**; cost at 100 and 10,000 uses/month; vs. today's cost; model choice & why | Carl |
+| 4 | What it costs | 10 | **Real token counts**; cost per use; **cost per correct answer**; cost at 100 and 10,000 uses/month; vs. today's cost; model choice & why | Karl |
 | 5 | How much on its own? | 10 | Alone / approve / never; rules in code vs words; **≥1 defense shown working** | Charles |
-| 6 | Beyond the user | 5 | Who gains/loses: analysts, junior staff, small firms, other countries, languages; debate motion stance | Lodes |
+| 6 | Beyond the user | 5 | Who gains/loses: analysts, junior staff, small firms, other countries, languages; debate motion stance | Lourdes |
 | 7 | Limits & next steps | (in 10 for report) | What doesn't work; next month's build | Leo |
 | – | Video & report quality | 10 | Clear, honest, numbers match the build | All |
 
@@ -33,7 +33,8 @@ Source: *MGT 633 Final project – assignment.docx* + professor's reply to our i
 
 ## Tiers
 - *It works*: baseline. *It's clever*: new spin, measured costs, real tests, working defense.
-- **It makes a difference**: a real person tried it, or measured vs how the job is done today, plus cost for a whole org. → Target this: analyst interview + rating, time-saved comparison, org-level cost.
+- **It makes a difference**: a real person tried it, or measured vs how the job is done today, plus cost for a whole org.
+- **Our signed target: "It works"**, plus Charles's analyst friend trying it as a cheap bonus.
 
 ## Professor's feedback → where we handle it
 

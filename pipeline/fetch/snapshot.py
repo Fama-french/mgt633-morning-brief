@@ -1,4 +1,4 @@
-"""Build, check and load a frozen snapshot (Contract 1). Owner: Carl.
+"""Build, check and load a frozen snapshot (Contract 1). Owner: Karl.
 
     python -m pipeline.fetch.snapshot --date 2026-12-10 --build    # uses fetchers + cache (needs .env keys)
     python -m pipeline.fetch.snapshot --date 2026-12-10 --check    # validates an existing snapshot
@@ -31,13 +31,13 @@ def load_snapshot(date: str) -> dict:
 def check_snapshot(date: str) -> list[str]:
     """Return a list of problems: sources after as_of, missing URL/source_id, duplicate ids,
     planted sources without planted=true, price bars after as_of."""
-    raise NotImplementedError("TODO (Carl)")
+    raise NotImplementedError("TODO (Karl)")
 
 
 def build_snapshot(date: str, as_of: str) -> None:
     """Call fetch.alpha_vantage / edgar / fred (cached), trim to as_of, normalize to sources.jsonl,
     merge planted/ documents, write manifest.json."""
-    raise NotImplementedError("TODO (Carl)")
+    raise NotImplementedError("TODO (Karl)")
 
 
 if __name__ == "__main__":

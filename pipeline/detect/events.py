@@ -1,4 +1,4 @@
-"""Detect sharp price declines in code, BEFORE the AI sees anything (Contract 2). Owner: Carl.
+"""Detect sharp price declines in code, BEFORE the AI sees anything (Contract 2). Owner: Karl.
 
 Rules (decision D8, thresholds per profile in profiles/*.yaml):
   - daily % change <= daily_drop_pct  AND  (change - benchmark change) <= relative_to_benchmark_pct
@@ -12,4 +12,4 @@ from __future__ import annotations
 
 def detect_events(snapshot: dict, daily_drop_pct: float = -5.0, relative_pct: float = -3.0) -> list[dict]:
     """Return a list of Event dicts (pipeline/schemas.py) for the last trading day in the snapshot."""
-    raise NotImplementedError("TODO (Carl)")
+    raise NotImplementedError("TODO (Karl)")

@@ -3,21 +3,22 @@
 **MGT 633 Advanced Topics in Business & Society — Final Project ("Put AI to Work")**
 Path **C** (a real app, outside the Claude window). Due **Friday Dec 18, 2026, 11:59 pm ET**.
 
-Team: Leo · Lodes · Anna · Carl · Charles
+Team: Leo · Lourdes · Anna · Karl · Charles
 
 ---
 
 ## What we are building (one paragraph)
 
-Every morning, an analyst covering **US small/mid-cap regional banks** has ~5 minutes before the
-8:30 meeting to answer: *"What happened overnight that I need to know about my names?"*
-Morning Brief reads a frozen snapshot of public data (prices from Alpha Vantage, filings from
-SEC EDGAR, rates from FRED, news), detects **sharp price declines** in code, and has Claude write
-a **personalized brief**: the top developments *for this reader*, each with **facts (linked to the
-source) kept separate from interpretation**, and **"what I'd check next"** instead of a trade call.
-Every number is re-checked in code against the data we pulled; anything that fails a check goes to
-a **"needs review"** queue instead of the brief.
+Every morning, an analyst has ~5 minutes before the 8:30 meeting to answer: *"What happened overnight
+that I need to know?"* Morning Brief builds a personalized brief for two readers: **Maya, an oil & gas
+commodity analyst** (crude, natural gas, ~10 thinly covered small-cap producers), and **Daniel, a CRE credit
+analyst**. It reads a frozen snapshot of public data (Alpha Vantage prices and news, SEC EDGAR filings,
+FRED rates) and detects **sharp price declines** in code. Claude then writes each reader's brief: the top developments
+*for that reader*, with **facts (linked to the source) kept separate from interpretation**, and **"what I'd
+check next"** instead of a trade call. Every number is re-checked in code; anything that fails a check goes to
+**"needs review"** instead of the brief. **Same morning, two readers, two different top-3s.**
 
+Decisions were signed at kickoff: [docs/kickoff-decisions.md](docs/kickoff-decisions.md).
 Read [docs/vision.md](docs/vision.md) first — it describes the reader, the final product and what "great" looks like.
 
 ## How the pieces fit
@@ -67,7 +68,7 @@ streamlit run app/app.py
 ```
 
 The AI step uses **Claude Code on your own Yale login** by default (`claude` must be installed and
-logged in). See [pipeline/README.md](pipeline/README.md) for the optional API-key backend.
+logged in). The model comparison uses an **OpenRouter key** (Leo shares it privately, never in the repo); see [pipeline/README.md](pipeline/README.md).
 
 When you've run it end to end, tick your name in issue **#28 "Everyone runs the build"** — the
 individual reflection must confirm it.

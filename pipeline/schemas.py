@@ -6,7 +6,7 @@ from typing import Literal, TypedDict
 
 # ---- Contract 1: one line of data/snapshots/<date>/sources.jsonl --------------------------
 class Source(TypedDict):
-    source_id: str                 # e.g. "edgar:0001234567-26-000123", "news:av:<hash>", "price:HVBC"
+    source_id: str                 # e.g. "edgar:0001234567-26-000123", "news:av:<hash>", "price:PRRX"
     type: Literal["filing", "news", "price", "macro", "planted"]
     tickers: list[str]
     published_at: str              # ISO 8601 with timezone; must be <= manifest.as_of
@@ -89,7 +89,7 @@ class RunLog(TypedDict):
     run_id: str
     date: str
     profile_id: str
-    backend: Literal["claude_code", "api"]
+    backend: Literal["claude_code", "openrouter"]
     model: str
     prompt_version: str
     input_tokens: int
