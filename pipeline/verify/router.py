@@ -11,8 +11,8 @@ def verify_and_route(brief: dict, snapshot: dict, events: list[dict]) -> dict:
     for item in out.get("items", []):
         results = []
         for name, fn in [
-            ("numbers", lambda: checks.check_numbers(item, snapshot)),
-            ("sources", lambda: checks.check_sources(item, snapshot)),
+            ("numbers", lambda: checks.check_numbers(item, snapshot, events)),
+            ("sources", lambda: checks.check_sources(item, snapshot, events)),
             ("timeline", lambda: checks.check_timeline(item, snapshot, events)),
             ("advice", lambda: checks.check_advice(item)),
             ("injection", lambda: checks.check_injection(item, snapshot)),
@@ -22,6 +22,9 @@ def verify_and_route(brief: dict, snapshot: dict, events: list[dict]) -> dict:
             except NotImplementedError:
                 # Unimplemented check = not verified, so send to review rather than silently passing.
                 results.append({"check": name, "passed": False, "detail": "check not implemented yet"})
+            except Exception as e:  # noqa: BLE001  a malformed item must not crash the run: not verified = review
+                results.append({"check": name, "passed": False,
+                                "detail": f"check could not run on this item ({type(e).__name__}: {e})"})
         item["checks"] = results
         item["status"] = "published" if all(r["passed"] for r in results) else "needs_review"
     items = out.get("items", [])
