@@ -1,0 +1,5 @@
+[
+  {"event_id": "drop:PRRX:2026-12-09", "ticker": "PRRX", "type": "price_decline", "date": "2026-12-09",
+   "close": 8.42, "prev_close": 9.61, "pct_change": -12.4, "benchmark": "ZZOP", "benchmark_pct": -1.1,
+   "relative_pct": -11.3, "volume_ratio": 4.0, "adjustments": [], "explain_cutoff": "2026-12-09T16:00:00-05:00"}
+]
