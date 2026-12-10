@@ -6,3 +6,4 @@
 - `existing-products.md`: Bloomberg/terminal alerts, Yahoo Finance & Seeking Alpha watchlists, Koyfin, AlphaSense,
   asking ChatGPT/Claude/Perplexity for a brief: what each does, its price, what it misses, with links.
 - `sample-rating.md`: a real analyst rates one sample brief (useful? accurate? what would they act on?).
+- `analyst-interview-guide.md`: the questions, consent line and rating form for Charles's analyst friend (#19). Use it to fill the two files above.

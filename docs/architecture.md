@@ -45,7 +45,9 @@ Rule: **no source with `published_at` > `as_of` may exist in a snapshot.**
  "relative_pct": -11.3, "volume_ratio": 4.0, "adjustments": [], "explain_cutoff": "2026-12-09T16:00:00-05:00"}
 ```
 `adjustments` lists any split or ex-dividend on that date. A split-only "drop" is **not** emitted as an event.
-`explain_cutoff` is the latest time a source may be published and still be used to explain the event.
+`explain_cutoff` is the latest time a source may be published and still be used to explain the event. One exception:
+the event day's own market data (a `price` or `macro` document published on the event date, e.g. the closing bar stamped
+16:30) describes the move itself, so it may be cited (`pipeline/verify/checks.py::too_late_to_explain`).
 
 ## Contract 3: the brief (`pipeline/brief/brief_schema.json`)
 

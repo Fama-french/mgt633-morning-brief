@@ -172,7 +172,9 @@ def check_sources(item: dict, snapshot: dict, events: list[dict] | None = None) 
 
 def check_timeline(item: dict, snapshot: dict, events: list[dict]) -> dict:
     """If the item is about an event: no source cited in the INTERPRETATION may be published after the event's
-    explain_cutoff. A later document may still be reported as a fact; it just cannot explain the move."""
+    explain_cutoff. A later document may still be reported as a fact; it just cannot explain the move.
+    Exception: the event day's own market data (type price or macro, published on the event date, e.g. the
+    closing bar stamped 16:30) describes the move itself, not a later development."""
     event_id = item.get("event_id")
     if not event_id:
         return {"check": "timeline", "passed": True, "detail": "not about a detected event: no cutoff to apply"}
@@ -198,12 +200,24 @@ def check_timeline(item: dict, snapshot: dict, events: list[dict]) -> dict:
         published = _parse_time(src.get("published_at"))
         if published is None:
             problems.append(f"{sid} has no valid published_at ({src.get('published_at')!r}), so its date is unknown")
-        elif published > cutoff:
+        elif too_late_to_explain(src, event):
             problems.append(f"the interpretation uses {sid}, published {src.get('published_at')}, to explain "
                             f"{event_id}, but it came out after the cutoff {event.get('explain_cutoff')}. "
                             f"Later news may be reported as a fact; it cannot explain an earlier move")
     return _result("timeline", problems,
                    f"the interpretation cites {len(cited)} source(s), none after the cutoff {event.get('explain_cutoff')}")
+
+
+def too_late_to_explain(source: dict, event: dict) -> bool:
+    """True if `source` was published after `event`'s explain_cutoff and is not the event day's own market data.
+    Unknown or timezone-less times count as too late (fail closed)."""
+    published, cutoff = _parse_time(source.get("published_at")), _parse_time(event.get("explain_cutoff"))
+    if published is None or cutoff is None:
+        return True
+    if published <= cutoff:
+        return False
+    same_day = published.astimezone(cutoff.tzinfo).date().isoformat() == event.get("date")
+    return not (source.get("type") in ("price", "macro") and same_day)
 
 
 def check_advice(item: dict) -> dict:
@@ -213,7 +227,7 @@ def check_advice(item: dict) -> dict:
         for pattern in ADVICE_PATTERNS:
             m = re.search(pattern, text, flags=re.IGNORECASE)
             if m:
-                hits.append(f'{where}: "{_clip(m.group(0))}"')
+                hits.append(f'{where}: "{_clip(_sentence_around(text, m.start()))}" (matched "{_clip(m.group(0), 40)}")')
         for sentence in re.split(r"(?<=[.!?;:])\s+|\n", text):
             m = _IMPERATIVE.search(sentence)
             if m:
@@ -302,6 +316,13 @@ def _cited_ids(item: dict) -> list[tuple[str, str]]:
 def _clip(text: str, n: int = 90) -> str:
     text = " ".join(str(text).split())
     return text if len(text) <= n else text[: n - 1] + "…"
+
+
+def _sentence_around(text: str, pos: int) -> str:
+    """The sentence of `text` that contains position `pos`."""
+    starts = [m.end() for m in re.finditer(r"[.!?;]\s+|\n", text[:pos])]
+    end = re.search(r"[.!?;](?:\s|$)|\n", text[pos:])
+    return text[starts[-1] if starts else 0: pos + end.end() if end else len(text)].strip()
 
 
 def _to_float(value) -> float | None:
