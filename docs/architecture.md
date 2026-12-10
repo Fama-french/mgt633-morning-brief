@@ -59,7 +59,9 @@ Rule: **no source with `published_at` > `as_of` may exist in a snapshot.**
  "left_out": [{"source_id": "...", "reason": "..."}],
  "quiet_tickers": ["..."]}
 ```
-Every number that appears in `facts[].text` must also appear in `facts[].figures`, or the number checker flags it.
+Every number that appears in `facts[].text` must also appear in `facts[].figures`, and every number in `headline`,
+`why_it_matters`, `interpretation.text` or `check_next` must be one of the item's declared figures, or the number checker
+flags it. Dates, times, years and form names (8-K, Q3) are not figures. Rules: [pipeline/verify/README.md](../pipeline/verify/README.md).
 
 ## Contract 4: verified output (`runs/<date>/<profile>/verified.json`)
 
