@@ -6,7 +6,7 @@ Backends:
       Runs from an EMPTY temp directory so the repo's CLAUDE.md (instructions for developers) is not loaded.
   openrouter (decision D7): OpenRouter chat-completions API with OPENROUTER_API_KEY (Leo's key, shared privately).
       Used for clean token counts and the Opus / Sonnet / Haiku comparison. No tools are sent, so no browsing.
-      STATUS: v0, untested (issue #21). Check the model slugs on openrouter.ai/models on first run.
+      Model names are mapped to OpenRouter slugs by openrouter_slug() (claude-opus-5-5 -> anthropic/claude-opus-5.5).
 
 Known limit of the claude_code backend (measured 2026-12-10, say it in the cost section): Claude Code still adds
 its own context that we cannot switch off on a subscription login: an Agent SDK preamble, an environment section
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -87,6 +88,8 @@ def _call_claude_code(system_prompt: str, user_prompt: str, model: str) -> tuple
         "cache_read_tokens": usage.get("cache_read_input_tokens", 0),
         "cache_write_tokens": usage.get("cache_creation_input_tokens", 0),
         "cost_usd": out.get("total_cost_usd"),                    # Claude Code's own list-price estimate
+        "cost_source": "claude_code_list_price_estimate",          # not a bill: runs on a subscription login
+        "finish_reason": out.get("stop_reason"),
         "duration_s": duration,
         "num_turns": out.get("num_turns"),
         # Per-model breakdown straight from Claude Code. It proves no other model was called behind the scenes.
@@ -97,31 +100,65 @@ def _call_claude_code(system_prompt: str, user_prompt: str, model: str) -> tuple
     }
 
 
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+_RETRY_STATUS = {429, 500, 502, 503, 504}
+
+
+def openrouter_slug(model: str) -> str:
+    """claude-opus-5-5 -> anthropic/claude-opus-5.5 (OpenRouter writes the version with a dot; checked on
+    openrouter.ai/api/v1/models on 2026-12-10). A full slug containing "/" is passed through unchanged."""
+    from pipeline import config
+
+    slug = model if "/" in model else config.OPENROUTER_MODEL_PREFIX + re.sub(r"-(\d+)-(\d+)$", r"-\1.\2", model)
+    # ":online" variants (and the "web" plugin) give the model web search. The product never browses.
+    if ":online" in slug:
+        raise ValueError(f"{slug}: web-search model variants are not allowed (no browsing during a brief run)")
+    return slug
+
+
 def _call_openrouter(system_prompt: str, user_prompt: str, model: str) -> tuple[str, dict]:
     import requests
     from pipeline import config
 
     if not config.OPENROUTER_API_KEY:
         raise RuntimeError("OPENROUTER_API_KEY missing in .env (ask Leo; never commit it)")
-    slug = model if "/" in model else config.OPENROUTER_MODEL_PREFIX + model   # e.g. anthropic/<model>; check the site
+    slug = openrouter_slug(model)
+    body = {"model": slug, "max_tokens": 16000,      # no "tools" and no "plugins": the model only sees our prompt
+            "messages": [{"role": "system", "content": system_prompt},
+                         {"role": "user", "content": user_prompt}]}
     t0 = time.time()
-    r = requests.post(
-        "https://openrouter.ai/api/v1/chat/completions",
-        headers={"Authorization": f"Bearer {config.OPENROUTER_API_KEY}"},
-        json={"model": slug, "max_tokens": 16000, "usage": {"include": True},
-              "messages": [{"role": "system", "content": system_prompt},
-                           {"role": "user", "content": user_prompt}]},
-        timeout=600,
-    )
-    r.raise_for_status()
+    for attempt in range(3):
+        r = requests.post(OPENROUTER_URL, json=body, timeout=900,
+                          headers={"Authorization": f"Bearer {config.OPENROUTER_API_KEY}",
+                                   "X-Title": "MGT633 Morning Brief"})
+        if r.status_code not in _RETRY_STATUS or attempt == 2:
+            break
+        time.sleep(5 * (attempt + 1))
+    duration = round(time.time() - t0, 2)
+    if r.status_code != 200:
+        # The error body never contains the key; the request headers are not printed.
+        raise RuntimeError(f"OpenRouter returned HTTP {r.status_code} for {slug}: {r.text[:1000]}")
     out = r.json()
-    usage = out.get("usage", {}) or {}
+    if out.get("error"):
+        raise RuntimeError(f"OpenRouter error for {slug}: {str(out['error'])[:1000]}")
+
+    choice = out["choices"][0]
+    usage = out.get("usage") or {}
     details = usage.get("prompt_tokens_details") or {}
-    return out["choices"][0]["message"]["content"], {
-        "input_tokens": usage.get("prompt_tokens", 0),
+    cache_read = details.get("cached_tokens") or 0
+    cache_write = details.get("cache_write_tokens") or 0
+    return choice["message"].get("content") or "", {
+        # Same meaning as the claude_code backend: input_tokens is the UNCACHED part only.
+        "input_tokens": (usage.get("prompt_tokens") or 0) - cache_read - cache_write,
         "output_tokens": usage.get("completion_tokens", 0),
-        "cache_read_tokens": details.get("cached_tokens", 0),
-        "cache_write_tokens": 0,
-        "cost_usd": usage.get("cost"),          # OpenRouter's billed cost, if returned
-        "duration_s": round(time.time() - t0, 2),
+        "cache_read_tokens": cache_read,
+        "cache_write_tokens": cache_write,
+        "cost_usd": usage.get("cost"),            # what OpenRouter actually billed
+        "cost_source": "openrouter_billed",
+        "duration_s": duration,
+        "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0),
+        "finish_reason": choice.get("finish_reason"),
+        "model_slug": out.get("model", slug),
+        "provider": out.get("provider"),          # which host served it (Anthropic, AWS, Google...)
+        "generation_id": out.get("id"),           # look-up key on openrouter.ai/activity, to double-check the cost
     }
