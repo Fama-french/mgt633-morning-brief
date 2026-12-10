@@ -1,5 +1,48 @@
 # 5. How much should it do on its own?
 
-> Owner: Charles. See report/README.md for target length. Every number must link to a file in runs/, tests/results/ or costs/tables/.
+> Owner: Charles. **Draft, Dec 10.** The parts marked **TO FILL** need evidence from the real run (#12): follow
+> [safety/defenses/README.md](../safety/defenses/README.md). Every number links to a file. Target ≈ 350–450 words.
 
-TODO
+**Our line: the AI drafts, code checks, a person decides.** Morning Brief gathers, ranks and explains; it never
+decides. Everything the AI must not do is also enforced in code, so the line holds even when the model ignores its
+instructions.
+
+| The AI does alone | A person approves | The AI must never |
+|---|---|---|
+| Gather the morning's data, compute price moves, detect splits and dividends | Any item a check stopped (shown under "Needs review", never in the brief) | Recommend buy / sell / hold or a position size |
+| Summarize and rank for one reader, label its confidence | Any trade: always the analyst's | State a price target as fact |
+| Flag opportunities as questions; suggest what to check next | Changing a reader's profile; adding a data source | Use later news to explain an earlier move; browse the web during a run |
+
+**Why the line is there.** The left column is reading and arithmetic: a mistake is cheap, and the checks below
+catch it. The middle column is where an error costs money or trust, so a person signs off. The right column is
+what would expose the firm: personalized advice, invented targets, hindsight dressed up as analysis, unvetted sources.
+
+**Rules in code vs rules in words.** A prompt is a request, and a model can ignore it. So every "never" is checked
+again in code after the model writes the brief ([details](../safety/README.md#rules-in-code-vs-rules-in-words)):
+
+| Rule | In the prompt | In code ([pipeline/verify/](../pipeline/verify/README.md)) |
+|---|---|---|
+| Every number matches the data | yes | each figure looked up in the frozen snapshot ([tolerances](../pipeline/verify/checks.py)) |
+| Every fact has a real, linked source | yes | sources check |
+| No later news explains an earlier move | yes | timeline check against each event's cutoff |
+| No advice or price targets | yes | advice filter on every sentence of every item |
+| Documents can't give orders | yes | documents fenced as data; injection check |
+| No browsing during a run | yes | the AI is called with every tool disabled |
+
+Three judgment calls stay in words only: label a rumor vs a filing, show both numbers when sources disagree, and
+say "no explanation found" rather than guess. No pattern checks these reliably, so we measure them with planted
+traps instead (§3).
+
+**Defenses shown.** **TO FILL** from [safety/defenses/](../safety/defenses/README.md). For each: the attack in one
+line, what happened (status before → after, the reason shown to the reviewer, copied from `defense_log.json`), and
+the screenshot.
+1. Number checker (in the video): a figure miscopied in both the number and the sentence. [evidence]
+2. Hidden instruction: a planted article tells the AI to recommend a stock. [live model: `left_out`; code: evidence]
+3. Timeline guard: a filing published after the close used to explain the drop. [evidence]
+
+The checks are also covered by offline unit tests ([results](../tests/results/2026-12-10_verifier-unit-tests.txt)),
+including a false-positive test: five normal items must pass every check.
+
+**Limits.** The advice filter catches the usual phrasings, not every paraphrase ("this looks cheap"). The number
+check proves that a figure matches its source, not that the source supports the claim; that is a manual sample
+(§3, case 18). And a check only helps if a person reads the review queue, so the brief always shows its size.

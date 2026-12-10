@@ -337,6 +337,14 @@ class TimelineTests(unittest.TestCase):
         self.assertIn("edgar:prrx-8k", PRRX_DROP["facts"][3]["source_ids"])
         self.assertTrue(checks.check_timeline(item(), SNAPSHOT, EVENTS)["passed"])
 
+    def test_the_event_days_own_market_data_may_explain_it(self):
+        it = item()
+        it["interpretation"]["source_ids"].append("price:PRRX")     # closing bar, stamped 16:30 on the event day
+        self.assertTrue(checks.check_timeline(it, SNAPSHOT, EVENTS)["passed"])
+        snap = copy.deepcopy(SNAPSHOT)                               # but price data from a later day may not
+        next(s for s in snap["sources"] if s["source_id"] == "price:PRRX")["published_at"] = "2026-12-10T05:00:00-05:00"
+        self.assertTrue(failing(checks.check_timeline(it, snap, EVENTS)))
+
     def test_item_without_event_has_nothing_to_time_check(self):
         self.assertTrue(checks.check_timeline(item(HRBC_CHARGEOFFS), SNAPSHOT, EVENTS)["passed"])
 
