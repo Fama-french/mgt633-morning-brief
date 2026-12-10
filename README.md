@@ -69,12 +69,12 @@ streamlit run app/app.py
 The AI step uses **Claude Code on your own Yale login** by default (`claude` must be installed and
 logged in). See [pipeline/README.md](pipeline/README.md) for the optional API-key backend.
 
-When you've run it end to end, tick your name in issue **"Everyone runs the build"** — the
+When you've run it end to end, tick your name in issue **#28 "Everyone runs the build"** — the
 individual reflection must confirm it.
 
 ## How we work
 
-- One **GitHub issue = one task**. Pick yours, branch as `<issue#>-short-name`, open a PR into `main`.
+- One **GitHub issue = one task** (30 issues, grouped by dated milestones M1–M6, owner shown as an `owner:<name>` label). Start with **#1** (lock decisions) and **#2** (setup). Pick yours, branch as `<issue#>-short-name`, open a PR into `main`.
 - Rules for humans: [CONTRIBUTING.md](CONTRIBUTING.md). Rules for your Claude agent: [CLAUDE.md](CLAUDE.md).
 - The plan and owners: [docs/plan.md](docs/plan.md).
 
