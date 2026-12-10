@@ -1,0 +1,5 @@
+{
+  "$comment": "TODO (Leo): full JSON Schema for Contract 3 (docs/architecture.md). Used by generate.parse_brief.",
+  "type": "object",
+  "required": ["profile_id", "as_of", "items", "left_out", "quiet_tickers"]
+}

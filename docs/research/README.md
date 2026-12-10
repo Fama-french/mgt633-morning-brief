@@ -1,0 +1,8 @@
+# docs/research/: the user and the market (Owner: Lodes)
+
+- `analyst-interviews.md`: notes from conversations with real analysts (no names or employer details; made-up
+  cases only if they test the app). Questions: How long is your morning scan? What do you check first? What do you
+  miss? What would earn a top-3 spot? Would you trust a number you didn't check?
+- `existing-products.md`: Bloomberg/terminal alerts, Yahoo Finance & Seeking Alpha watchlists, Koyfin, AlphaSense,
+  asking ChatGPT/Claude/Perplexity for a brief: what each does, its price, what it misses, with links.
+- `sample-rating.md`: a real analyst rates one sample brief (useful? accurate? what would they act on?).

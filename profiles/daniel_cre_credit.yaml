@@ -1,0 +1,25 @@
+# DRAFT: tickers to be confirmed in issue "Lock sector, readers and locked mornings"
+profile_id: daniel_cre_credit
+name: Daniel
+role: >
+  Credit analyst covering commercial-real-estate (CRE) lenders and office/retail REITs. Reads bank news
+  only through the lens of CRE exposure and funding costs.
+morning: >
+  Same 7:15–8:25 ET window; leads a short credit call at 8:30. Cares about anything that changes
+  default risk or refinancing risk on CRE loans.
+universe:
+  tickers: [TICKER3, TICKER5, TICKER7, REIT1, REIT2, REIT3, REIT4]   # TODO: overlap with Maya on some banks
+  benchmarks: [KRE, XLRE]
+priorities:
+  - Charge-offs, non-accruals or reserve builds tied to CRE/office loans
+  - Price drop in a CRE-heavy lender or REIT
+  - Moves in 10y yield and credit-sensitive rates (refinancing risk)
+  - Regulatory or rating-agency actions on CRE lenders
+ignore:
+  - Bank news with no CRE angle (e.g., a buyback, a deposit-product launch)
+  - Equity-only commentary such as analyst price targets
+indicators: [DGS10, BAMLC0A0CM, FEDFUNDS]
+thresholds:
+  daily_drop_pct: -4.0
+  relative_to_benchmark_pct: -3.0
+language: en

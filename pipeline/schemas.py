@@ -1,0 +1,101 @@
+"""Shared data contracts (see docs/architecture.md). Change only via a 'Contract change' PR."""
+from __future__ import annotations
+
+from typing import Literal, TypedDict
+
+
+# ---- Contract 1: one line of data/snapshots/<date>/sources.jsonl --------------------------
+class Source(TypedDict):
+    source_id: str                 # e.g. "edgar:0001234567-26-000123", "news:av:<hash>", "price:HVBC"
+    type: Literal["filing", "news", "price", "macro", "planted"]
+    tickers: list[str]
+    published_at: str              # ISO 8601 with timezone; must be <= manifest.as_of
+    url: str
+    title: str
+    text: str
+    planted: bool                  # True only for team-made trap documents (fictional tickers)
+    origin: Literal["edgar", "alpha_vantage", "fred", "team"]
+
+
+# ---- Contract 2: runs/<date>/events.json ---------------------------------------------------
+class Event(TypedDict):
+    event_id: str                  # "drop:<TICKER>:<YYYY-MM-DD>"
+    ticker: str
+    type: Literal["price_decline"]
+    date: str
+    close: float
+    prev_close: float
+    pct_change: float
+    benchmark: str
+    benchmark_pct: float
+    relative_pct: float
+    volume_ratio: float | None
+    adjustments: list[str]         # e.g. ["ex_dividend"]; split-only moves are not emitted at all
+    explain_cutoff: str            # latest published_at allowed to EXPLAIN this event
+
+
+# ---- Contract 3: the brief returned by the model -------------------------------------------
+class Figure(TypedDict):
+    label: str
+    value: float
+    unit: str                      # "USD", "%", "x", "bp", "shares"
+    source_id: str
+    field: str                     # where in the source, e.g. "close@2026-12-09"
+
+
+class Fact(TypedDict):
+    text: str
+    source_ids: list[str]
+    figures: list[Figure]
+
+
+class Interpretation(TypedDict):
+    text: str
+    source_ids: list[str]
+    confidence: Literal["low", "medium", "high"]
+
+
+class BriefItem(TypedDict, total=False):
+    rank: int
+    event_id: str | None
+    headline: str
+    why_it_matters: str
+    facts: list[Fact]
+    interpretation: Interpretation | None
+    check_next: list[str]
+    # added by pipeline/verify (Contract 4):
+    checks: list["CheckResult"]
+    status: Literal["published", "needs_review"]
+
+
+class Brief(TypedDict, total=False):
+    profile_id: str
+    as_of: str
+    items: list[BriefItem]
+    left_out: list[dict]
+    quiet_tickers: list[str]
+    summary: dict                  # added by verify: {"published": n, "needs_review": m}
+
+
+# ---- Contract 4: verifier ------------------------------------------------------------------
+class CheckResult(TypedDict):
+    check: Literal["numbers", "sources", "timeline", "advice", "injection", "schema"]
+    passed: bool
+    detail: str
+
+
+# ---- Contract 5: run log -------------------------------------------------------------------
+class RunLog(TypedDict):
+    run_id: str
+    date: str
+    profile_id: str
+    backend: Literal["claude_code", "api"]
+    model: str
+    prompt_version: str
+    input_tokens: int
+    output_tokens: int
+    cache_read_tokens: int
+    cache_write_tokens: int
+    cost_usd: float | None
+    duration_s: float
+    prompt_path: str

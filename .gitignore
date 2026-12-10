@@ -1,0 +1,19 @@
+# secrets
+.env
+*.key
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# fetch cache (raw API responses before trimming into a snapshot)
+data/cache/
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# local Claude settings
+.claude/settings.local.json
+# report build artifacts (commit only the final PDF explicitly)
+report/*.docx

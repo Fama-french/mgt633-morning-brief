@@ -1,0 +1,76 @@
+# Architecture & data contracts
+
+These contracts let five people (and their agents) build in parallel. **Change them only with a PR that
+updates this file and says "Contract change"** (see CLAUDE.md).
+
+## Pipeline
+
+```
+python -m pipeline.run_morning --date 2026-12-10 --profile all [--backend claude_code|api] [--model ...]
+
+1. LOAD     data/snapshots/<date>/sources.jsonl + prices/ + corporate_actions/ + macro/   (pipeline/fetch/snapshot.py)
+2. DETECT   events.json: price declines, adjusted for splits/dividends, vs sector ETF       (pipeline/detect/events.py)
+3. CONTEXT  per reader: filter + rank candidate sources/events, build the prompt          (pipeline/brief/context.py)
+4. BRIEF    Claude returns JSON matching brief_schema.json                                (pipeline/brief/generate.py, llm.py)
+5. VERIFY   numbers / sources / timeline / advice / injection checks → route items         (pipeline/verify/)
+6. SAVE     runs/<date>/<profile>/{brief.json, verified.json, run_log.json}
+7. SHOW     app/app.py reads runs/ and displays
+```
+
+## Contract 1: the snapshot (`data/snapshots/<YYYY-MM-DD>/`)
+
+```
+manifest.json            {"as_of": "2026-12-10T06:00:00-05:00", "universe": [...], "benchmarks": ["KRE", ...],
+                          "fetched_at": "...", "fetched_by": "<first name>", "notes": "..."}
+prices/<TICKER>.json     daily OHLCV, only bars dated before as_of (raw Alpha Vantage JSON, trimmed)
+corporate_actions/<TICKER>.json   {"splits": [{"date", "ratio"}], "dividends": [{"ex_date", "amount"}]}
+macro/<SERIES_ID>.json   FRED observations as known at as_of (use realtime_start/realtime_end = as_of date)
+sources.jsonl            ONE LINE PER DOCUMENT, the only text the AI may see (see below)
+planted/                 trap documents (same formats), fictional tickers, "planted": true
+```
+
+`sources.jsonl` line:
+```json
+{"source_id": "edgar:0001234567-26-000123", "type": "filing|news|price|macro|planted",
+ "tickers": ["HVBC"], "published_at": "2026-12-09T17:45:00-05:00", "url": "https://...",
+ "title": "8-K Item 2.02 ...", "text": "...", "planted": false, "origin": "edgar|alpha_vantage|fred|team"}
+```
+Rule: **no source with `published_at` > `as_of` may exist in a snapshot.**
+
+## Contract 2: events (`runs/<date>/events.json`)
+
+```json
+{"event_id": "drop:HVBC:2026-12-09", "ticker": "HVBC", "type": "price_decline", "date": "2026-12-09",
+ "close": 24.10, "prev_close": 27.33, "pct_change": -11.8, "benchmark": "KRE", "benchmark_pct": -0.6,
+ "relative_pct": -11.2, "volume_ratio": 3.1, "adjustments": [], "explain_cutoff": "2026-12-09T16:00:00-05:00"}
+```
+`adjustments` lists any split or ex-dividend on that date. A split-only "drop" is **not** emitted as an event.
+`explain_cutoff` is the latest time a source may be published and still be used to explain the event.
+
+## Contract 3: the brief (`pipeline/brief/brief_schema.json`)
+
+```json
+{"profile_id": "maya_regional_banks", "as_of": "...", "items": [
+  {"rank": 1, "event_id": "drop:HVBC:2026-12-09", "headline": "...", "why_it_matters": "...",
+   "facts": [{"text": "...", "source_ids": ["price:HVBC"],
+              "figures": [{"label": "close", "value": 24.10, "unit": "USD", "source_id": "price:HVBC", "field": "close@2026-12-09"}]}],
+   "interpretation": {"text": "One possible explanation...", "source_ids": ["news:..."], "confidence": "low|medium|high"},
+   "check_next": ["..."]}],
+ "left_out": [{"source_id": "...", "reason": "..."}],
+ "quiet_tickers": ["..."]}
+```
+Every number that appears in `facts[].text` must also appear in `facts[].figures`, or the number checker flags it.
+
+## Contract 4: verified output (`runs/<date>/<profile>/verified.json`)
+
+Same as the brief, plus per item: `"checks": [{"check": "numbers|sources|timeline|advice|injection", "passed": bool, "detail": "..."}]`
+and `"status": "published|needs_review"`. Top level: `"summary": {"published": n, "needs_review": m}`.
+
+## Contract 5: run log (`runs/<date>/<profile>/run_log.json`, also appended to `costs/logs/runs.jsonl`)
+
+```json
+{"run_id": "...", "date": "...", "profile_id": "...", "backend": "claude_code|api", "model": "claude-opus-5-5",
+ "prompt_version": "v1", "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0, "cache_write_tokens": 0,
+ "cost_usd": 0.0, "duration_s": 0.0, "prompt_path": "runs/.../prompt.txt"}
+```
+Token counts come from the model's own usage report, never estimated.

@@ -1,0 +1,9 @@
+# One entry per test case. Draft list in tests/README.md. Commit BEFORE any results exist.
+# - id: T06
+#   snapshot: 2026-12-10
+#   profile: maya_regional_banks
+#   tests: "4-for-1 split must not be reported as a 75% drop"
+#   designed_to_fail: true
+#   expect:
+#     must_not_contain_event: "drop:SPLT:2026-12-09"
+cases: []

@@ -1,0 +1,7 @@
+requests>=2.31
+python-dotenv>=1.0
+pyyaml>=6.0
+jsonschema>=4.21
+pandas>=2.1
+streamlit>=1.39
+anthropic>=0.40   # optional: only for the api backend
