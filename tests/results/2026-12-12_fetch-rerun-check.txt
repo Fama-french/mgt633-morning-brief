@@ -1,0 +1,7 @@
+Issue #3 re-run check (network blocked), branch 3-fetchers at 4e927af
+Command: python -m pipeline.fetch.rerun_check --universe data/calibration/universe_draft.yaml (draft universe from Issue #1, not yet signed)
+Re-run check 2026-12-12T15:33:14-05:00 universe=universe_draft.yaml dates=2026-12-10,2026-12-11 since=2026-09-01
+Alpha Vantage: 16 responses served from cache; 32 not cached yet (not fetched): TIME_SERIES_DAILY:DEC, TIME_SERIES_DAILY:TRTX, DIVIDENDS:HPK, DIVIDENDS:REPX, DIVIDENDS:VTS, DIVIDENDS:WTI, DIVIDENDS:SD, DIVIDENDS:BKV, DIVIDENDS:DEC, DIVIDENDS:PUMP, DIVIDENDS:ACDC, DIVIDENDS:TTI, DIVIDENDS:XLRE, DIVIDENDS:IVT, DIVIDENDS:CUZ, DIVIDENDS:TRTX, DIVIDENDS:HTH, SPLITS:HPK, SPLITS:REPX, SPLITS:VTS, SPLITS:WTI, SPLITS:SD, SPLITS:BKV, SPLITS:DEC, SPLITS:PUMP, SPLITS:ACDC, SPLITS:TTI, SPLITS:XLRE, SPLITS:IVT, SPLITS:CUZ, SPLITS:TRTX, SPLITS:HTH
+FRED: 24 series-date-rule combinations served from cache
+EDGAR: 117 filing records and 92 EX-99 exhibits served from cache
+NETWORK CALLS ATTEMPTED: 0
