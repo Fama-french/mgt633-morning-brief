@@ -26,12 +26,14 @@ displays it (**TO CHECK:** name the assignment's other two options). This means 
 reads it, a run can be repeated exactly (which is what makes our tests possible, §3), and the cost is one logged call per
 reader per morning (§4). The trade-off: no follow-up questions in v1 (§7).
 
-**Launch plan (proposal).**
+**Launch plan.** For the class, we launch once on the web: the script builds the briefs on a laptop, the outputs are
+committed to GitHub, and a free hosted app displays them. Because the AI runs *before* deployment, the web server
+never holds an API key. A firm would keep the same design and change only the operations:
 
-| | |
-|---|---|
-| Hosting | A scheduled job on a small cloud server runs the pipeline at 06:00 ET on trading days; the app runs on the same server |
-| Accounts | Firm single sign-on; each analyst sees only their own profile; profile changes need approval (§5) |
-| Key | In the server's secrets store, read at run time; never in code, repo or app. Production uses a firm API key, not a personal Claude Code login |
-| Monitoring | Each run logs tokens, cost, schema errors and stopped items. Alerts on a failed run, a broken reply, a jump in stopped items, or a daily cost cap; a person spot-checks ten source links a week |
-| Monthly bill | **TO FILL** from [costs/tables/](../costs/README.md): API cost at expected volume + paid Alpha Vantage tier + hosting |
+| | What we did (class demo) | What a firm would change |
+|---|---|---|
+| Hosting | App on Streamlit Community Cloud, deployed from our GitHub repo (**TO FILL:** URL); briefs built locally with `run_morning` | A scheduled job runs the pipeline at 06:00 ET on trading days, on the firm's own server |
+| Accounts | Private app; viewers invited by email (team and instructor) | Firm single sign-on; each analyst sees only their own profile |
+| Key | Only on the laptop that runs the pipeline (`.env`, git-ignored); none on the web server | The server's secrets store; a firm API key, not a personal Claude Code login |
+| Monitoring | Each run's log, kept in the repo: tokens, cost, schema errors, stopped items | Alerts on a failed run, a broken reply, a jump in stopped items or a daily cost cap; ten source links spot-checked weekly |
+| Monthly bill | Hosting free; AI cost **TO FILL** from `costs/logs/runs.jsonl` | **TO FILL** from [costs/tables/](../costs/README.md): API cost at expected volume + paid Alpha Vantage tier + hosting |

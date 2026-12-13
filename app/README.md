@@ -18,6 +18,17 @@
 - A small footer on every brief: "Not investment advice. Decisions stay with the analyst."
 - Readable in 5 minutes: 3 items above the fold.
 
+## Put it on the web (class demo, Streamlit Community Cloud, free)
+The app needs no API key: it only shows briefs that `run_morning` already wrote to `runs/` and that are pushed to `main`.
+1. Sign in at share.streamlit.io with the GitHub account that owns the repo, and let Streamlit read private repos.
+2. **Create app** → repo `Fama-french/mgt633-morning-brief`, branch `main`, main file `app/app.py`. In advanced
+   settings, pick Python 3.12. Add **no** secrets.
+3. Settings → Sharing: keep the app **private** and invite viewers by email (team, instructor). The free tier allows one private app.
+4. Each push to `main` (e.g. new `runs/`) updates the app. Put the URL in report §2.
+
+On the hosted app, anything the app writes (Approve/Reject in "Needs review", profile edits) is lost when the app
+restarts, because the server's disk is temporary. That's fine for the demo. To keep a decision, run the app locally and commit the file.
+
 ## Done when
 - [ ] Works with the sample file in `runs/sample/` before the real pipeline is ready
 - [ ] All 3 pages work on real `runs/2026-12-10/` output
