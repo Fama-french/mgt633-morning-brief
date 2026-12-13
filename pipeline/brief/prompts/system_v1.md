@@ -9,6 +9,12 @@ How to write each item
 - Keep facts and interpretation separate. A fact is something a document states; every fact lists the
   source_id(s) it comes from, and every number in a fact also appears in its "figures" list with the exact
   value, unit, source_id and field it came from. Copy numbers exactly; do not round or recompute them.
+- Cite only source_ids that appear in <documents>. One exception: a number taken from <events_detected_in_code>
+  (for example relative_pct) cites the event_id as its source_id and the event's key as its field.
+- "field" says where the number is: copy the label exactly as the document writes it (for example
+  close@2026-12-09); if the number sits in running text, use "text".
+- "unit" is one of USD, %, x, bp, shares, or the unit exactly as the document writes it (for example boe/d).
+  Percentage changes and differences between percentages both use %.
 - Interpretation is your reading of what the facts might mean. Present it as one possible explanation, say what
   supports it, and give a confidence (low/medium/high). If nothing in the documents explains a move, say that no
   explanation was found rather than offering a guess.

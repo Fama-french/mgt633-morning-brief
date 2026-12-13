@@ -9,7 +9,12 @@ from pipeline.verify import checks
 def verify_and_route(brief: dict, snapshot: dict, events: list[dict]) -> dict:
     out = copy.deepcopy(brief)
     for item in out.get("items", []):
-        results = []
+        # Keep checks attached before verify (the "schema" check from pipeline/brief/generate.py).
+        # An item that broke the schema goes straight to review: the other checks assume a well-formed item.
+        results = list(item.get("checks", []))
+        if not all(r["passed"] for r in results):
+            item["checks"], item["status"] = results, "needs_review"
+            continue
         for name, fn in [
             ("numbers", lambda: checks.check_numbers(item, snapshot, events)),
             ("sources", lambda: checks.check_sources(item, snapshot, events)),

@@ -22,6 +22,7 @@ FRED_API_KEY = os.getenv("FRED_API_KEY", "")
 EDGAR_USER_AGENT = os.getenv("EDGAR_USER_AGENT", "")      # "Name contact@example.com", required by SEC
 
 DEFAULT_BACKEND = os.getenv("BRIEF_BACKEND", "claude_code")  # claude_code | openrouter
+CLAUDE_BIN = os.getenv("CLAUDE_BIN", "")                     # optional full path to claude(.exe) if not on PATH
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
 OPENROUTER_MODEL_PREFIX = os.getenv("OPENROUTER_MODEL_PREFIX", "anthropic/")
 DEFAULT_MODEL = os.getenv("BRIEF_MODEL", "claude-opus-5-5")
