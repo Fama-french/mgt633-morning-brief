@@ -5,7 +5,8 @@ Written by `python -m pipeline.run_morning`. **Commit the runs you cite in the r
 ```
 runs/<date>/events.json
 runs/<date>/<profile_id>/prompt.txt         exact text sent to Claude
-runs/<date>/<profile_id>/brief.json         raw model output (Contract 3)
+runs/<date>/<profile_id>/raw_reply.txt      the model's reply exactly as received
+runs/<date>/<profile_id>/brief.json         parsed + schema-checked reply (Contract 3)
 runs/<date>/<profile_id>/verified.json      after checks (Contract 4)
 runs/<date>/<profile_id>/run_log.json       tokens, cost, model, duration (Contract 5)
 runs/<date>/<profile_id>/review_decisions.json   approvals from the app's review queue

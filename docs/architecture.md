@@ -13,7 +13,7 @@ python -m pipeline.run_morning --date 2026-12-10 --profile all [--backend claude
 3. CONTEXT  per reader: filter + rank candidate sources/events, build the prompt          (pipeline/brief/context.py)
 4. BRIEF    Claude returns JSON matching brief_schema.json                                (pipeline/brief/generate.py, llm.py)
 5. VERIFY   numbers / sources / timeline / advice / injection checks → route items         (pipeline/verify/)
-6. SAVE     runs/<date>/<profile>/{brief.json, verified.json, run_log.json}
+6. SAVE     runs/<date>/<profile>/{prompt.txt, raw_reply.txt, brief.json, verified.json, run_log.json}
 7. SHOW     app/app.py reads runs/ and displays
 ```
 
@@ -65,10 +65,23 @@ Every number that appears in `facts[].text` must also appear in `facts[].figures
 `why_it_matters`, `interpretation.text` or `check_next` must be one of the item's declared figures, or the number checker
 flags it. Dates, times, years and form names (8-K, Q3) are not figures. Rules: [pipeline/verify/README.md](../pipeline/verify/README.md).
 
+Citation conventions (prompt v1 asks for these; the verifier checks against them):
+- `source_id` is a `source_id` from `sources.jsonl`. **Exception:** a number taken from `events.json` (e.g. `relative_pct`)
+  cites the `event_id` as `source_id` and the event key as `field` (e.g. `"field": "relative_pct"`).
+- `field` is the label exactly as the document writes it (e.g. `close@2026-12-09`), or `"text"` when the number sits in running text.
+- `unit` is `USD`, `%`, `x`, `bp`, `shares`, or the unit as the document writes it (e.g. `boe/d`). Percentage-point differences use `%`.
+
+The JSON Schema is [pipeline/brief/brief_schema.json](../pipeline/brief/brief_schema.json) (`additionalProperties: false`
+everywhere, so no field can carry unchecked text). `generate.parse_brief` validates the top level and **each item
+separately**: an item that breaks the schema gets a failed `"schema"` check and goes to `needs_review`; a reply that is not
+JSON at all becomes one placeholder item in `needs_review`. Nothing crashes.
+
 ## Contract 4: verified output (`runs/<date>/<profile>/verified.json`)
 
 Same as the brief, plus per item: `"checks": [{"check": "numbers|sources|timeline|advice|injection", "passed": bool, "detail": "..."}]`
 and `"status": "published|needs_review"`. Top level: `"summary": {"published": n, "needs_review": m}`.
+A failed `"schema"` check may already be on an item when it reaches the verifier (added by `pipeline/brief/generate.py`).
+The router keeps it and sends that item straight to `needs_review` without running the other checks, which assume a well-formed item.
 
 ## Contract 5: run log (`runs/<date>/<profile>/run_log.json`, also appended to `costs/logs/runs.jsonl`)
 
@@ -78,3 +91,7 @@ and `"status": "published|needs_review"`. Top level: `"summary": {"published": n
  "cost_usd": 0.0, "duration_s": 0.0, "prompt_path": "runs/.../prompt.txt"}
 ```
 Token counts come from the model's own usage report, never estimated.
+`input_tokens` is the **uncached** input only; total input = `input_tokens + cache_read_tokens + cache_write_tokens`.
+Extra fields: `ran_at`, `raw_reply_path`, `schema_ok`, `schema_errors` (list), `context` (how many sources were sent,
+dropped, truncated or ignored as after `as_of`), and for `claude_code` `num_turns` and `model_usage` (per-model breakdown
+straight from Claude Code, which shows that no other model was called).

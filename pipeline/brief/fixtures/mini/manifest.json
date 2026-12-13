@@ -1,0 +1,8 @@
+{
+  "as_of": "2026-12-10T06:00:00-05:00",
+  "universe": ["PRRX", "BLSM", "MEGA"],
+  "benchmarks": ["ZZOP"],
+  "fetched_at": "2026-12-10T00:00:00-05:00",
+  "fetched_by": "Leo",
+  "notes": "HAND-MADE FIXTURE for pipeline/brief self-checks (issue #9). Fictional companies, tickers and numbers. Not real data; never cite it in the report."
+}

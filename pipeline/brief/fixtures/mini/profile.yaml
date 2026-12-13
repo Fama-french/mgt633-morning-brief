@@ -1,0 +1,20 @@
+# HAND-MADE FIXTURE reader for pipeline/brief self-checks. Fictional tickers.
+profile_id: fixture_reader
+name: Fixture
+role: Test reader who covers two fictional small-cap oil & gas names.
+morning: Has five minutes before an 8:30 meeting.
+universe:
+  tickers: [PRRX, BLSM]
+  commodities: []
+  benchmarks: [ZZOP]
+priorities:
+  - Company-specific sharp price drop in a covered name
+  - New 8-K for a covered name
+  - Rates moves only when large
+ignore:
+  - Megacap tech
+indicators: [DGS10]
+thresholds:
+  daily_drop_pct: -5.0
+  relative_to_benchmark_pct: -3.0
+language: en
