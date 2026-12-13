@@ -249,37 +249,41 @@ class SplitTests(unittest.TestCase):
 
 
 class DividendTests(unittest.TestCase):
-    def test_ex_dividend_only_drop_is_not_an_event(self):
-        """Raw -7.5 % but exactly the 1.50 dividend: adjusted move 0 %."""
+    def test_ex_dividend_trap_is_flagged_not_suppressed(self):
+        """Issue #8: the ex-dividend trap shows up with adjustments=['ex_dividend']. Raw -7.5 %, all of it the 1.50
+        dividend: the event is kept, measured as traded, and flagged so the brief can say the dividend explains it."""
         snap = snapshot({"FAKEA": price_doc(series(20, 18.5)), "ZZBM": price_doc(bench(100, 100))},
                         {"FAKEA": actions(dividends=[(DAY, 1.5)]), "ZZBM": actions()})
-        self.assertEqual(ev.detect_events(snap, profiles=PROFILES), [])
-
-    def test_ex_dividend_plus_drop_is_labeled(self):
-        snap = snapshot({"FAKEA": price_doc(series(20, 17)), "ZZBM": price_doc(bench(100, 100))},
-                        {"FAKEA": actions(dividends=[(DAY, 0.5)]), "ZZBM": actions()})
         e = ev.detect_events(snap, profiles=PROFILES)[0]
         self.assertEqual(e["adjustments"], ["ex_dividend"])
-        self.assertEqual(e["prev_close"], 19.5)
-        self.assertEqual(e["pct_change"], round((17 / 19.5 - 1) * 100, 2))
-        self.assertAlmostEqual(e["close"] / e["prev_close"] - 1, e["pct_change"] / 100, places=4)
+        self.assertEqual((e["prev_close"], e["close"], e["pct_change"]), (20.0, 18.5, -7.5))
 
-    def test_benchmark_ex_dividend_is_adjusted_too(self):
-        """Benchmark raw -2 % is all dividend (adjusted 0 %): FAKEA -4.5 % is -4.5 % relative, not -2.5 %."""
-        snap = snapshot({"FAKEA": price_doc(series(100, 94.5)), "ZZBM": price_doc(bench(100, 98))},
-                        {"FAKEA": actions(), "ZZBM": actions(dividends=[(DAY, 2.0)])})
-        e = ev.detect_events(snap, -4.0, -3.0, profiles=PROFILES)[0]
-        self.assertEqual((e["benchmark_pct"], e["relative_pct"]), (0.0, -5.5))
+    def test_ex_dividend_with_small_move_is_not_an_event(self):
+        """The flag never creates an event on its own: -2 % on an ex-dividend day stays below the threshold."""
+        snap = snapshot({"FAKEA": price_doc(series(20, 19.6)), "ZZBM": price_doc(bench(100, 100))},
+                        {"FAKEA": actions(dividends=[(DAY, 0.4)]), "ZZBM": actions()})
+        self.assertEqual(ev.detect_events(snap, profiles=PROFILES), [])
+
+    def test_old_dividend_is_not_flagged(self):
+        snap = snapshot({"FAKEA": price_doc(series(20, 17)), "ZZBM": price_doc(bench(100, 100))},
+                        {"FAKEA": actions(dividends=[(PREV, 0.5)]), "ZZBM": actions()})
+        self.assertEqual(ev.detect_events(snap, profiles=PROFILES)[0]["adjustments"], [])
+
+    def test_benchmark_is_split_adjusted(self):
+        """ZZBM 2-for-1 on the event day (100 -> 50) is 0 %, so FAKEA -6 % is -6 % relative, not +44 %."""
+        snap = snapshot({"FAKEA": price_doc(series(100, 94)), "ZZBM": price_doc(bench(100, 50))},
+                        {"FAKEA": actions(), "ZZBM": actions(splits=[(DAY, 2.0)])})
+        e = ev.detect_events(snap, profiles=PROFILES)[0]
+        self.assertEqual((e["benchmark_pct"], e["relative_pct"]), (0.0, -6.0))
 
     def test_split_and_dividend_same_day(self):
         snap = snapshot({"FAKEA": price_doc(series(100, 40)), "ZZBM": price_doc(bench(100, 100))},
                         {"FAKEA": actions(splits=[(DAY, 2.0)], dividends=[(DAY, 1.0)]), "ZZBM": actions()})
         e = ev.detect_events(snap, profiles=PROFILES)[0]
-        self.assertEqual((e["prev_close"], e["adjustments"]), (49.0, ["split", "ex_dividend"]))
+        self.assertEqual((e["prev_close"], e["pct_change"], e["adjustments"]), (50.0, -20.0, ["split", "ex_dividend"]))
 
-    def test_dividend_larger_than_price_is_reported_not_crashed(self):
-        snap = snapshot({"FAKEA": price_doc(series(1.0, 0.5)), "ZZBM": price_doc(bench(100, 100))},
-                        {"FAKEA": actions(dividends=[(DAY, 5.0)]), "ZZBM": actions()})
+    def test_zero_previous_close_is_reported_not_crashed(self):
+        snap = snapshot({"FAKEA": price_doc(series(0.0, 0.5)), "ZZBM": price_doc(bench(100, 100))})
         events, notes = ev.scan(snap, profiles=PROFILES)
         self.assertEqual(events, [])
         self.assertTrue(any("not positive" in n for n in notes))
@@ -370,6 +374,118 @@ class DataQualityTests(unittest.TestCase):
         snap = snapshot({"FAKEA": price_doc(series(100, 80, end="2026-07-15")),
                          "ZZBM": price_doc(bench(100, 100, end="2026-07-15"))}, as_of="2026-07-16T06:00:00-04:00")
         self.assertEqual(ev.detect_events(snap, profiles=PROFILES)[0]["explain_cutoff"], "2026-07-15T16:00:00-04:00")
+
+
+COMMODITY_PROFILES = [
+    {"profile_id": "reader_a", "universe": {"tickers": [], "benchmarks": ["ZZBM"]},
+     "indicators": ["DCOILWTICO", "DHHNGSP", "DGS10"], "thresholds": {"commodity_drop_pct": -4.0}},
+    {"profile_id": "reader_b", "universe": {"tickers": [], "benchmarks": ["ZZRE"]}, "indicators": ["DGS10"],
+     "thresholds": {}},
+]
+
+
+def macro_doc(values: dict[str, object]) -> dict:
+    return {"realtime_start": "2026-12-09", "realtime_end": "2026-12-09",
+            "observations": [{"date": d, "value": str(v)} for d, v in values.items()]}
+
+
+def with_macro(macro: dict[str, dict], as_of: str = AS_OF) -> dict:
+    snap = snapshot({"ZZBM": price_doc(bench(100, 100))}, as_of=as_of)
+    snap["macro"] = macro
+    return snap
+
+
+class CommodityTests(unittest.TestCase):
+    WTI = {"2026-12-03": 60.0, "2026-12-04": 60.0, "2026-12-07": 57.0}      # -5 %, latest known obs is Dec 7
+
+    def test_off_by_default(self):
+        """Commodity events have no benchmark (null fields), which Contract 2 doesn't allow yet."""
+        snap = with_macro({"DCOILWTICO": macro_doc(self.WTI)})
+        self.assertEqual(ev.detect_events(snap, profiles=COMMODITY_PROFILES), [])
+
+    def test_wti_drop_is_an_event(self):
+        snap = with_macro({"DCOILWTICO": macro_doc(self.WTI)})
+        e = ev.detect_events(snap, profiles=COMMODITY_PROFILES, commodities=True)[0]
+        self.assertEqual(e, {"event_id": "drop:DCOILWTICO:2026-12-07", "ticker": "DCOILWTICO", "type": "price_decline",
+                             "date": "2026-12-07", "close": 57.0, "prev_close": 60.0, "pct_change": -5.0,
+                             "benchmark": None, "benchmark_pct": None, "relative_pct": None, "volume_ratio": None,
+                             "adjustments": [], "explain_cutoff": "2026-12-07T16:00:00-05:00"})
+        self.assertEqual(set(e), set(schemas.Event.__annotations__))
+
+    def test_threshold_and_missing_values(self):
+        """-3 % is below reader_a's -4 % threshold; FRED's '.' (no value) is skipped, not read as zero."""
+        snap = with_macro({"DHHNGSP": macro_doc({"2026-12-04": 4.0, "2026-12-07": ".", "2026-12-08": 3.88})})
+        self.assertEqual(ev.detect_events(snap, profiles=COMMODITY_PROFILES, commodities=True), [])
+        snap = with_macro({"DHHNGSP": macro_doc({"2026-12-04": 4.0, "2026-12-07": ".", "2026-12-08": 3.8})})
+        e = ev.detect_events(snap, profiles=COMMODITY_PROFILES, commodities=True)[0]
+        self.assertEqual((e["date"], e["prev_close"], e["pct_change"]), ("2026-12-08", 4.0, -5.0))
+
+    def test_only_series_a_reader_follows(self):
+        """Brent is in the snapshot but in no profile's indicators: not checked."""
+        snap = with_macro({"DCOILBRENTEU": macro_doc(self.WTI)})
+        self.assertEqual(ev.detect_events(snap, profiles=COMMODITY_PROFILES, commodities=True), [])
+
+    def test_observation_not_known_at_as_of_is_ignored(self):
+        snap = with_macro({"DCOILWTICO": macro_doc({**self.WTI, "2026-12-10": 40.0})})
+        self.assertEqual(ev.detect_events(snap, profiles=COMMODITY_PROFILES, commodities=True)[0]["date"], "2026-12-07")
+
+    def test_commodity_threshold_is_inclusive(self):
+        pct = (57.0 / 60.0 - 1) * 100
+        snap = with_macro({"DCOILWTICO": macro_doc(self.WTI)})
+        self.assertEqual(len(ev.scan(snap, profiles=COMMODITY_PROFILES, commodities=True, commodity_drop_pct=pct)[0]), 1)
+        self.assertEqual(ev.scan(snap, profiles=COMMODITY_PROFILES, commodities=True,
+                                 commodity_drop_pct=pct - 1e-9)[0], [])
+        out = ev.backtest(snap, profiles=COMMODITY_PROFILES[:1], grid=[], commodity_grid=[pct, pct - 1e-9])
+        self.assertEqual([r["events"] for r in out["rows"]], [1, 0])
+
+    def test_least_strict_threshold_across_readers(self):
+        rules = ev.commodity_rules(COMMODITY_PROFILES + [
+            {"profile_id": "c", "indicators": ["DCOILWTICO"], "thresholds": {"commodity_drop_pct": -2.0}}])
+        self.assertEqual(rules, {"DCOILWTICO": -2.0, "DHHNGSP": -4.0})
+
+    def test_default_commodity_threshold(self):
+        rules = ev.commodity_rules([{"profile_id": "c", "indicators": ["DHHNGSP"], "thresholds": {}}])
+        self.assertEqual(rules, {"DHHNGSP": ev.DEFAULT_COMMODITY_DROP_PCT})
+
+    def test_single_observation_is_noted(self):
+        snap = with_macro({"DCOILWTICO": macro_doc({"2026-12-07": 57.0})})
+        events, notes = ev.scan(snap, profiles=COMMODITY_PROFILES, commodities=True)
+        self.assertEqual(events, [])
+        self.assertTrue(any("DCOILWTICO: fewer than two observations" in n for n in notes))
+
+
+class BacktestTests(unittest.TestCase):
+    def test_counts_events_per_threshold_with_the_detection_rule(self):
+        """FAKEA falls 10 % on day -5 and 5.5 % on day -2; FAKEB falls 6 % on day -2. ZZBM flat."""
+        days = trading_days(DAY, 30)
+        a = {d: 100.0 for d in days}
+        for d in days[-5:]:
+            a[d] = 90.0
+        a[days[-2]] = a[days[-1]] = 90.0 * 0.945
+        b = {d: 50.0 for d in days}
+        b[days[-2]] = b[days[-1]] = 47.0
+        snap = snapshot({"FAKEA": price_doc(a), "FAKEB": price_doc(b), "ZZBM": price_doc(flat(100, n=30))})
+        out = ev.backtest(snap, profiles=PROFILES[:1], days=20, grid=[(-5.0, -3.0), (-8.0, -3.0)], commodity_grid=[])
+        rows = {(r["daily_drop_pct"], r["relative_pct"]): r for r in out["rows"]}
+        self.assertEqual(out["window"], [days[-20], days[-1]])
+        self.assertEqual((rows[(-5.0, -3.0)]["events"], rows[(-5.0, -3.0)]["days_with_any"],
+                          rows[(-5.0, -3.0)]["max_in_one_day"]), (3, 2, 2))
+        self.assertEqual(rows[(-8.0, -3.0)]["events"], 1)
+        self.assertEqual(rows[(-5.0, -3.0)]["events_per_day"], 0.15)
+        self.assertEqual(out["checked"]["reader_a"]["tickers"], ["FAKEA", "FAKEB"])
+
+    def test_backtest_matches_detect_on_the_last_day(self):
+        snap = snapshot({"FAKEA": price_doc(series(100, 90)), "FAKEB": price_doc(series(100, 99)),
+                         "ZZBM": price_doc(bench(100, 100))})
+        out = ev.backtest(snap, profiles=PROFILES[:1], days=1, grid=[(-5.0, -3.0)], commodity_grid=[])
+        self.assertEqual(out["rows"][0]["events"], len(ev.detect_events(snap, profiles=PROFILES[:1])))
+
+    def test_backtest_counts_commodities(self):
+        snap = with_macro({"DCOILWTICO": macro_doc({"2026-12-01": 60, "2026-12-02": 54, "2026-12-03": 54,
+                                                    "2026-12-04": 52})})
+        out = ev.backtest(snap, profiles=COMMODITY_PROFILES[:1], grid=[], commodity_grid=[-3.0, -8.0])
+        rows = {r["daily_drop_pct"]: r for r in out["rows"] if r["kind"] == "commodities"}
+        self.assertEqual((rows[-3.0]["events"], rows[-8.0]["events"]), (2, 1))
 
 
 class IntegrationTests(unittest.TestCase):
