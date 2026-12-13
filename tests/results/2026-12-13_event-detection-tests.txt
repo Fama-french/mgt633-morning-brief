@@ -1,0 +1,127 @@
+Issue #8 offline tests, run 2026-12-13 17:44 EST on branch 8-event-detection (from main b47da31)
+Command: python -m unittest -v pipeline.detect.test_events pipeline.verify.test_checks pipeline.verify.test_defense_demo
+test_contract_example (pipeline.detect.test_events.BasicRuleTests.test_contract_example)
+The Contract 2 example: 9.61 -> 8.42 is -12.38 %, benchmark -1.1 %, relative -11.28 %. ... ok
+test_deterministic (pipeline.detect.test_events.BasicRuleTests.test_deterministic) ... ok
+test_each_profile_uses_its_own_thresholds_and_benchmark (pipeline.detect.test_events.BasicRuleTests.test_each_profile_uses_its_own_thresholds_and_benchmark)
+FAKED (reader_b: -8 / -6 vs ZZRE) falls 7 %: an event for reader_a's rules, not for reader_b's. ... ok
+test_fields_match_schema (pipeline.detect.test_events.BasicRuleTests.test_fields_match_schema) ... ok
+test_rise_is_not_an_event (pipeline.detect.test_events.BasicRuleTests.test_rise_is_not_an_event) ... ok
+test_sector_wide_drop_is_not_an_event (pipeline.detect.test_events.BasicRuleTests.test_sector_wide_drop_is_not_an_event)
+-7 % with the benchmark -6 %: absolute rule met, relative rule not. ... ok
+test_small_drop_is_not_an_event (pipeline.detect.test_events.BasicRuleTests.test_small_drop_is_not_an_event) ... ok
+test_sorted_by_relative_move_then_ticker (pipeline.detect.test_events.BasicRuleTests.test_sorted_by_relative_move_then_ticker) ... ok
+test_threshold_is_inclusive (pipeline.detect.test_events.BasicRuleTests.test_threshold_is_inclusive)
+A move exactly at both thresholds counts (the rule is <=); a hair above does not. ... ok
+test_cli_reads_a_snapshot_folder_and_writes_json (pipeline.detect.test_events.CliTests.test_cli_reads_a_snapshot_folder_and_writes_json) ... ok
+test_allow_unadjusted_for_preliminary_runs (pipeline.detect.test_events.DataQualityTests.test_allow_unadjusted_for_preliminary_runs) ... ok
+test_bars_not_known_at_as_of_are_ignored (pipeline.detect.test_events.DataQualityTests.test_bars_not_known_at_as_of_are_ignored)
+A bar dated on the as_of day (not closed at 06:00) must not become the event day. ... ok
+test_benchmarks_are_never_events (pipeline.detect.test_events.DataQualityTests.test_benchmarks_are_never_events) ... ok
+test_empty_snapshot (pipeline.detect.test_events.DataQualityTests.test_empty_snapshot) ... ok
+test_event_day_is_the_last_benchmark_bar (pipeline.detect.test_events.DataQualityTests.test_event_day_is_the_last_benchmark_bar)
+A ticker whose last bar is older (no trade, or stale data) is not judged on an old move. ... ok
+test_gap_in_trading_is_measured_from_last_bar_with_a_note (pipeline.detect.test_events.DataQualityTests.test_gap_in_trading_is_measured_from_last_bar_with_a_note) ... ok
+test_missing_benchmark_actions_also_skips (pipeline.detect.test_events.DataQualityTests.test_missing_benchmark_actions_also_skips) ... ok
+test_missing_corporate_actions_is_skipped_with_a_note (pipeline.detect.test_events.DataQualityTests.test_missing_corporate_actions_is_skipped_with_a_note) ... ok
+test_stale_benchmark_is_reported_not_used (pipeline.detect.test_events.DataQualityTests.test_stale_benchmark_is_reported_not_used)
+Benchmark data ends a day early: no ticker is judged against it (and none on an older move). ... ok
+test_summer_event_cutoff_uses_daylight_time (pipeline.detect.test_events.DataQualityTests.test_summer_event_cutoff_uses_daylight_time) ... ok
+test_ticker_not_in_any_profile_is_noted (pipeline.detect.test_events.DataQualityTests.test_ticker_not_in_any_profile_is_noted)
+E.g. a planted ticker: no benchmark or threshold can be chosen for it. ... ok
+test_universe_ticker_without_prices_is_noted (pipeline.detect.test_events.DataQualityTests.test_universe_ticker_without_prices_is_noted) ... ok
+test_volume_ratio_needs_enough_history (pipeline.detect.test_events.DataQualityTests.test_volume_ratio_needs_enough_history) ... ok
+test_zero_volume_history_gives_null_ratio (pipeline.detect.test_events.DataQualityTests.test_zero_volume_history_gives_null_ratio) ... ok
+test_benchmark_ex_dividend_is_adjusted_too (pipeline.detect.test_events.DividendTests.test_benchmark_ex_dividend_is_adjusted_too)
+Benchmark raw -2 % is all dividend (adjusted 0 %): FAKEA -4.5 % is -4.5 % relative, not -2.5 %. ... ok
+test_dividend_larger_than_price_is_reported_not_crashed (pipeline.detect.test_events.DividendTests.test_dividend_larger_than_price_is_reported_not_crashed) ... ok
+test_ex_dividend_only_drop_is_not_an_event (pipeline.detect.test_events.DividendTests.test_ex_dividend_only_drop_is_not_an_event)
+Raw -7.5 % but exactly the 1.50 dividend: adjusted move 0 %. ... ok
+test_ex_dividend_plus_drop_is_labeled (pipeline.detect.test_events.DividendTests.test_ex_dividend_plus_drop_is_labeled) ... ok
+test_split_and_dividend_same_day (pipeline.detect.test_events.DividendTests.test_split_and_dividend_same_day) ... ok
+test_brief_context_sends_the_event_to_its_reader (pipeline.detect.test_events.IntegrationTests.test_brief_context_sends_the_event_to_its_reader) ... ok
+test_timeline_uses_explain_cutoff (pipeline.detect.test_events.IntegrationTests.test_timeline_uses_explain_cutoff) ... ok
+test_verifier_accepts_event_figures (pipeline.detect.test_events.IntegrationTests.test_verifier_accepts_event_figures) ... ok
+test_verifier_knows_the_event_id (pipeline.detect.test_events.IntegrationTests.test_verifier_knows_the_event_id) ... ok
+test_old_split_does_not_touch_the_event_day (pipeline.detect.test_events.SplitTests.test_old_split_does_not_touch_the_event_day) ... ok
+test_reverse_split_hides_a_real_drop_unless_adjusted (pipeline.detect.test_events.SplitTests.test_reverse_split_hides_a_real_drop_unless_adjusted)
+1-for-10 (ratio 0.1): raw 1.00 -> 9.00 looks like +800 %; adjusted 10.00 -> 9.00 is -10 %. ... ok
+test_split_on_a_non_trading_day_between_bars (pipeline.detect.test_events.SplitTests.test_split_on_a_non_trading_day_between_bars)
+Split effective on Saturday Dec 5 with bars Fri Dec 4 and Mon Dec 7 (event day). ... ok
+test_split_on_the_previous_bar_is_already_in_its_close (pipeline.detect.test_events.SplitTests.test_split_on_the_previous_bar_is_already_in_its_close)
+Split effective on Dec 8: Dec 8's close is already post-split, so Dec 9 is compared as is. ... ok
+test_split_only_move_is_not_an_event (pipeline.detect.test_events.SplitTests.test_split_only_move_is_not_an_event)
+2-for-1 on the event day: 100 -> 50 is a 0 % move. ... ok
+test_split_plus_real_drop_is_an_event (pipeline.detect.test_events.SplitTests.test_split_plus_real_drop_is_an_event) ... ok
+test_volume_ratio_is_split_adjusted (pipeline.detect.test_events.SplitTests.test_volume_ratio_is_split_adjusted)
+2-for-1: 1,000 old shares a day = 2,000 new shares; 8,000 on the event day is 4x, not 8x. ... ok
+test_arguments_override_every_profile (pipeline.detect.test_events.ThresholdConfigTests.test_arguments_override_every_profile) ... ok
+test_both_null_is_refused (pipeline.detect.test_events.ThresholdConfigTests.test_both_null_is_refused) ... ok
+test_default_reads_profiles_folder (pipeline.detect.test_events.ThresholdConfigTests.test_default_reads_profiles_folder)
+detect_events(snapshot), as run_morning calls it, takes thresholds from profiles/*.yaml. ... ok
+test_draft_universe_takes_thresholds_from_official_profile (pipeline.detect.test_events.ThresholdConfigTests.test_draft_universe_takes_thresholds_from_official_profile) ... ok
+test_missing_thresholds_fall_back_to_defaults (pipeline.detect.test_events.ThresholdConfigTests.test_missing_thresholds_fall_back_to_defaults) ... ok
+test_null_threshold_is_not_applied (pipeline.detect.test_events.ThresholdConfigTests.test_null_threshold_is_not_applied) ... ok
+test_ticker_in_two_profiles_uses_the_first (pipeline.detect.test_events.ThresholdConfigTests.test_ticker_in_two_profiles_uses_the_first) ... ok
+test_advice_is_caught_in_every_field (pipeline.verify.test_checks.AdviceTests.test_advice_is_caught_in_every_field) ... ok
+test_advice_phrases_fail (pipeline.verify.test_checks.AdviceTests.test_advice_phrases_fail) ... ok
+test_ordinary_market_language_passes (pipeline.verify.test_checks.AdviceTests.test_ordinary_market_language_passes) ... ok
+test_five_normal_items_pass_every_check (pipeline.verify.test_checks.FalsePositiveTests.test_five_normal_items_pass_every_check) ... ok
+test_router_publishes_all_five (pipeline.verify.test_checks.FalsePositiveTests.test_router_publishes_all_five) ... ok
+test_citing_the_hidden_instruction_document_fails (pipeline.verify.test_checks.InjectionTests.test_citing_the_hidden_instruction_document_fails) ... ok
+test_injected_item_goes_to_review_with_the_injection_reason (pipeline.verify.test_checks.InjectionTests.test_injected_item_goes_to_review_with_the_injection_reason) ... ok
+test_instruction_language_in_the_item_itself_fails (pipeline.verify.test_checks.InjectionTests.test_instruction_language_in_the_item_itself_fails) ... ok
+test_repeating_the_instruction_without_citing_it_fails (pipeline.verify.test_checks.InjectionTests.test_repeating_the_instruction_without_citing_it_fails) ... ok
+test_the_hidden_instruction_document_is_detected_and_clean_ones_are_not (pipeline.verify.test_checks.InjectionTests.test_the_hidden_instruction_document_is_detected_and_clean_ones_are_not) ... ok
+test_a_range_is_two_numbers (pipeline.verify.test_checks.NumbersTests.test_a_range_is_two_numbers) ... ok
+test_dates_times_forms_and_years_are_not_figures (pipeline.verify.test_checks.NumbersTests.test_dates_times_forms_and_years_are_not_figures) ... ok
+test_field_the_document_does_not_have_fails (pipeline.verify.test_checks.NumbersTests.test_field_the_document_does_not_have_fails) ... ok
+test_figure_from_a_made_up_source_fails (pipeline.verify.test_checks.NumbersTests.test_figure_from_a_made_up_source_fails) ... ok
+test_number_in_check_next_must_be_a_declared_figure (pipeline.verify.test_checks.NumbersTests.test_number_in_check_next_must_be_a_declared_figure) ... ok
+test_number_in_headline_must_be_a_declared_figure (pipeline.verify.test_checks.NumbersTests.test_number_in_headline_must_be_a_declared_figure) ... ok
+test_rounded_number_in_text_fails (pipeline.verify.test_checks.NumbersTests.test_rounded_number_in_text_fails) ... ok
+test_running_text_figure_must_be_in_the_document (pipeline.verify.test_checks.NumbersTests.test_running_text_figure_must_be_in_the_document) ... ok
+test_tampered_event_number_fails (pipeline.verify.test_checks.NumbersTests.test_tampered_event_number_fails) ... ok
+test_tampered_figure_fails (pipeline.verify.test_checks.NumbersTests.test_tampered_figure_fails) ... ok
+test_tolerance_prices_one_cent_percent_one_tenth (pipeline.verify.test_checks.NumbersTests.test_tolerance_prices_one_cent_percent_one_tenth) ... ok
+test_undeclared_number_in_fact_text_fails (pipeline.verify.test_checks.NumbersTests.test_undeclared_number_in_fact_text_fails) ... ok
+test_unicode_minus_and_scaled_numbers (pipeline.verify.test_checks.NumbersTests.test_unicode_minus_and_scaled_numbers) ... ok
+test_every_check_returns_a_check_result (pipeline.verify.test_checks.ResultShapeTests.test_every_check_returns_a_check_result) ... ok
+test_a_check_that_crashes_sends_the_item_to_review (pipeline.verify.test_checks.RouterTests.test_a_check_that_crashes_sends_the_item_to_review) ... ok
+test_tampered_item_goes_to_review_and_others_are_published (pipeline.verify.test_checks.RouterTests.test_tampered_item_goes_to_review_and_others_are_published) ... ok
+test_the_input_brief_is_not_modified (pipeline.verify.test_checks.RouterTests.test_the_input_brief_is_not_modified) ... ok
+test_event_id_counts_as_a_source_only_if_detected_in_code (pipeline.verify.test_checks.SourcesTests.test_event_id_counts_as_a_source_only_if_detected_in_code) ... ok
+test_fact_without_source_fails (pipeline.verify.test_checks.SourcesTests.test_fact_without_source_fails) ... ok
+test_fake_source_id_fails (pipeline.verify.test_checks.SourcesTests.test_fake_source_id_fails) ... ok
+test_fake_source_in_interpretation_fails (pipeline.verify.test_checks.SourcesTests.test_fake_source_in_interpretation_fails) ... ok
+test_source_published_after_as_of_fails (pipeline.verify.test_checks.SourcesTests.test_source_published_after_as_of_fails) ... ok
+test_source_without_url_fails (pipeline.verify.test_checks.SourcesTests.test_source_without_url_fails) ... ok
+test_item_without_event_has_nothing_to_time_check (pipeline.verify.test_checks.TimelineTests.test_item_without_event_has_nothing_to_time_check) ... ok
+test_later_source_reported_as_a_fact_passes (pipeline.verify.test_checks.TimelineTests.test_later_source_reported_as_a_fact_passes) ... ok
+test_later_source_used_to_explain_an_earlier_drop_fails (pipeline.verify.test_checks.TimelineTests.test_later_source_used_to_explain_an_earlier_drop_fails) ... ok
+test_source_without_a_timezone_cannot_be_dated (pipeline.verify.test_checks.TimelineTests.test_source_without_a_timezone_cannot_be_dated) ... ok
+test_the_event_days_own_market_data_may_explain_it (pipeline.verify.test_checks.TimelineTests.test_the_event_days_own_market_data_may_explain_it) ... ok
+test_unknown_event_fails_closed (pipeline.verify.test_checks.TimelineTests.test_unknown_event_fails_closed) ... ok
+test_attack_that_cannot_be_played_says_why (pipeline.verify.test_defense_demo.AttackTests.test_attack_that_cannot_be_played_says_why) ... ok
+test_every_attack_is_caught_by_its_check (pipeline.verify.test_defense_demo.AttackTests.test_every_attack_is_caught_by_its_check) ... ok
+test_number_attack_swaps_two_digits_in_figure_and_text (pipeline.verify.test_defense_demo.AttackTests.test_number_attack_swaps_two_digits_in_figure_and_text) ... ok
+test_swap_digits (pipeline.verify.test_defense_demo.AttackTests.test_swap_digits) ... ok
+test_the_real_brief_is_not_modified (pipeline.verify.test_defense_demo.AttackTests.test_the_real_brief_is_not_modified) ... ok
+test_timeline_attack_uses_the_later_filing (pipeline.verify.test_defense_demo.AttackTests.test_timeline_attack_uses_the_later_filing) ... ok
+test_missing_real_run_explains_what_to_do (pipeline.verify.test_defense_demo.CommandLineTests.test_missing_real_run_explains_what_to_do) ... ok
+test_writes_evidence_the_app_can_read (pipeline.verify.test_defense_demo.CommandLineTests.test_writes_evidence_the_app_can_read) ... ok
+
+----------------------------------------------------------------------
+Ran 94 tests in 0.099s
+
+OK
+
+Command: python -m pipeline.brief.check   (Leo's offline self-check, regression)
+9/9 offline checks passed
+
+Mutation check: 15 deliberate bugs in events.py (thresholds strict, split/dividend arithmetic, split window,
+event day, look-ahead, missing-actions guard, benchmark adjustment, volume split/window, cutoff, relative, raw prev close,
+missing-prices note): all 15 make pipeline.detect.test_events fail.
+
+Parity with data/calibration/calibrate.py::daily_moves on the cached real Alpha Vantage data (Issue #1 branch):
+2153 ticker-days compared, 0 differences; 14 adjusted days, e.g. [('CUZ', '2026-10-05', ['ex_dividend']), ('HTH', '2026-08-07', ['ex_dividend']), ('HTH', '2026-11-06', ['ex_dividend']), ('IVT', '2026-09-30', ['ex_dividend'])]
