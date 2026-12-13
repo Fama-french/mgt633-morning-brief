@@ -1,0 +1,36 @@
+Issue #3 offline unit tests, run 2026-12-12 15:33 EST, branch 3-fetchers at 4e927af
+Command: python -m unittest -v pipeline.fetch.test_fetch
+test_budget_can_never_exceed_25 (pipeline.fetch.test_fetch.BudgetTests.test_budget_can_never_exceed_25) ... ok
+test_budget_stops_a_run_and_keeps_order (pipeline.fetch.test_fetch.BudgetTests.test_budget_stops_a_run_and_keeps_order) ... ok
+test_failed_request_still_counts (pipeline.fetch.test_fetch.BudgetTests.test_failed_request_still_counts) ... ok
+test_plan_sends_nothing_and_refuses_placeholders (pipeline.fetch.test_fetch.BudgetTests.test_plan_sends_nothing_and_refuses_placeholders) ... ok
+test_404_returns_none_and_is_not_cached (pipeline.fetch.test_fetch.EdgarTests.test_404_returns_none_and_is_not_cached) ... ok
+test_acceptance_time_converted_to_eastern_with_offset (pipeline.fetch.test_fetch.EdgarTests.test_acceptance_time_converted_to_eastern_with_offset) ... ok
+test_acceptance_time_tolerates_other_formats_and_missing_values (pipeline.fetch.test_fetch.EdgarTests.test_acceptance_time_tolerates_other_formats_and_missing_values) ... ok
+test_filing_with_unknown_acceptance_time_is_excluded_under_a_cutoff (pipeline.fetch.test_fetch.EdgarTests.test_filing_with_unknown_acceptance_time_is_excluded_under_a_cutoff) ... ok
+test_filters_forms_and_cuts_on_exact_acceptance_time (pipeline.fetch.test_fetch.EdgarTests.test_filters_forms_and_cuts_on_exact_acceptance_time) ... ok
+test_html_to_text (pipeline.fetch.test_fetch.EdgarTests.test_html_to_text) ... ok
+test_invalid_json_reply_is_not_cached (pipeline.fetch.test_fetch.EdgarTests.test_invalid_json_reply_is_not_cached) ... ok
+test_press_release_exhibits_parsed (pipeline.fetch.test_fetch.EdgarTests.test_press_release_exhibits_parsed) ... ok
+test_ticker_lookup_including_suffixes (pipeline.fetch.test_fetch.EdgarTests.test_ticker_lookup_including_suffixes) ... ok
+test_date_rule_is_configurable (pipeline.fetch.test_fetch.FredTests.test_date_rule_is_configurable) ... ok
+test_requests_use_the_real_time_date_and_skip_missing_values (pipeline.fetch.test_fetch.FredTests.test_requests_use_the_real_time_date_and_skip_missing_values) ... ok
+test_wider_cached_file_is_reused_narrower_is_not (pipeline.fetch.test_fetch.FredTests.test_wider_cached_file_is_reused_narrower_is_not) ... ok
+test_http_error_raises_without_url (pipeline.fetch.test_fetch.MessageTests.test_http_error_raises_without_url) ... ok
+test_premium_news_is_unavailable_not_cached_and_counted (pipeline.fetch.test_fetch.MessageTests.test_premium_news_is_unavailable_not_cached_and_counted) ... ok
+test_rate_limit_note_is_not_cached (pipeline.fetch.test_fetch.MessageTests.test_rate_limit_note_is_not_cached) ... ok
+test_edgar_and_fred_rerun_send_nothing (pipeline.fetch.test_fetch.RerunUsesCacheTests.test_edgar_and_fred_rerun_send_nothing) ... ok
+test_second_run_of_a_universe_sends_zero_requests (pipeline.fetch.test_fetch.RerunUsesCacheTests.test_second_run_of_a_universe_sends_zero_requests) ... ok
+test_fetch_code_reads_secrets_only_through_config (pipeline.fetch.test_fetch.SecretTests.test_fetch_code_reads_secrets_only_through_config) ... ok
+test_key_not_in_cache_file_or_messages (pipeline.fetch.test_fetch.SecretTests.test_key_not_in_cache_file_or_messages) ... ok
+test_missing_credentials_fail_clearly (pipeline.fetch.test_fetch.SecretTests.test_missing_credentials_fail_clearly) ... ok
+test_network_error_drops_url_with_key (pipeline.fetch.test_fetch.SecretTests.test_network_error_drops_url_with_key) ... ok
+test_real_credentials_appear_in_no_repo_source_file (pipeline.fetch.test_fetch.SecretTests.test_real_credentials_appear_in_no_repo_source_file) ... ok
+test_user_agent_sent_but_not_stored (pipeline.fetch.test_fetch.SecretTests.test_user_agent_sent_but_not_stored) ... ok
+test_cache_writes_are_atomic (pipeline.fetch.test_fetch.UniverseTests.test_cache_writes_are_atomic) ... ok
+test_reads_calibration_and_profile_formats (pipeline.fetch.test_fetch.UniverseTests.test_reads_calibration_and_profile_formats) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.030s
+
+OK
