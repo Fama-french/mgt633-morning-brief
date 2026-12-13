@@ -144,7 +144,19 @@ def check_too_many_items() -> None:
     assert any("maximum is 5" in e for e in errors)
 
 
-OFFLINE = [check_context, check_valid_reply, check_fenced_and_prose, check_not_json, check_bad_item_isolated,
+def check_openrouter_slugs() -> None:
+    from pipeline.brief.llm import openrouter_slug
+    assert openrouter_slug("claude-opus-5-5") == "anthropic/claude-opus-5.5"
+    assert openrouter_slug("claude-haiku-5-5") == "anthropic/claude-haiku-5.5"
+    assert openrouter_slug("anthropic/claude-sonnet-5.5") == "anthropic/claude-sonnet-5.5"
+    try:
+        openrouter_slug("anthropic/claude-opus-5.5:online")
+    except ValueError:
+        return
+    raise AssertionError("a web-search (:online) model variant was allowed")
+
+
+OFFLINE = [check_openrouter_slugs, check_context, check_valid_reply, check_fenced_and_prose, check_not_json, check_bad_item_isolated,
            check_model_cannot_prefill_checks, check_top_level_repairs, check_too_many_items]
 
 
@@ -161,7 +173,8 @@ def run_live(backend: str, model: str, prompt_version: str) -> int:
     print(f"live: backend={backend} model={model} schema_ok={run_log['schema_ok']} items={len(brief['items'])} "
           f"tokens in/out/cache_read/cache_write={run_log['input_tokens']}/{run_log['output_tokens']}/"
           f"{run_log['cache_read_tokens']}/{run_log['cache_write_tokens']} cost_usd={run_log['cost_usd']} "
-          f"duration_s={run_log['duration_s']}")
+          f"({run_log.get('cost_source')}) duration_s={run_log['duration_s']} "
+          f"provider={run_log.get('provider')} finish={run_log.get('finish_reason')}")
     for e in run_log["schema_errors"]:
         print("  schema:", e)
     print(f"  outputs: {out}")

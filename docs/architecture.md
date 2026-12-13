@@ -95,3 +95,6 @@ Token counts come from the model's own usage report, never estimated.
 Extra fields: `ran_at`, `raw_reply_path`, `schema_ok`, `schema_errors` (list), `context` (how many sources were sent,
 dropped, truncated or ignored as after `as_of`), and for `claude_code` `num_turns` and `model_usage` (per-model breakdown
 straight from Claude Code, which shows that no other model was called).
+Both backends add `cost_source` (`claude_code_list_price_estimate`, not a bill, or `openrouter_billed`) and `finish_reason`.
+`openrouter` also adds `model_slug`, `provider` (which host served the call), `reasoning_tokens` and `generation_id`
+(look-up key on openrouter.ai/activity, to double-check a cost).
