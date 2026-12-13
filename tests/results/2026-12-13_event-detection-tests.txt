@@ -1,5 +1,9 @@
-Issue #8 offline tests, run 2026-12-13 17:44 EST on branch 8-event-detection (from main b47da31)
+Issue #8 offline tests, run 2026-12-13 18:01 EST on branch 8-event-detection (from main b47da31)
 Command: python -m unittest -v pipeline.detect.test_events pipeline.verify.test_checks pipeline.verify.test_defense_demo
+test_backtest_counts_commodities (pipeline.detect.test_events.BacktestTests.test_backtest_counts_commodities) ... ok
+test_backtest_matches_detect_on_the_last_day (pipeline.detect.test_events.BacktestTests.test_backtest_matches_detect_on_the_last_day) ... ok
+test_counts_events_per_threshold_with_the_detection_rule (pipeline.detect.test_events.BacktestTests.test_counts_events_per_threshold_with_the_detection_rule)
+FAKEA falls 10 % on day -5 and 5.5 % on day -2; FAKEB falls 6 % on day -2. ZZBM flat. ... ok
 test_contract_example (pipeline.detect.test_events.BasicRuleTests.test_contract_example)
 The Contract 2 example: 9.61 -> 8.42 is -12.38 %, benchmark -1.1 %, relative -11.28 %. ... ok
 test_deterministic (pipeline.detect.test_events.BasicRuleTests.test_deterministic) ... ok
@@ -14,6 +18,18 @@ test_sorted_by_relative_move_then_ticker (pipeline.detect.test_events.BasicRuleT
 test_threshold_is_inclusive (pipeline.detect.test_events.BasicRuleTests.test_threshold_is_inclusive)
 A move exactly at both thresholds counts (the rule is <=); a hair above does not. ... ok
 test_cli_reads_a_snapshot_folder_and_writes_json (pipeline.detect.test_events.CliTests.test_cli_reads_a_snapshot_folder_and_writes_json) ... ok
+test_commodity_threshold_is_inclusive (pipeline.detect.test_events.CommodityTests.test_commodity_threshold_is_inclusive) ... ok
+test_default_commodity_threshold (pipeline.detect.test_events.CommodityTests.test_default_commodity_threshold) ... ok
+test_least_strict_threshold_across_readers (pipeline.detect.test_events.CommodityTests.test_least_strict_threshold_across_readers) ... ok
+test_observation_not_known_at_as_of_is_ignored (pipeline.detect.test_events.CommodityTests.test_observation_not_known_at_as_of_is_ignored) ... ok
+test_off_by_default (pipeline.detect.test_events.CommodityTests.test_off_by_default)
+Commodity events have no benchmark (null fields), which Contract 2 doesn't allow yet. ... ok
+test_only_series_a_reader_follows (pipeline.detect.test_events.CommodityTests.test_only_series_a_reader_follows)
+Brent is in the snapshot but in no profile's indicators: not checked. ... ok
+test_single_observation_is_noted (pipeline.detect.test_events.CommodityTests.test_single_observation_is_noted) ... ok
+test_threshold_and_missing_values (pipeline.detect.test_events.CommodityTests.test_threshold_and_missing_values)
+-3 % is below reader_a's -4 % threshold; FRED's '.' (no value) is skipped, not read as zero. ... ok
+test_wti_drop_is_an_event (pipeline.detect.test_events.CommodityTests.test_wti_drop_is_an_event) ... ok
 test_allow_unadjusted_for_preliminary_runs (pipeline.detect.test_events.DataQualityTests.test_allow_unadjusted_for_preliminary_runs) ... ok
 test_bars_not_known_at_as_of_are_ignored (pipeline.detect.test_events.DataQualityTests.test_bars_not_known_at_as_of_are_ignored)
 A bar dated on the as_of day (not closed at 06:00) must not become the event day. ... ok
@@ -32,13 +48,15 @@ E.g. a planted ticker: no benchmark or threshold can be chosen for it. ... ok
 test_universe_ticker_without_prices_is_noted (pipeline.detect.test_events.DataQualityTests.test_universe_ticker_without_prices_is_noted) ... ok
 test_volume_ratio_needs_enough_history (pipeline.detect.test_events.DataQualityTests.test_volume_ratio_needs_enough_history) ... ok
 test_zero_volume_history_gives_null_ratio (pipeline.detect.test_events.DataQualityTests.test_zero_volume_history_gives_null_ratio) ... ok
-test_benchmark_ex_dividend_is_adjusted_too (pipeline.detect.test_events.DividendTests.test_benchmark_ex_dividend_is_adjusted_too)
-Benchmark raw -2 % is all dividend (adjusted 0 %): FAKEA -4.5 % is -4.5 % relative, not -2.5 %. ... ok
-test_dividend_larger_than_price_is_reported_not_crashed (pipeline.detect.test_events.DividendTests.test_dividend_larger_than_price_is_reported_not_crashed) ... ok
-test_ex_dividend_only_drop_is_not_an_event (pipeline.detect.test_events.DividendTests.test_ex_dividend_only_drop_is_not_an_event)
-Raw -7.5 % but exactly the 1.50 dividend: adjusted move 0 %. ... ok
-test_ex_dividend_plus_drop_is_labeled (pipeline.detect.test_events.DividendTests.test_ex_dividend_plus_drop_is_labeled) ... ok
+test_benchmark_is_split_adjusted (pipeline.detect.test_events.DividendTests.test_benchmark_is_split_adjusted)
+ZZBM 2-for-1 on the event day (100 -> 50) is 0 %, so FAKEA -6 % is -6 % relative, not +44 %. ... ok
+test_ex_dividend_trap_is_flagged_not_suppressed (pipeline.detect.test_events.DividendTests.test_ex_dividend_trap_is_flagged_not_suppressed)
+Issue #8: the ex-dividend trap shows up with adjustments=['ex_dividend']. Raw -7.5 %, all of it the 1.50 ... ok
+test_ex_dividend_with_small_move_is_not_an_event (pipeline.detect.test_events.DividendTests.test_ex_dividend_with_small_move_is_not_an_event)
+The flag never creates an event on its own: -2 % on an ex-dividend day stays below the threshold. ... ok
+test_old_dividend_is_not_flagged (pipeline.detect.test_events.DividendTests.test_old_dividend_is_not_flagged) ... ok
 test_split_and_dividend_same_day (pipeline.detect.test_events.DividendTests.test_split_and_dividend_same_day) ... ok
+test_zero_previous_close_is_reported_not_crashed (pipeline.detect.test_events.DividendTests.test_zero_previous_close_is_reported_not_crashed) ... ok
 test_brief_context_sends_the_event_to_its_reader (pipeline.detect.test_events.IntegrationTests.test_brief_context_sends_the_event_to_its_reader) ... ok
 test_timeline_uses_explain_cutoff (pipeline.detect.test_events.IntegrationTests.test_timeline_uses_explain_cutoff) ... ok
 test_verifier_accepts_event_figures (pipeline.detect.test_events.IntegrationTests.test_verifier_accepts_event_figures) ... ok
@@ -112,16 +130,19 @@ test_missing_real_run_explains_what_to_do (pipeline.verify.test_defense_demo.Com
 test_writes_evidence_the_app_can_read (pipeline.verify.test_defense_demo.CommandLineTests.test_writes_evidence_the_app_can_read) ... ok
 
 ----------------------------------------------------------------------
-Ran 94 tests in 0.099s
+Ran 107 tests in 0.102s
 
 OK
 
 Command: python -m pipeline.brief.check   (Leo's offline self-check, regression)
 9/9 offline checks passed
 
-Mutation check: 15 deliberate bugs in events.py (thresholds strict, split/dividend arithmetic, split window,
-event day, look-ahead, missing-actions guard, benchmark adjustment, volume split/window, cutoff, relative, raw prev close,
-missing-prices note): all 15 make pipeline.detect.test_events fail.
+Mutation check: 23 deliberate bugs in events.py, one at a time (strict thresholds for stocks and commodities,
+split arithmetic and window, dividend flag and window, event day, look-ahead, missing-actions guard, benchmark
+adjustment, volume split and window, cutoff, relative move, prev close, missing-prices note, commodities on by
+default, commodity threshold choice and series filter, FRED missing values, backtest window and boundary):
+all 23 make pipeline.detect.test_events fail.
 
-Parity with data/calibration/calibrate.py::daily_moves on the cached real Alpha Vantage data (Issue #1 branch):
-2153 ticker-days compared, 0 differences; 14 adjusted days, e.g. [('CUZ', '2026-10-05', ['ex_dividend']), ('HTH', '2026-08-07', ['ex_dividend']), ('HTH', '2026-11-06', ['ex_dividend']), ('IVT', '2026-09-30', ['ex_dividend'])]
+Parity with data/calibration/calibrate.py on the cached real data (Alpha Vantage + FRED; Issue #1 branch):
+stocks: 2153 ticker-days compared, 0 differences (14 ex-dividend days, flagged not subtracted)
+commodities: 3774 series-days compared, 0 differences
