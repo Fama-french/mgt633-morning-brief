@@ -1,7 +1,7 @@
 """Shared data contracts (see docs/architecture.md). Change only via a 'Contract change' PR."""
 from __future__ import annotations
 
-from typing import Literal, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 
 # ---- Contract 1: one line of data/snapshots/<date>/sources.jsonl --------------------------
@@ -92,10 +92,25 @@ class RunLog(TypedDict):
     backend: Literal["claude_code", "openrouter"]
     model: str
     prompt_version: str
-    input_tokens: int
+    input_tokens: int              # uncached input only; total = input + cache_read + cache_write
     output_tokens: int
     cache_read_tokens: int
     cache_write_tokens: int
     cost_usd: float | None
     duration_s: float
     prompt_path: str
+    # Added by pipeline/brief/generate.py (issue #9):
+    ran_at: NotRequired[str]
+    raw_reply_path: NotRequired[str]
+    schema_ok: NotRequired[bool]
+    schema_errors: NotRequired[list[str]]
+    context: NotRequired[dict]              # sources sent / dropped / truncated / ignored as after as_of
+    num_turns: NotRequired[int]             # claude_code only
+    model_usage: NotRequired[dict]          # claude_code only: per-model tokens and cost from Claude Code
+    cost_source: NotRequired[Literal["claude_code_list_price_estimate", "openrouter_billed"]]
+    finish_reason: NotRequired[str | None]
+    # openrouter only (issue #21):
+    model_slug: NotRequired[str]            # e.g. "anthropic/claude-opus-5.5"
+    provider: NotRequired[str | None]       # host that served the call
+    reasoning_tokens: NotRequired[int]
+    generation_id: NotRequired[str | None]

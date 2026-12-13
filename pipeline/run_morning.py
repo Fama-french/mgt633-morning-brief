@@ -44,13 +44,14 @@ def main() -> None:
         out_dir = day_dir / profile["profile_id"]
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        brief, run_log, prompt_text = generate_brief(
+        brief, run_log, prompt_text, raw_reply = generate_brief(
             snapshot, events, profile,
             backend=args.backend, model=args.model, prompt_version=args.prompt_version,
         )
         verified = verify_and_route(brief, snapshot, events)
 
         (out_dir / "prompt.txt").write_text(prompt_text, encoding="utf-8")
+        (out_dir / "raw_reply.txt").write_text(raw_reply, encoding="utf-8")
         (out_dir / "brief.json").write_text(json.dumps(brief, indent=2), encoding="utf-8")
         (out_dir / "verified.json").write_text(json.dumps(verified, indent=2), encoding="utf-8")
         (out_dir / "run_log.json").write_text(json.dumps(run_log, indent=2), encoding="utf-8")
@@ -61,7 +62,8 @@ def main() -> None:
 
         s = verified.get("summary", {})
         print(f"[{profile['profile_id']}] published={s.get('published')} needs_review={s.get('needs_review')} "
-              f"tokens in/out={run_log['input_tokens']}/{run_log['output_tokens']}")
+              f"tokens in/out={run_log['input_tokens']}/{run_log['output_tokens']} "
+              f"schema_ok={run_log['schema_ok']}")
 
 
 if __name__ == "__main__":
