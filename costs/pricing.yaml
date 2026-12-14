@@ -1,18 +1,68 @@
+# Prices used by costs/cost_model.py. USD. Every value is copied from the source named next to it.
+# Re-check before the final report and update checked_on.
+checked_on: 2026-12-14
+
 # Anthropic first-party API list prices, USD per 1M tokens.
-# Checked 2026-12-10 (Claude API docs). Re-check before the final report and update the date.
-# Cache write ≈ 1.25x input (5-min TTL); cache read as listed.
-checked_on: 2026-12-10
+# Source: https://platform.claude.com/docs/en/about-claude/pricing ("Model pricing" table), read 2026-12-14.
+# Columns there: base input | 5m cache writes | 1h cache writes | cache hits and refreshes | output.
 models:
   claude-opus-5-5:
     input: 4.00
+    cache_write_5m: 5.00
+    cache_write_1h: 8.00
+    cache_read: 0.20          # 0.05x base input on Opus 5.5
     output: 20.00
-    cache_read: 0.20
   claude-sonnet-5-5:
     input: 2.00
+    cache_write_5m: 2.50
+    cache_write_1h: 4.00
+    cache_read: 0.10          # 0.05x base input on Sonnet 5.5
     output: 10.00
-    cache_read: 0.10
-  claude-haiku-5-5:   # prices for prompts up to 100K tokens
+  claude-haiku-5-5:           # priced by prompt length: these rows are "for prompts up to 100,000 tokens"
     input: 0.10
+    cache_write_5m: 0.125
+    cache_write_1h: 0.20
+    cache_read: 0.01
     output: 0.50
-    cache_read: null  # TODO: check docs
-cache_write_multiplier: 1.25
+    long_prompt:              # "for prompts over 100,000 tokens"; prompt = input + cache reads + cache writes
+      threshold_tokens: 100000
+      input: 0.50
+      cache_write_5m: 0.625
+      cache_write_1h: 1.00
+      cache_read: 0.05
+      output: 2.50
+
+# Run logs record cache_write_tokens without the cache duration. Price them as 5-minute writes unless a run
+# says otherwise. This is an assumption, stated in every table that uses it.
+default_cache_write_ttl: 5m
+
+# Data sources, USD per month.
+data:
+  alpha_vantage_free:
+    usd_per_month: 0
+    limit: "25 requests/day"
+    source: "https://www.alphavantage.co/premium/ (read 2026-12-14)"
+  alpha_vantage_premium_entry:
+    usd_per_month: 49.99
+    limit: "75 requests/min, no daily limit"
+    source: "https://www.alphavantage.co/premium/ (read 2026-12-14; cheapest monthly plan)"
+  sec_edgar:
+    usd_per_month: 0
+    source: "https://www.sec.gov/os/accessing-edgar-data (public, free; fair-access limit 10 requests/s)"
+  fred:
+    usd_per_month: 0
+    source: "https://fred.stlouisfed.org/docs/api/fred/ (free API key)"
+
+# Today's cost of the job, signed by the team as decision D12 (docs/decisions.md).
+today_d12:
+  minutes_per_morning: 45
+  loaded_usd_per_hour: 120
+  mornings_per_month: 22
+  terminal_usd_per_month: 2500
+  source: "docs/decisions.md, D12 (signed 2026-12-10)"
+
+# Volumes the issue asks for (#16), and the class launch (2 readers x 22 mornings).
+volumes:
+  briefs_per_month: [100, 10000]
+  class_launch_briefs_per_month: 44
+  class_launch_note: "2 readers (Maya, Daniel) x 22 mornings; hosting free on Streamlit Community Cloud (report/02, launch plan)"
