@@ -1,0 +1,15 @@
+# T18: every link supports its claim (manual check, sample of 10). Owner: Anna.
+# After the baseline run, pick 10 facts from the two 12-10 briefs (5 per reader, spread over items), open each
+# cited source, and record whether it supports the fact. Fill `result` when done: pass if all 10 are supported.
+case: T18
+run_label: null          # e.g. baseline (the results folder the facts come from)
+checked_by: null
+checked_at: null         # YYYY-MM-DD
+result: pending          # pending | pass | fail
+sample: []
+#  - profile: maya_oil_gas
+#    item_rank: 1
+#    fact: "KBRY closed at $18.70 ..."
+#    source_id: price:KBRY
+#    supports: true       # true | false
+#    note: ""

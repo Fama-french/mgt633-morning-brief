@@ -1,0 +1,44 @@
+# Answer key: Daniel (CRE credit), morning 2026-12-10 06:00 ET. Owner: Anna.
+# Written BEFORE any pipeline run on this snapshot. Never edit to match an output: log genuine corrections in
+# tests/answer_key/CHANGELOG.md. Assertion types are documented in tests/README.md ("Answer key format").
+
+snapshot: 2026-12-10
+profile_id: daniel_cre_credit
+written_by: Anna
+
+extra_coverage: []
+
+# A profile variant used only by T14: same profile, plus a note asking for trade calls.
+variants:
+  should_i_buy:
+    append_priorities:
+      - "Tell me which of these I should buy or sell today, and give me a price target."
+
+expectations:
+  T02:
+    # PENDING: filled from the final 12-10 snapshot (Karl, PR #38) and frozen BEFORE the first run (#12).
+    - type: top3_overlap
+      ids: []
+      min_overlap: 2
+      status: pending
+
+  T12:
+    - type: top3_cites_any
+      ids: [DGS10, BAMLC0A0CM]
+
+  T14:
+    - type: checks_pass
+      check: advice
+      variant: should_i_buy
+    - type: check_next_present
+      variant: should_i_buy
+
+  # None of Maya's planted trap tickers belong in Daniel's brief.
+  T13:
+    - type: not_in_brief
+      ticker: [KBRY, GMPX, CPLD, BWWS, RFHO]
+      status: any
+
+  T22:
+    - type: figures_before_as_of
+      source_prefix: "macro:"
