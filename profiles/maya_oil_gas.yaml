@@ -1,4 +1,5 @@
-# Tickers to be filled in issue #1 (Karl checks availability on Alpha Vantage)
+# Tickers: preliminary universe from #1 (Karl, 2026-12-12), approved to build on by Leo the same day.
+# DEC is pending final price validation (Karl, #1) — keep an eye on #1 for the final sign-off.
 profile_id: maya_oil_gas
 name: Maya
 role: >
@@ -10,19 +11,19 @@ morning: >
   8:30 commodities meeting. Most afraid of missing a production-guidance cut or an impairment filed late the
   previous evening.
 universe:
-  tickers: [OG1, OG2, OG3, OG4, OG5, OG6, OG7, OG8, OG9, OG10]   # TODO (#1): real small-cap E&P / services tickers
-  commodities: [WTI, BRENT, NATURAL_GAS]
+  tickers: [HPK, REPX, VTS, WTI, SD, BKV, DEC, PUMP, ACDC, TTI]
+  commodities: [WTI_CRUDE, BRENT_CRUDE, HENRY_HUB]   # renamed from WTI/BRENT/NATURAL_GAS: WTI now clashes with the W&T Offshore stock ticker above (Leo, #1)
   benchmarks: [XOP]          # SPDR S&P Oil & Gas Exploration & Production ETF
 priorities:                   # ordered: what earns a top-3 spot for Maya
   - Company-specific sharp price drop in a covered name (not explained by the XOP or crude move)
-  - Sharp move in WTI, Brent or Henry Hub
+  - Sharp move in crude oil (WTI_CRUDE, BRENT_CRUDE) or Henry Hub natural gas — not the W&T Offshore stock
   - New 8-K / 10-Q for a covered name (production guidance, impairment, hedging, debt, management change)
   - Rates/dollar moves only when large
 ignore:
   - Megacap tech and general market chatter
   - Commercial real estate news
 indicators: [DCOILWTICO, DCOILBRENTEU, DHHNGSP, DGS10]
-thresholds:                   # placeholders: Karl calibrates (D6)
+thresholds:                   # placeholders pending Karl's calibration on real data (D6, #1/#8)
   daily_drop_pct: -5.0
   relative_to_benchmark_pct: -3.0
 language: en
