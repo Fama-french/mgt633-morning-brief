@@ -134,7 +134,8 @@ def load_profiles(path: str | Path | None = None) -> list[dict]:
     for pid, block in doc["profiles"].items():
         base = official.get(pid, {})
         out.append({"profile_id": pid,
-                    "universe": {"tickers": block.get("tickers") or [], "benchmarks": block.get("benchmarks") or []},
+                    "universe": {"tickers": block.get("tickers") or [], "benchmarks": block.get("benchmarks") or [],
+                                 "test_tickers": (base.get("universe") or {}).get("test_tickers") or []},
                     "indicators": base.get("indicators") or [],
                     "thresholds": block.get("thresholds") or base.get("thresholds") or {}})
     return out
@@ -156,7 +157,9 @@ def ticker_rules(profiles: list[dict], daily_drop_pct: float | None = None,
         if not benchmarks:
             notes.append(f"profile {p.get('profile_id')}: no benchmark, its tickers are not checked")
             continue
-        for t in uni.get("tickers") or []:
+        # test_tickers: Anna's planted fictional names (prices in snapshot planted/). Checked like real tickers;
+        # the snapshot builder ignores them, so it never requests data for them.
+        for t in list(uni.get("tickers") or []) + list(uni.get("test_tickers") or []):
             t = str(t).upper()
             if t in rules:
                 notes.append(f"{t}: in profiles {rules[t]['profile_id']} and {p.get('profile_id')}; "

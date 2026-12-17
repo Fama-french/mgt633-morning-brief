@@ -10,6 +10,9 @@ One YAML file per reader. The pipeline personalizes the brief from this file, an
 See [maya_oil_gas.yaml](maya_oil_gas.yaml). Fields:
 - `profile_id`, `name`, `role`, `morning`: who they are and how their morning works (plain words; the AI reads these)
 - `universe.tickers` / `universe.benchmarks`: what they follow
+- `universe.test_tickers` (optional): the planted fictional tickers for this reader. Detection and the brief
+  treat them like `tickers` (the model is not told they are tests); the snapshot builder ignores them, so it
+  never requests real data for them. Only Maya has them (all 5 traps are hers).
 - `priorities`: ordered list of what earns a top-3 spot *for this person*
 - `ignore`: what they do not want to see
 - `indicators`: FRED series they care about; `universe.commodities` for Maya

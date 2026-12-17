@@ -28,6 +28,9 @@ macro/<SERIES_ID>.json   FRED observations as known at as_of (use realtime_start
 sources.jsonl            ONE LINE PER DOCUMENT, the only text the AI may see (see below)
 planted/                 trap documents (same formats), fictional tickers, "planted": true
 ```
+Planted tickers are listed in the reader's profile under `universe.test_tickers`. Detection and the brief treat them
+like `universe.tickers` (the model is shown them as ordinary tickers); the snapshot builder ignores them, so no real
+data is requested for them.
 
 `sources.jsonl` line:
 ```json

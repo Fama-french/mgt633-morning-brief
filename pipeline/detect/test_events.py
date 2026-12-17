@@ -192,6 +192,27 @@ class ThresholdConfigTests(unittest.TestCase):
         self.assertEqual(profiles[0]["universe"]["tickers"], ["FAKEA"])
         self.assertEqual(profiles[0]["thresholds"]["daily_drop_pct"], -7.0)
 
+    def test_planted_test_tickers_are_checked_like_tickers(self):
+        """universe.test_tickers (Anna's planted fictional names) get the profile's benchmark and thresholds."""
+        profiles = [{"profile_id": "reader_a", "universe": {"tickers": ["FAKEA"], "test_tickers": ["FAKEP"],
+                                                            "benchmarks": ["ZZBM"]}}]
+        rules, _ = ev.ticker_rules(profiles)
+        self.assertEqual(rules["FAKEP"]["benchmark"], "ZZBM")
+        snap = snapshot({"FAKEP": price_doc(series(20.0, 17.78)), "ZZBM": price_doc(bench(100, 100))})
+        self.assertEqual([e["ticker"] for e in ev.detect_events(snap, profiles=profiles)], ["FAKEP"])
+
+    def test_draft_universe_keeps_test_tickers_from_official_profile(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "a.yaml").write_text(
+                "profile_id: reader_a\nuniverse:\n  tickers: [OG1]\n  test_tickers: [FAKEP]\n  benchmarks: [ZZBM]\n",
+                encoding="utf-8")
+            Path(tmp, "calibration").mkdir()
+            draft = Path(tmp, "calibration", "draft.yaml")
+            draft.write_text("profiles:\n  reader_a:\n    benchmarks: [ZZBM]\n    tickers: [FAKEA]\n", encoding="utf-8")
+            with mock.patch.object(config, "PROFILES", Path(tmp)):
+                profiles = ev.load_profiles(draft)
+        self.assertEqual(profiles[0]["universe"]["test_tickers"], ["FAKEP"])
+
     def test_ticker_in_two_profiles_uses_the_first(self):
         profiles = PROFILES + [{"profile_id": "reader_c", "universe": {"tickers": ["FAKEA"], "benchmarks": ["ZZRE"]}}]
         rules, notes = ev.ticker_rules(profiles)

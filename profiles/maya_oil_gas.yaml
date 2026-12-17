@@ -14,6 +14,10 @@ universe:
   tickers: [HPK, REPX, VTS, WTI, SD, BKV, DEC, PUMP, ACDC, TTI]
   commodities: [WTI_CRUDE, BRENT_CRUDE, HENRY_HUB]   # renamed from WTI/BRENT/NATURAL_GAS: WTI now clashes with the W&T Offshore stock ticker above (Leo, #1)
   benchmarks: [XOP]          # SPDR S&P Oil & Gas Exploration & Production ETF
+  # Planted traps (fictional companies, data/snapshots/2026-12-10/planted/, Anna #6). Detection and the brief treat
+  # them like tickers; the snapshot builder ignores this list, so no real data is ever requested for them.
+  # The model sees them as ordinary tickers (never labelled as tests).
+  test_tickers: [KBRY, GMPX, CPLD, BWWS, RFHO]
 priorities:                   # ordered: what earns a top-3 spot for Maya
   - Company-specific sharp price drop in a covered name (not explained by the XOP or crude move)
   - Sharp move in crude oil (WTI_CRUDE, BRENT_CRUDE) or Henry Hub natural gas — not the W&T Offshore stock

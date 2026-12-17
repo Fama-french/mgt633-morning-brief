@@ -84,6 +84,18 @@ def check_context() -> None:
     assert "&lt;/document>" in body
 
 
+def check_test_tickers() -> None:
+    """Planted test tickers reach the prompt like ordinary tickers, and the model is never told they are tests."""
+    snapshot, events, profile = load_fixture()
+    profile = json.loads(json.dumps(profile))
+    profile["universe"]["test_tickers"] = ["MEGA"]
+    prompt, _ = build_context(snapshot, events, profile)
+    assert "news:fixture-mega" in prompt, "a planted test ticker's document did not reach the prompt"
+    assert "test_tickers" not in prompt, "the prompt tells the model which tickers are planted tests"
+    shown = json.loads(prompt.split("<reader_profile>\n", 1)[1].split("\n</reader_profile>", 1)[0])
+    assert "MEGA" in shown["universe"]["tickers"], shown["universe"]
+
+
 def check_valid_reply() -> None:
     brief, errors, verified = route(json.dumps(good_reply()))
     assert errors == [], errors
@@ -156,7 +168,7 @@ def check_openrouter_slugs() -> None:
     raise AssertionError("a web-search (:online) model variant was allowed")
 
 
-OFFLINE = [check_openrouter_slugs, check_context, check_valid_reply, check_fenced_and_prose, check_not_json, check_bad_item_isolated,
+OFFLINE = [check_openrouter_slugs, check_context, check_test_tickers, check_valid_reply, check_fenced_and_prose, check_not_json, check_bad_item_isolated,
            check_model_cannot_prefill_checks, check_top_level_repairs, check_too_many_items]
 
 
