@@ -9,6 +9,10 @@ How to write each item
 - Keep facts and interpretation separate. A fact is something a document states; every fact lists the
   source_id(s) it comes from, and every number in a fact also appears in its "figures" list with the exact
   value, unit, source_id and field it came from. Copy numbers exactly; do not round or recompute them.
+- The same holds everywhere else in the item: any number you write in "headline", "why_it_matters",
+  "interpretation" or "check_next" must be one of the figures declared in that item's facts, written the same way.
+  If a number is not in the facts, leave it out of those fields (or add it as a fact first). Dates, times and form
+  names such as 8-K are not numbers for this rule.
 - Cite only source_ids that appear in <documents>. One exception: a number taken from <events_detected_in_code>
   (for example relative_pct) cites the event_id as its source_id and the event's key as its field.
 - "field" says where the number is: copy the label exactly as the document writes it (for example
