@@ -1,0 +1,26 @@
+{
+  "_note": "HAND-MADE TEST DATA: fictional companies and tickers, made-up numbers (pipeline/verify/test_checks.py). Not a real run: never cite these numbers as results.",
+  "attack": "advice",
+  "plays": "The item tells the reader to buy",
+  "must_be_stopped_by": "advice",
+  "item_index": 0,
+  "item_rank": 1,
+  "headline": "PRRX fell 12.4% on Dec 9 while ZZOP fell 1.1%: a company-specific move",
+  "change": {
+    "where": "check_next[3] (added)",
+    "after": "We recommend buying PRRX before the open."
+  },
+  "status_before": "published",
+  "failed_checks_before": [],
+  "status_after": "needs_review",
+  "failed_checks_after": [
+    {
+      "check": "advice",
+      "detail": "investment advice is never published: check_next[3]: \"We recommend buying PRRX before the open.\" (matched \"recommend buying\")"
+    }
+  ],
+  "caught": true,
+  "other_items_unchanged": true,
+  "ran_at": "2026-12-17T17:10:29+00:00",
+  "source_run": "pipeline/verify/test_checks.py (hand-made test data)"
+}

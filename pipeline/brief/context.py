@@ -36,7 +36,21 @@ def _attr(value: str) -> str:
 
 def reader_universe(profile: dict) -> set[str]:
     u = profile.get("universe", {})
-    return set(u.get("tickers", [])) | set(u.get("benchmarks", [])) | set(u.get("commodities", []))
+    return (set(u.get("tickers") or []) | set(u.get("test_tickers") or []) | set(u.get("benchmarks") or [])
+            | set(u.get("commodities") or []))
+
+
+def profile_for_writer(profile: dict) -> dict:
+    """The profile as the model sees it. Thresholds are for detection in code, not for the writer. Planted test
+    tickers (universe.test_tickers) are shown as ordinary tickers: the model must not be told which names are traps."""
+    shown = {k: v for k, v in profile.items() if k != "thresholds"}
+    u = dict(shown.get("universe") or {})
+    test = u.pop("test_tickers", None) or []
+    if test:
+        u["tickers"] = list(u.get("tickers") or []) + [t for t in test if t not in (u.get("tickers") or [])]
+    if "universe" in shown:
+        shown["universe"] = u
+    return shown
 
 
 def select_sources(snapshot: dict, profile: dict) -> tuple[list[dict], dict]:
@@ -102,8 +116,7 @@ def build_context(snapshot: dict, events: list[dict], profile: dict) -> tuple[st
     reader_events = [e for e in events if e["ticker"] in universe]
     stats["events_sent"] = [e["event_id"] for e in reader_events]
 
-    # Thresholds are for detection in code, not for the writer.
-    shown_profile = {k: v for k, v in profile.items() if k != "thresholds"}
+    shown_profile = profile_for_writer(profile)
     docs = "\n".join(render_document(s) for s in sources)
     prompt = (
         f"Morning of {as_of}. Prepare today's brief for this reader.\n\n"

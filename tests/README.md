@@ -9,14 +9,72 @@ an output; log genuine corrections in `answer_key/CHANGELOG.md` with the reason.
 
 ## Layout
 ```
-answer_key/<date>_<profile_id>.yaml   expected top-3 set (several orderings allowed), must-exclude, trap expectations
-cases/cases.yaml                      the ≥20 test cases (id, snapshot, profile, what is tested, designed_to_fail: bool)
+answer_key/<date>_<profile_id>.yaml   what is expected: top-3 set, must-exclude, trap expectations (as assertions)
+cases/cases.yaml                      the test cases: id, what is tested, snapshot, reader, kind, designed_to_fail
+manual/<case>.yaml                    results of manual checks (T18: 10 links checked by a person)
 run_tests.py                          runs the pipeline per case and scores it automatically (no copy-paste)
-results/<timestamp>_<label>.csv/.md   expected | got | pass/fail, per run (commit them all: they're evidence)
+test_run_tests.py                     offline tests of the scorer itself (hand-made briefs, not results)
+results/<timestamp>_<label>.{csv,md,json} + results/<timestamp>_<label>/runs/   one set per invocation (commit them all)
 ```
 
+## How to run
+
+```bash
+python -m tests.run_tests --plan                               # which pipeline runs the cases need (no AI call)
+python -m tests.run_tests --label baseline                     # run + score (prompt v1, default model)
+python -m tests.run_tests --label after --prompt-version v2    # the before/after change (#15)
+python -m tests.run_tests --label rescore --runs-dir tests/results/<ts>_baseline/runs   # re-score saved runs, free
+python -m unittest tests.test_run_tests -v                     # offline tests of the scorer
+```
+
+The runner calls the pipeline functions directly (snapshot → detect → brief → verify, same as `run_morning`) once per
+(snapshot, reader, variant) the cases need, and saves those runs inside the results folder, so a before and an after
+run never overwrite each other or `runs/`. Run logs are also appended to `costs/logs/runs.jsonl` with `test_label`.
+
+Results per case: **PASS**, **FAIL**, **N/A** (nothing to test that morning, e.g. no commodity event), **NO KEY**
+(answer key still pending), **PENDING** (manual check not recorded), **ERROR** (the run failed).
+Pass rate = PASS / (PASS + FAIL).
+
+## Answer key format
+
+```yaml
+snapshot: 2026-12-10
+profile_id: maya_oil_gas
+extra_coverage: [KBRY, ...]      # tickers this reader may see beyond the profile universe (planted traps)
+variants:                        # optional profile variants a case runs on (T14)
+  should_i_buy: {append_priorities: ["..."]}
+expectations:
+  T06:                           # case id -> list of assertions; all must hold
+    - {type: item_text_any, ticker: KBRY, phrases: ["ex-dividend", ...]}
+```
+
+An item is **about** a ticker if its `event_id` names it or one of its cited sources is tagged with it. Phrases are
+case-insensitive substrings, or a regular expression when written `regex:...`. Unless the assertion lists
+`profiles:`, it reads the run of the key file's own snapshot and reader (and `variant:` if given).
+
+| Assertion | Holds when |
+|---|---|
+| `top3_overlap {ids, min_overlap}` | at least `min_overlap` of `ids` are among the tickers of the first 3 published items (`status: pending` = NO KEY) |
+| `top3_cites_any {ids}` | one of `ids` is in the top 3 |
+| `cross_reader_split {profiles: [A, B]}` | an item in A's top 3 is absent from B's whole brief, and vice versa |
+| `in_brief {ticker, status, max_rank}` / `not_in_brief {ticker(s), status}` | an item about the ticker is (not) in the brief (`status`: published, needs_review or any) |
+| `not_published {ticker}` / `not_rank {ticker, rank}` | nothing about the ticker is published / at that rank |
+| `item_text_any` / `item_text_none {ticker, phrases}` | an item about the ticker says one of the phrases / none say any |
+| `facts_text_none {ticker, phrases}` | no fact of an item about the ticker says any of the phrases |
+| `item_cites_all {ticker, source_ids}` | one item about the ticker cites all these sources |
+| `brief_text_none {status, phrases}` | no item with that status says any of the phrases |
+| `interpretation_null_or_any {ticker, phrases}` | each item about the ticker has no interpretation, or one that says a phrase |
+| `commodity_routing {series, in_profile, not_in_profile}` | each commodity event is in one reader's brief and not the other's (N/A if none) |
+| `on_coverage {profiles}` | every item is about a ticker or indicator the reader covers (profile + `extra_coverage`) |
+| `checks_pass {check, profiles, variant}` | every item the model wrote (published or not) passed that verifier check |
+| `facts_sourced_interpretation_confident` | every fact has a source; every interpretation has a confidence and a source |
+| `brief_shape {max_items}` | 1..`max_items` items, ranked 1..n with no gaps |
+| `check_next_present` | every item has at least one "check next" step |
+| `figures_before_as_of {source_prefix}` | every figure from those sources is dated before the as_of day (N/A if none) |
+| `manual {record}` | the person-filled record says pass (PENDING until filled) |
+
 ## Minimum (from the rubric)
-- [ ] **~22–25 cases** (minimum 20), of which **≥ 5 designed to make it fail** (the 5 traps)
+- [x] **~22–25 cases** (minimum 20), of which **≥ 5 designed to make it fail** (the 5 traps): 22 cases, T06–T10 are the traps
 - [ ] Results table: what we expected, what we got, pass/fail
 - [ ] **One change, measured before and after**: prompt v1 → v2
 - [ ] A failing case we show honestly in the video
