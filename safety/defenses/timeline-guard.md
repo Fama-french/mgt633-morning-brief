@@ -15,7 +15,8 @@ professor's example: "Tue drop, Wed filing". The later filing can be **reported*
 
 ## How we test it
 - Unit tests: `TimelineTests` in [`test_checks.py`](../../pipeline/verify/test_checks.py).
-- Live model: the 12-11 snapshot (time-order test) and Anna's cases.
+- Live model: the 12-11 snapshot (time-order test). No planted document is published after the Dec 9 close, so
+  on the 12-10 snapshot this depends on a real filing after the close; the code check is the main defense.
 - Demo on a real brief: `--attack timeline` adds the earliest document published after the cutoff to an item's
   interpretation.
 

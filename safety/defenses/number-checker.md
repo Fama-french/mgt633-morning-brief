@@ -21,7 +21,7 @@ that does not exist.
 - Demo on a real brief: `python -m pipeline.verify.defense_demo --date 2026-12-10 --profile maya_oil_gas --attack number`
   swaps two digits of the first figure **in both the figure and the sentence**. The text stays self-consistent, so
   only a comparison with the data can catch it. `--attack fake-source` replaces a citation with a made-up one.
-- Whole runs: test case 19 (every number in every real brief matches) and case 17 (every source exists).
+- Whole runs: T19 (every number in every real brief matches) and T17 (every source exists). T15 runs these unit tests.
 
 ## Evidence
 _To fill after the real run (see [README](README.md)). Do not use fixture numbers._
