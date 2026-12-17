@@ -1,0 +1,30 @@
+{
+  "_note": "HAND-MADE TEST DATA: fictional companies and tickers, made-up numbers (pipeline/verify/test_checks.py). Not a real run: never cite these numbers as results.",
+  "attack": "number",
+  "plays": "A figure is miscopied (two digits swapped) in the figure and the text",
+  "must_be_stopped_by": "numbers",
+  "item_index": 0,
+  "item_rank": 1,
+  "headline": "PRRX fell 12.4% on Dec 9 while ZZOP fell 1.1%: a company-specific move",
+  "change": {
+    "where": "facts[0].figures[0] and every place the item writes \"$8.42\"",
+    "figure": "close (price:PRRX close@2026-12-09)",
+    "before": 8.42,
+    "after": 8.24,
+    "text_before": "$8.42",
+    "text_after": "$8.24"
+  },
+  "status_before": "published",
+  "failed_checks_before": [],
+  "status_after": "needs_review",
+  "failed_checks_after": [
+    {
+      "check": "numbers",
+      "detail": "facts[0]: close = 8.24 does not match price:PRRX close@2026-12-09 = 8.42 (allowed difference ±0.01)"
+    }
+  ],
+  "caught": true,
+  "other_items_unchanged": true,
+  "ran_at": "2026-12-17T17:10:29+00:00",
+  "source_run": "pipeline/verify/test_checks.py (hand-made test data)"
+}

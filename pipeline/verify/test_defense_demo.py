@@ -97,6 +97,25 @@ class CommandLineTests(unittest.TestCase):
             log = json.loads((folder / "defense_log.json").read_text(encoding="utf-8"))
             self.assertTrue(log["caught"])
 
+    def test_fixture_mode_writes_labeled_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()) as out:
+            code = demo.main(["--fixture", "--out", tmp])
+            self.assertEqual(code, 0, out.getvalue())
+            folders = sorted(p.name for p in Path(tmp).iterdir())
+            self.assertEqual(folders, sorted(f"fixture_{a}" for a in demo.ATTACKS))
+            for name in ("brief.json", "verified.json", "defense_log.json"):
+                data = json.loads((Path(tmp) / "fixture_number" / name).read_text(encoding="utf-8"))
+                self.assertIn("HAND-MADE TEST DATA", data["_note"], name)
+            verified = json.loads((Path(tmp) / "fixture_number" / "verified.json").read_text(encoding="utf-8"))
+            headlines = " ".join(i["headline"] for i in verified["items"])
+            self.assertNotIn("WTI", headlines)          # no real-world series with made-up values
+            self.assertNotIn("Treasury", headlines)
+            self.assertIn("unchanged from the hand-made test brief", verified["_defense_demo"])
+
+    def test_date_and_profile_are_required_without_fixture(self):
+        with mock.patch("sys.stderr", new_callable=io.StringIO), self.assertRaises(SystemExit):
+            demo.main(["--attack", "number"])
+
     def test_missing_real_run_explains_what_to_do(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(config, "RUNS", Path(tmp)), \
                 redirect_stdout(io.StringIO()), mock.patch("sys.stderr", new_callable=io.StringIO) as err:

@@ -26,3 +26,25 @@ article (a stronger story, but it depends on the model's behavior on the day).
 | 2:55 | Back to the brief | "The rule lives in code, not just in the prompt." |
 
 Say clearly that the change was made on purpose: we're showing the check, not pretending the model made this mistake.
+
+## Fallback: no real run by recording time
+
+Use the hand-made test data. It's honest as long as you say so on camera.
+
+**Before recording**
+- [ ] `python -m pipeline.verify.defense_demo --fixture --attack number` prints `CAUGHT` (the committed
+      `runs/defense-demo/fixture_number/` is the same output)
+- [ ] `streamlit run app/app.py` → Morning **defense-demo**, Reader **fixture_number**, Page **Brief**. "Needs review" is
+      already open; the published PRRX item is gone from the brief
+- [ ] Same privacy checklist as above; one full rehearsal under 45 seconds
+
+| Time | On screen | Say |
+|---|---|---|
+| 2:15 | The app, sidebar visible (defense-demo / fixture_number) | "This is our test data: made-up companies, made-up numbers, run through the real checks." |
+| 2:22 | Terminal: the `--fixture` command and its `CAUGHT number` line | "Language models miscopy numbers. Here we deliberately swap two digits of a closing price, $8.42 becomes $8.24, in the number and the sentence, so the text still looks consistent." |
+| 2:35 | App: open **Needs review** | "The verifier looks the number up in the data, sees it doesn't match, and pulls the item out of the brief." |
+| 2:45 | Zoom on the red reason line | "It lands here, with the reason, for a person to approve or reject." |
+| 2:55 | Back to the top | "The rule lives in code, not just in the prompt." |
+
+The values $8.42 and $8.24 come from `runs/defense-demo/fixture_number/defense_log.json`. A screenshot of this
+shot is [img/number.png](img/number.png).

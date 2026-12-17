@@ -2,6 +2,7 @@
 
     python -m pipeline.verify.defense_demo --date 2026-12-10 --profile maya_oil_gas              # every attack
     python -m pipeline.verify.defense_demo --date 2026-12-10 --profile maya_oil_gas --attack number
+    python -m pipeline.verify.defense_demo --fixture        # hand-made test data, when no real run exists (rehearsal)
 
 Reads   runs/<date>/<profile>/brief.json    the model's raw output from a real run (python -m pipeline.run_morning)
         runs/<date>/events.json             the events detected in code that morning
@@ -143,7 +144,8 @@ ATTACKS = {   # name: (attack, the check that must stop it, what it plays)
 
 # ---- running an attack ------------------------------------------------------------------------------------
 
-def run_attack(brief: dict, snapshot: dict, events: list[dict], attack: str) -> tuple[dict, dict, dict]:
+def run_attack(brief: dict, snapshot: dict, events: list[dict], attack: str,
+               source: str = "the real run's output") -> tuple[dict, dict, dict]:
     """Return (attacked_brief, verified, log). Raises Skip if no item of this brief can take the attack."""
     fn, expected, plays = ATTACKS[attack]
     baseline = verify_and_route(brief, snapshot, events)
@@ -160,7 +162,7 @@ def run_attack(brief: dict, snapshot: dict, events: list[dict], attack: str) -> 
             reasons.append(str(e))
             continue
         attacked["_defense_demo"] = (f"DEFENSE DEMO, not a real brief: item {idx + 1} was changed on purpose "
-                                     f"({attack}: {plays.lower()}). Every other item is the real run's output.")
+                                     f"({attack}: {plays.lower()}). Every other item is unchanged from {source}.")
         verified = verify_and_route(attacked, snapshot, events)
         after = verified["items"][idx]
         failed = [{"check": c["check"], "detail": c["detail"]} for c in after.get("checks", []) if not c["passed"]]
@@ -193,40 +195,73 @@ def _swap_digits(number: str) -> str | None:
     return None
 
 
+# ---- hand-made test data (fallback and rehearsal) ----------------------------------------------------------
+
+FIXTURE_NOTE = ("HAND-MADE TEST DATA: fictional companies and tickers, made-up numbers (pipeline/verify/test_checks.py). "
+                "Not a real run: never cite these numbers as results.")
+
+
+def fixture_inputs() -> tuple[dict, dict, list[dict]]:
+    """The hand-made test brief, snapshot and events. Only the items about fictional companies (PRRX, DRYH, HRBC):
+    the fixture's WTI and 10-year-yield items carry made-up values for real-world series, which a screenshot
+    could pass off as real."""
+    from pipeline.verify.test_checks import AS_OF, DRYH_NO_NEWS, EVENTS, HRBC_CHARGEOFFS, PRRX_DROP, SNAPSHOT
+
+    items = copy.deepcopy([PRRX_DROP, DRYH_NO_NEWS, HRBC_CHARGEOFFS])
+    for rank, item in enumerate(items, 1):
+        item["rank"] = rank
+    brief = {"profile_id": "fixture", "as_of": AS_OF, "_note": FIXTURE_NOTE, "items": items,
+             "left_out": [], "quiet_tickers": []}
+    return brief, copy.deepcopy(SNAPSHOT), copy.deepcopy(EVENTS)
+
+
 # ---- command line -----------------------------------------------------------------------------------------
 
 def main(argv: list[str] | None = None) -> int:
     from pipeline.fetch.snapshot import load_snapshot
 
     ap = argparse.ArgumentParser(description="Play an attack on a real brief and show the verifier stopping it.")
-    ap.add_argument("--date", required=True, help="the run's morning, e.g. 2026-12-10")
-    ap.add_argument("--profile", required=True, help="e.g. maya_oil_gas")
+    ap.add_argument("--date", help="the run's morning, e.g. 2026-12-10")
+    ap.add_argument("--profile", help="e.g. maya_oil_gas")
+    ap.add_argument("--fixture", action="store_true",
+                    help="use the hand-made test data (fictional tickers) instead of a real run")
     ap.add_argument("--attack", default="all", choices=[*ATTACKS, "all"])
     ap.add_argument("--out", help="output folder (default: runs/defense-demo)")
     args = ap.parse_args(argv)
 
-    run_dir = config.RUNS / args.date / args.profile
-    brief_path, events_path = run_dir / "brief.json", config.RUNS / args.date / "events.json"
-    for path in (brief_path, events_path):
-        if not path.exists():
-            print(f"Missing {path}. Run the real pipeline first: "
-                  f"python -m pipeline.run_morning --date {args.date} --profile {args.profile}", file=sys.stderr)
-            return 2
-    brief = json.loads(brief_path.read_text(encoding="utf-8"))
-    events = json.loads(events_path.read_text(encoding="utf-8"))
-    snapshot = load_snapshot(args.date)
+    if args.fixture:
+        brief, snapshot, events = fixture_inputs()
+        source_run, source, prefix = ("pipeline/verify/test_checks.py (hand-made test data)",
+                                      "the hand-made test brief", "fixture")
+    else:
+        if not (args.date and args.profile):
+            ap.error("--date and --profile are required (or use --fixture)")
+        run_dir = config.RUNS / args.date / args.profile
+        brief_path, events_path = run_dir / "brief.json", config.RUNS / args.date / "events.json"
+        for path in (brief_path, events_path):
+            if not path.exists():
+                print(f"Missing {path}. Run the real pipeline first: "
+                      f"python -m pipeline.run_morning --date {args.date} --profile {args.profile}", file=sys.stderr)
+                return 2
+        brief = json.loads(brief_path.read_text(encoding="utf-8"))
+        events = json.loads(events_path.read_text(encoding="utf-8"))
+        snapshot = load_snapshot(args.date)
+        source_run = (brief_path.relative_to(config.ROOT).as_posix() if brief_path.is_relative_to(config.ROOT)
+                      else str(brief_path))
+        source, prefix = "the real run's output", f"{args.date}_{args.profile}"
     out_root = Path(args.out) if args.out else config.RUNS / "defense-demo"
 
     not_caught = 0
     for attack in ATTACKS if args.attack == "all" else [args.attack]:
         try:
-            attacked, verified, log = run_attack(brief, snapshot, events, attack)
+            attacked, verified, log = run_attack(brief, snapshot, events, attack, source=source)
         except Skip as e:
             print(f"SKIPPED    {attack:11} {e}")
             continue
-        log["source_run"] = brief_path.relative_to(config.ROOT).as_posix() if brief_path.is_relative_to(config.ROOT) \
-            else str(brief_path)
-        out = out_root / f"{args.date}_{args.profile}_{attack}"
+        log["source_run"] = source_run
+        if args.fixture:
+            log = {"_note": FIXTURE_NOTE, **log}
+        out = out_root / f"{prefix}_{attack}"
         out.mkdir(parents=True, exist_ok=True)
         for name, data in (("brief.json", attacked), ("verified.json", verified), ("defense_log.json", log)):
             (out / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

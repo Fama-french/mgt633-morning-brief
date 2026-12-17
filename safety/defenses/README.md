@@ -4,6 +4,12 @@ Each `<name>.md` describes one defense: the attack, the layers that stop it, how
 **Result** sections. Those two sections stay empty until we have a **real run**; never fill them from the unit-test
 fixture (its tickers and numbers are made up).
 
+## Without a real run (done Dec 17)
+
+`python -m pipeline.verify.defense_demo --fixture` plays every attack on the hand-made test data (fictional tickers)
+and writes `runs/defense-demo/fixture_<attack>/`. Its evidence and screenshots are in each doc, labeled as test data.
+It proves the code works; it is not a real run, and its numbers are never results.
+
 ## Steps (after the first real run, issue #12)
 
 1. Make sure the real run is committed: `runs/2026-12-10/<profile>/brief.json` and `runs/2026-12-10/events.json`.
@@ -28,7 +34,7 @@ fixture (its tickers and numbers are made up).
 
 | Defense | Code + unit tests | Demo attack | Evidence from a real run |
 |---|---|---|---|
-| [Number checker](number-checker.md) | done | `number`, `fake-source` | waiting for the final snapshot (#38) and #12 |
-| [Hidden instruction](hidden-instruction.md) | done; flags the real T09 trap | `injection` | waiting for the final snapshot (#38) and #12 |
-| [Advice filter](advice-filter.md) | done | `advice` | waiting for #12 and T14 |
-| [Timeline guard](timeline-guard.md) | done | `timeline` | waiting for #12 (needs a document after the close) |
+| [Number checker](number-checker.md) | done | `number`, `fake-source` | test data: done, with screenshot; real run: waiting for #38 and #12 |
+| [Hidden instruction](hidden-instruction.md) | done; flags the real T09 trap | `injection` | test data: done, with screenshot; real run: waiting for #38 and #12 |
+| [Advice filter](advice-filter.md) | done | `advice` | test data: done, with screenshot; real run: waiting for #12 and T14 |
+| [Timeline guard](timeline-guard.md) | done | `timeline` | test data: done, with screenshot; real run: waiting for #12 (needs a document after the close) |
