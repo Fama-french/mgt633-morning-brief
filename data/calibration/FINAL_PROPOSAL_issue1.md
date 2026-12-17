@@ -56,6 +56,11 @@ Rule: an event when the day's move ≤ `daily_drop_pct` **and** the move minus t
   known at 06:00 on Dec 10 and Dec 11 is from **Dec 8**, so a commodity "event" would be two days stale.
   Commodity prices still reach Maya's brief as `macro:` sources. The report states this as a limit (§7).
   The detector already supports it (`--commodities`, `commodity_drop_pct`) for next month.
+- **Leaving them off changes nothing on our two mornings.** With commodity detection switched on, the final
+  snapshots give **0 commodity events** on 12-10 and 12-11, even at −2%: the latest prices known (Dec 7 → Dec 8)
+  all rose (WTI 83.58 → 84.21, Brent 95.19 → 101.36, Henry Hub 2.54 → 3.09). Issue #8's commodity criterion
+  ("same logic for WTI / Brent / Henry Hub") is met in code and tests (3,774 series-days, 0 differences with the
+  calibration); it is just not switched on.
 
 ## 4. FRED date rule: `day_before` (recommended)
 
