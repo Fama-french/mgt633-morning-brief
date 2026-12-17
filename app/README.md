@@ -17,8 +17,16 @@
 - Facts and interpretation must *look* different (e.g., interpretation in an outlined box labeled "Interpretation, not fact").
 - A small footer on every brief: "Not investment advice. Decisions stay with the analyst."
 - Readable in 5 minutes: 3 items above the fold.
+- Source links: resolved from `data/snapshots/<date>/sources.jsonl` (falls back to the flat
+  `data/snapshots/sources.jsonl` used before #4 lands). A `source_id` with no match in either file renders as
+  plain `` `code` `` instead of a dead link.
+- "My profile" saves by overwriting the YAML with `yaml.safe_dump` — this **loses the file's comments**
+  (e.g. the "pending Karl's calibration" notes). Acceptable trade-off for a simple editor; re-add any comment
+  worth keeping by hand after a save, or tell Lourdes if that's a problem.
+- Approve/Reject decisions key off `event_id`, falling back to `rank:<n>` for the synthetic "advice filter" demo
+  item that has no `event_id` (see `runs/sample/maya_oil_gas/verified.json`).
 
 ## Done when
-- [ ] Works with the sample file in `runs/sample/` before the real pipeline is ready
-- [ ] All 3 pages work on real `runs/2026-12-10/` output
-- [ ] A classmate who has never used Claude opens it and understands the brief without help
+- [x] Works with the sample file in `runs/sample/` before the real pipeline is ready
+- [ ] All 3 pages work on real `runs/2026-12-10/` output (blocked on #12 — no real run exists yet)
+- [ ] A classmate who has never used Claude opens it and understands the brief without help (not yet tested with a classmate)
