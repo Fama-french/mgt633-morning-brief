@@ -1,6 +1,6 @@
 # 5. How much should it do on its own?
 
-> Owner: Charles. **Draft, Dec 10.** The parts marked **TO FILL** need evidence from the real run (#12): follow
+> Owner: Charles. **Draft, Dec 17.** The parts marked **TO FILL** need evidence from the real run (#12): follow
 > [safety/defenses/README.md](../safety/defenses/README.md). Every number links to a file. Target ≈ 350–450 words.
 
 **Our line: the AI drafts, code checks, a person decides.** Morning Brief gathers, ranks and explains; it never
@@ -16,6 +16,15 @@ instructions.
 **Why the line is there.** The left column is reading and arithmetic: a mistake is cheap, and the checks below
 catch it. The middle column is where an error costs money or trust, so a person signs off. The right column is
 what would expose the firm: personalized advice, invented targets, hindsight dressed up as analysis, unvetted sources.
+
+**What an analyst told us.** In a call on Dec 17, a buy-side healthcare analyst drew lines that match ours
+([notes](../docs/research/analyst-interviews.md)). The AI may collect, remove duplicates, rank and compare new
+disclosures with old ones on its own, but "I'd want a person to approve anything that changes an investment thesis,
+updates a financial model or gets circulated to the wider investment team". Morning Brief does none of these: the
+brief goes only to the analyst. It should never "make a buy or sell recommendation on my behalf, change a price
+target or access confidential research without explicit permission", nor present "a causal explanation for a share
+price movement when there's no confirmed explanation". And "Needs review" earns trust only if "it tells me exactly
+what needs reviewing", which is why every stopped item shows its reason.
 
 **Rules in code vs rules in words.** A prompt is a request, and a model can ignore it. So every "never" is checked
 again in code after the model writes the brief ([details](../safety/README.md#rules-in-code-vs-rules-in-words)):
@@ -47,4 +56,5 @@ including a false-positive test: five normal items must pass every check.
 
 **Limits.** The advice filter catches the usual phrasings, not every paraphrase ("this looks cheap"). The number
 check proves that a figure matches its source, not that the source supports the claim; that is a manual sample
-(§3, T18). And a check only helps if a person reads the review queue, so the brief always shows its size.
+(§3, T18). As the analyst put it, "a number can be technically correct and still give you the wrong
+impression." And a check only helps if a person reads the review queue, so the brief always shows its size.
