@@ -129,11 +129,13 @@ elif page == "My profile":
         )
         ignore = st.text_area("Ignore — one per line", "\n".join(profile_data.get("ignore", [])), height=80)
         indicators = st.text_input("Indicators / FRED series (comma-separated)", ", ".join(profile_data.get("indicators", [])))
+        # A threshold can be null in the YAML (not applied by detection); the form shows the default then.
         daily_drop_pct = st.number_input(
-            "Threshold: daily drop %", value=float(thresholds.get("daily_drop_pct", -5.0)), step=0.5
+            "Threshold: daily drop %", value=float(thresholds.get("daily_drop_pct") or -5.0), step=0.5
         )
         relative_pct = st.number_input(
-            "Threshold: relative to benchmark %", value=float(thresholds.get("relative_to_benchmark_pct", -3.0)), step=0.5
+            "Threshold: relative to benchmark %",
+            value=float(thresholds.get("relative_to_benchmark_pct") or -3.0), step=0.5
         )
         language = st.text_input("Language", profile_data.get("language", "en"))
         submitted = st.form_submit_button("Save")
@@ -142,7 +144,9 @@ elif page == "My profile":
         profile_data["name"] = name
         profile_data["role"] = role.strip() + "\n"
         profile_data["morning"] = morning.strip() + "\n"
+        # Keep universe keys the form doesn't edit (e.g. test_tickers: Anna's planted traps).
         profile_data["universe"] = {
+            **{k: v for k, v in universe.items() if k != "commodities"},
             "tickers": [t.strip() for t in tickers.split(",") if t.strip()],
             "benchmarks": [t.strip() for t in benchmarks.split(",") if t.strip()],
         }
@@ -151,7 +155,8 @@ elif page == "My profile":
         profile_data["priorities"] = [p.strip() for p in priorities.splitlines() if p.strip()]
         profile_data["ignore"] = [p.strip() for p in ignore.splitlines() if p.strip()]
         profile_data["indicators"] = [t.strip() for t in indicators.split(",") if t.strip()]
-        profile_data["thresholds"] = {"daily_drop_pct": daily_drop_pct, "relative_to_benchmark_pct": relative_pct}
+        profile_data["thresholds"] = {**thresholds, "daily_drop_pct": daily_drop_pct,
+                                      "relative_to_benchmark_pct": relative_pct}
         profile_data["language"] = language
         profile_path.write_text(yaml.safe_dump(profile_data, sort_keys=False, allow_unicode=True), encoding="utf-8")
         st.success(f"Saved {profile_path.name}")
