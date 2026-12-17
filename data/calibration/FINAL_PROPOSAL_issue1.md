@@ -4,7 +4,7 @@ Karl, 2026-12-17. To post in issue #1. **Not signed yet.** Every number below co
 `data/calibration/results/` (calibration run 2026-12-14 15:06 ET, all 48 Alpha Vantage items cached, 0 missing),
 or from a final-mode rehearsal build of both snapshots on 2026-12-17 (a scratch copy, nothing committed).
 Calibration uses exactly the Issue #8 detection rule (split-adjusted; ex-dividend flagged, not subtracted),
-checked at 0 differences on 2,153 ticker-days.
+checked at 0 differences on 2,250 ticker-days (`python -m data.calibration.check_parity`).
 
 Calibration window: 97 trading days, 2026-07-24 .. 2026-12-09 (the last close before the first locked morning).
 Target: 0.5–2 alerts per trading day per reader.
@@ -73,6 +73,6 @@ look-ahead. `day_before` can't. This adds one note to Contract 1 in `docs/archit
 | Who | Decision |
 |---|---|
 | Team (2 thumbs up are enough tonight) | D5 universe as above; D6 Maya −5/−3, Daniel −3/−2; commodities −5%, off in the class build; FRED `day_before` |
-| Leo (Contract 1 owner) | OK for the `day_before` note in `docs/architecture.md` |
+| Leo (Contract 1 owner) | OK for the `day_before` note in `docs/architecture.md`, and for the news fallback the snapshots already use (8-K press releases + planted documents; Alpha Vantage news is premium-only) |
 | Lourdes (profiles owner) | OK for me to change Daniel's thresholds to −3/−2 in `profiles/daniel_cre_credit.yaml` and drop the "pending validation" comments |
 | Anna | Confirm 12-11 has no planted traps (all 5 are on 12-10), so the 12-11 snapshot is built with `--allow-no-planted` |
