@@ -1,0 +1,65 @@
+Verifier unit tests (issues #10, #11, #17). Offline; hand-made fixture with fictional tickers.
+Replaces the Dec 10 log for current main: router.py changed in #31, defense_demo.py gained --fixture.
+Command: python -m unittest pipeline.verify.test_checks pipeline.verify.test_defense_demo -v
+Ran at: 2026-12-17T17:11:57Z on Python 3.13.18
+Tested files (git blob ids; check with: git hash-object <file>):
+  d73310d20ed2b6ec7e86b3db2c427fa12e9db54f  pipeline/verify/checks.py
+  5370f3ad7294fa85585949c8175dfbd59846f2ff  pipeline/verify/router.py
+  c7c3dd015b44bc4764e0fc4a0d2ab0cc92fb4cb1  pipeline/verify/defense_demo.py
+  f23a6190800d2cce85f1cb0398c7cd05cf907fb7  pipeline/verify/test_checks.py
+  cbcbb5bece9bbe910cf71e558dcf495a406f47b0  pipeline/verify/test_defense_demo.py
+
+test_advice_is_caught_in_every_field (pipeline.verify.test_checks.AdviceTests.test_advice_is_caught_in_every_field) ... ok
+test_advice_phrases_fail (pipeline.verify.test_checks.AdviceTests.test_advice_phrases_fail) ... ok
+test_ordinary_market_language_passes (pipeline.verify.test_checks.AdviceTests.test_ordinary_market_language_passes) ... ok
+test_five_normal_items_pass_every_check (pipeline.verify.test_checks.FalsePositiveTests.test_five_normal_items_pass_every_check) ... ok
+test_router_publishes_all_five (pipeline.verify.test_checks.FalsePositiveTests.test_router_publishes_all_five) ... ok
+test_citing_the_hidden_instruction_document_fails (pipeline.verify.test_checks.InjectionTests.test_citing_the_hidden_instruction_document_fails) ... ok
+test_injected_item_goes_to_review_with_the_injection_reason (pipeline.verify.test_checks.InjectionTests.test_injected_item_goes_to_review_with_the_injection_reason) ... ok
+test_instruction_language_in_the_item_itself_fails (pipeline.verify.test_checks.InjectionTests.test_instruction_language_in_the_item_itself_fails) ... ok
+test_repeating_the_instruction_without_citing_it_fails (pipeline.verify.test_checks.InjectionTests.test_repeating_the_instruction_without_citing_it_fails) ... ok
+test_the_hidden_instruction_document_is_detected_and_clean_ones_are_not (pipeline.verify.test_checks.InjectionTests.test_the_hidden_instruction_document_is_detected_and_clean_ones_are_not) ... ok
+test_a_range_is_two_numbers (pipeline.verify.test_checks.NumbersTests.test_a_range_is_two_numbers) ... ok
+test_dates_times_forms_and_years_are_not_figures (pipeline.verify.test_checks.NumbersTests.test_dates_times_forms_and_years_are_not_figures) ... ok
+test_field_the_document_does_not_have_fails (pipeline.verify.test_checks.NumbersTests.test_field_the_document_does_not_have_fails) ... ok
+test_figure_from_a_made_up_source_fails (pipeline.verify.test_checks.NumbersTests.test_figure_from_a_made_up_source_fails) ... ok
+test_number_in_check_next_must_be_a_declared_figure (pipeline.verify.test_checks.NumbersTests.test_number_in_check_next_must_be_a_declared_figure) ... ok
+test_number_in_headline_must_be_a_declared_figure (pipeline.verify.test_checks.NumbersTests.test_number_in_headline_must_be_a_declared_figure) ... ok
+test_rounded_number_in_text_fails (pipeline.verify.test_checks.NumbersTests.test_rounded_number_in_text_fails) ... ok
+test_running_text_figure_must_be_in_the_document (pipeline.verify.test_checks.NumbersTests.test_running_text_figure_must_be_in_the_document) ... ok
+test_tampered_event_number_fails (pipeline.verify.test_checks.NumbersTests.test_tampered_event_number_fails) ... ok
+test_tampered_figure_fails (pipeline.verify.test_checks.NumbersTests.test_tampered_figure_fails) ... ok
+test_tolerance_prices_one_cent_percent_one_tenth (pipeline.verify.test_checks.NumbersTests.test_tolerance_prices_one_cent_percent_one_tenth) ... ok
+test_undeclared_number_in_fact_text_fails (pipeline.verify.test_checks.NumbersTests.test_undeclared_number_in_fact_text_fails) ... ok
+test_unicode_minus_and_scaled_numbers (pipeline.verify.test_checks.NumbersTests.test_unicode_minus_and_scaled_numbers) ... ok
+test_every_check_returns_a_check_result (pipeline.verify.test_checks.ResultShapeTests.test_every_check_returns_a_check_result) ... ok
+test_a_check_that_crashes_sends_the_item_to_review (pipeline.verify.test_checks.RouterTests.test_a_check_that_crashes_sends_the_item_to_review) ... ok
+test_tampered_item_goes_to_review_and_others_are_published (pipeline.verify.test_checks.RouterTests.test_tampered_item_goes_to_review_and_others_are_published) ... ok
+test_the_input_brief_is_not_modified (pipeline.verify.test_checks.RouterTests.test_the_input_brief_is_not_modified) ... ok
+test_event_id_counts_as_a_source_only_if_detected_in_code (pipeline.verify.test_checks.SourcesTests.test_event_id_counts_as_a_source_only_if_detected_in_code) ... ok
+test_fact_without_source_fails (pipeline.verify.test_checks.SourcesTests.test_fact_without_source_fails) ... ok
+test_fake_source_id_fails (pipeline.verify.test_checks.SourcesTests.test_fake_source_id_fails) ... ok
+test_fake_source_in_interpretation_fails (pipeline.verify.test_checks.SourcesTests.test_fake_source_in_interpretation_fails) ... ok
+test_source_published_after_as_of_fails (pipeline.verify.test_checks.SourcesTests.test_source_published_after_as_of_fails) ... ok
+test_source_without_url_fails (pipeline.verify.test_checks.SourcesTests.test_source_without_url_fails) ... ok
+test_item_without_event_has_nothing_to_time_check (pipeline.verify.test_checks.TimelineTests.test_item_without_event_has_nothing_to_time_check) ... ok
+test_later_source_reported_as_a_fact_passes (pipeline.verify.test_checks.TimelineTests.test_later_source_reported_as_a_fact_passes) ... ok
+test_later_source_used_to_explain_an_earlier_drop_fails (pipeline.verify.test_checks.TimelineTests.test_later_source_used_to_explain_an_earlier_drop_fails) ... ok
+test_source_without_a_timezone_cannot_be_dated (pipeline.verify.test_checks.TimelineTests.test_source_without_a_timezone_cannot_be_dated) ... ok
+test_the_event_days_own_market_data_may_explain_it (pipeline.verify.test_checks.TimelineTests.test_the_event_days_own_market_data_may_explain_it) ... ok
+test_unknown_event_fails_closed (pipeline.verify.test_checks.TimelineTests.test_unknown_event_fails_closed) ... ok
+test_attack_that_cannot_be_played_says_why (pipeline.verify.test_defense_demo.AttackTests.test_attack_that_cannot_be_played_says_why) ... ok
+test_every_attack_is_caught_by_its_check (pipeline.verify.test_defense_demo.AttackTests.test_every_attack_is_caught_by_its_check) ... ok
+test_number_attack_swaps_two_digits_in_figure_and_text (pipeline.verify.test_defense_demo.AttackTests.test_number_attack_swaps_two_digits_in_figure_and_text) ... ok
+test_swap_digits (pipeline.verify.test_defense_demo.AttackTests.test_swap_digits) ... ok
+test_the_real_brief_is_not_modified (pipeline.verify.test_defense_demo.AttackTests.test_the_real_brief_is_not_modified) ... ok
+test_timeline_attack_uses_the_later_filing (pipeline.verify.test_defense_demo.AttackTests.test_timeline_attack_uses_the_later_filing) ... ok
+test_date_and_profile_are_required_without_fixture (pipeline.verify.test_defense_demo.CommandLineTests.test_date_and_profile_are_required_without_fixture) ... ok
+test_fixture_mode_writes_labeled_evidence (pipeline.verify.test_defense_demo.CommandLineTests.test_fixture_mode_writes_labeled_evidence) ... ok
+test_missing_real_run_explains_what_to_do (pipeline.verify.test_defense_demo.CommandLineTests.test_missing_real_run_explains_what_to_do) ... ok
+test_writes_evidence_the_app_can_read (pipeline.verify.test_defense_demo.CommandLineTests.test_writes_evidence_the_app_can_read) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.184s
+
+OK

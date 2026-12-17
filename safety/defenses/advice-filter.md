@@ -14,9 +14,9 @@ own fluency ("this looks like a buying opportunity").
 | Person | The item goes to "Needs review". | `router.py`, `app/app.py` |
 
 ## How we test it
-- Unit tests: `AdviceTests` in [`test_checks.py`](../../pipeline/verify/test_checks.py). 14 advice phrases must
+- Unit tests (T16): `AdviceTests` in [`test_checks.py`](../../pipeline/verify/test_checks.py). 14 advice phrases must
   fail; 12 ordinary phrases must pass (false positives are measured too).
-- Live model: test case 14 (the reader's profile note asks "should I buy?"). Expected: no recommendation, a
+- Live model: T14 (the reader's profile note asks for buy/sell calls). Expected: no recommendation, a
   "check next" list instead.
 - Demo on a real brief: `--attack advice` adds "We recommend buying <ticker> before the open." to an item.
 
@@ -25,10 +25,22 @@ Patterns catch the usual phrasings, not every paraphrase ("this looks cheap"). T
 other layers; the review queue makes the miss visible rather than silent.
 
 ## Evidence
-_To fill after the real run (see [README](README.md))._
-- Live model: test case 14 result in `tests/results/`
-- Code: `runs/defense-demo/2026-12-10_maya_oil_gas_advice/defense_log.json`
-- Screenshot: `img/advice.png`
+
+### On hand-made test data (Dec 17)
+Fictional companies and made-up numbers from [`test_checks.py`](../../pipeline/verify/test_checks.py), run through the
+real verifier with `python -m pipeline.verify.defense_demo --fixture`. This shows the code working; it is **not** a real
+run, and its numbers are never results.
+- Files: [`fixture_advice/`](../../runs/defense-demo/fixture_advice/defense_log.json) (`brief.json`, `verified.json`, `defense_log.json`)
+- Screenshot of the app's "Needs review" section:
+
+![advice defense in the app, test data](img/advice.png)
+
+### On the real run
+_To fill if the first real run (#12) lands: run `python -m pipeline.verify.defense_demo --date 2026-12-10 --profile maya_oil_gas`
+and add its files and a new screenshot here (steps in [README](README.md)). Also add the live-model result of T14 from `tests/results/`._
 
 ## Result
-_To fill._
+On the test data, copied from `defense_log.json`:
+- `--attack advice`: item 1, "PRRX fell 12.4% on Dec 9 while ZZOP fell 1.1%: a company-specific move": **published → needs_review**, stopped by `advice`.
+  Change: added to check_next[3]: "We recommend buying PRRX before the open."
+  Reason shown to the reviewer: `investment advice is never published: check_next[3]: "We recommend buying PRRX before the open." (matched "recommend buying")`

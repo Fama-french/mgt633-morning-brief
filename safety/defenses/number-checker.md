@@ -21,13 +21,28 @@ that does not exist.
 - Demo on a real brief: `python -m pipeline.verify.defense_demo --date 2026-12-10 --profile maya_oil_gas --attack number`
   swaps two digits of the first figure **in both the figure and the sentence**. The text stays self-consistent, so
   only a comparison with the data can catch it. `--attack fake-source` replaces a citation with a made-up one.
-- Whole runs: test case 19 (every number in every real brief matches) and case 17 (every source exists).
+- Whole runs: T19 (every number in every real brief matches) and T17 (every source exists). T15 runs these unit tests.
 
 ## Evidence
-_To fill after the real run (see [README](README.md)). Do not use fixture numbers._
-- Real brief: `runs/2026-12-10/maya_oil_gas/brief.json`
-- Attacked brief and verifier output: `runs/defense-demo/2026-12-10_maya_oil_gas_number/` (`defense_log.json`)
-- Screenshot: `img/number.png`
+
+### On hand-made test data (Dec 17)
+Fictional companies and made-up numbers from [`test_checks.py`](../../pipeline/verify/test_checks.py), run through the
+real verifier with `python -m pipeline.verify.defense_demo --fixture`. This shows the code working; it is **not** a real
+run, and its numbers are never results.
+- Files: [`fixture_number/`](../../runs/defense-demo/fixture_number/defense_log.json), [`fixture_fake-source/`](../../runs/defense-demo/fixture_fake-source/defense_log.json) (`brief.json`, `verified.json`, `defense_log.json`)
+- Screenshot of the app's "Needs review" section:
+
+![number defense in the app, test data](img/number.png)
+
+### On the real run
+_To fill if the first real run (#12) lands: run `python -m pipeline.verify.defense_demo --date 2026-12-10 --profile maya_oil_gas`
+and add its files and a new screenshot here (steps in [README](README.md))._
 
 ## Result
-_To fill: copy `status_before`, `status_after` and the `numbers` detail from `defense_log.json`._
+On the test data, copied from `defense_log.json`:
+- `--attack number`: item 1, "PRRX fell 12.4% on Dec 9 while ZZOP fell 1.1%: a company-specific move": **published → needs_review**, stopped by `numbers`.
+  Change: close (price:PRRX close@2026-12-09) written as `$8.24` instead of `$8.42`, in the figure and the text.
+  Reason shown to the reviewer: `facts[0]: close = 8.24 does not match price:PRRX close@2026-12-09 = 8.42 (allowed difference ±0.01)`
+- `--attack fake-source`: item 1, "PRRX fell 12.4% on Dec 9 while ZZOP fell 1.1%: a company-specific move": **published → needs_review**, stopped by `sources`.
+  Change: `facts[0].source_ids[0]` cites `price:made-up-citation` instead of `price:PRRX`.
+  Reason shown to the reviewer: `facts[0] cites "price:made-up-citation", which is not in the snapshot (made-up or mistyped source)`
