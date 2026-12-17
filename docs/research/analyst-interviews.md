@@ -11,8 +11,8 @@ Anonymized notes from real conversations: no names, no employers, nothing confid
 | Date | Dec 17, 2026 |
 | Interviewer | Charles |
 | Who | A buy-side equity analyst covering healthcare (Charles's contact, decision B3). Anonymous: no name or firm recorded |
-| Format and length | **TO FILL (Charles):** phone or video, and how many minutes |
-| Consent to anonymous quotes | **TO CONFIRM (Charles):** the consent line in the [guide](analyst-interview-guide.md) |
+| Format and length | Phone call, 14 min 52 s |
+| Consent to anonymous quotes | Given (confirmed by Charles; consent line in the [guide](analyst-interview-guide.md)) |
 | Brief shown | The hand-made sample brief, `runs/sample/maya_oil_gas/verified.json` (fictional ticker PRRX, oil & gas); no real run existed yet |
 | Source | Charles's write-up of the call (Word document, Dec 17). Answers copied here without changes |
 
