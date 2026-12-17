@@ -26,17 +26,22 @@ How each number is made:
   `cache_ttl: "1h"` is priced at the 1-hour rate. Haiku 5.5 runs whose prompt is over 100,000 tokens use its
   long-prompt prices. The cost each run logged (`cost_usd`, with `cost_source`) is shown next to it, and runs more
   than 5 % apart are counted.
-- **Cost per correct answer**: total cost of a scored test run ÷ cases passed, from `tests/results/*.csv`
-  (needs a pass/fail column and a cost on every row; otherwise PENDING).
+- **Cost per correct answer**: cost of the model runs a scored test run made ÷ cases that PASS, read from
+  `tests/results/*.json` (written by `tests/run_tests.py`). The JSON lists each model run once; the per-case cost
+  column in the CSV is **not** summed, because several cases share one run. Runs are re-priced at list price when
+  their `run_log.json` files are saved next to the results; otherwise the logged cost is used and labelled.
+  Pass rate = PASS / (PASS + FAIL), as in the runner.
 - **100 / 10,000 briefs a month**: cost per brief (default model, D8) × volume. List prices, no batch discount.
 - **vs today**: D12 (signed): 45 min × $120/h × 22 mornings + terminal seat. Break-even = cost per brief ÷ $2 a minute.
-- **Model choice**: per model, cost per brief from logs and pass rate from results CSVs that record the model.
+- **Model choice**: per model, cost per brief from the run logs, and the pass rate of the latest results file that
+  ran the pipeline on that model alone (re-scores of saved runs and mixed-model files are skipped). The model is
+  read from the runs themselves (OpenRouter slugs like `anthropic/claude-sonnet-5.5` are normalized).
 - **Launch bill**: class plan (44 briefs/month, free data and hosting) and a firm at 10,000 briefs/month
   (API + cheapest Alpha Vantage premium plan; hosting not priced).
 
-## What the section must show (status 2026-12-14)
+## What the section must show (status 2026-12-17)
 - [ ] Tokens in/out per brief (mean, min, max over real runs), per backend and model — **code done, waiting for real runs (#12)**
-- [ ] **Cost per use** (one brief) and **cost per correct answer** (total cost ÷ passed test cases) — **code done, waiting for runs and scored tests (#13)**
+- [ ] **Cost per use** (one brief) and **cost per correct answer** (total cost ÷ passed test cases) — **code done, waiting for runs and scored tests (#14 runner is merged; needs its baseline run)**
 - [ ] Cost at **100** and **10,000** briefs/month — **code done, waiting for real runs**
 - [x] **vs today:** D12 — $90 of analyst time a morning, $1,980 + $2,500 terminal = $4,480 per analyst a month (`tables/vs_today.md`)
 - [ ] **Model choice and why**: same snapshot on `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` via OpenRouter; pass rate vs cost — **code done, waiting for the three runs and their scores**

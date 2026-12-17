@@ -6,7 +6,7 @@
 Inputs (nothing is estimated or typed in by hand):
   costs/logs/runs.jsonl   one line per real run (Contract 5), appended by pipeline/run_morning.py
   costs/pricing.yaml      list prices with their source and date, D12 (today's cost), data-plan prices
-  tests/results/*.csv     scored test runs (tests/run_tests.py): pass/fail and cost per case
+  tests/results/*.json    scored test runs (tests/run_tests.py): PASS/FAIL counts, each model run once
 
 Outputs (costs/tables/): tokens_per_brief, cost_per_brief, cost_per_correct_answer, scale, vs_today,
 model_choice, data_costs, launch_bill (.md, for the report) and summary.json (every number, for checking).
@@ -20,7 +20,6 @@ Rules:
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import re
 from pathlib import Path
@@ -103,47 +102,56 @@ def list_price(run: dict, pricing: dict) -> dict | None:
     return {"model": model, "usd": usd, "tier": tier, "cache_ttl": ttl}
 
 
-def _verdict(value) -> bool | None:
-    v = str(value).strip().lower()
-    if v in ("pass", "passed", "true", "1", "yes", "ok", "✓", "✔"):
-        return True
-    if v in ("fail", "failed", "false", "0", "no", "✗", "✘"):
-        return False
-    return None
+def load_results(folder: Path = RESULTS, pricing: dict | None = None) -> list[dict]:
+    """One entry per scored test run: tests/results/<stamp>_<label>.json written by tests/run_tests.py.
 
-
-def _col(row: dict, *names):
-    keys = {re.sub(r"[^a-z]", "", (k or "").lower()): k for k in row}
-    for n in names:
-        k = keys.get(re.sub(r"[^a-z]", "", n.lower()))
-        if k is not None:
-            return row[k]
-    return None
-
-
-PASS_COLS = ("pass/fail", "result", "passed")
-
-
-def load_results(folder: Path = RESULTS) -> list[dict]:
-    """One entry per scored test run: a tests/results/*.csv with a pass/fail column."""
+    The JSON is read, not the CSV: in the CSV each case carries the cost of the run(s) it reads, and several cases
+    share one run, so summing that column counts a run several times. The JSON's "runs" lists each model run once
+    (tokens, logged cost, model, backend, prompt version). Pass rate = PASS / (PASS + FAIL), as in run_tests.
+    If the run logs are saved next to the results (<stamp>_<label>/runs/<run>/run_log.json), each run is also
+    re-priced at list price, so different backends compare like for like."""
     out = []
-    for f in sorted(Path(folder).glob("*.csv")):
-        with f.open(encoding="utf-8", newline="") as fh:
-            rows = list(csv.DictReader(fh))
-        if not rows or _col(rows[0], *PASS_COLS) is None:
-            continue
-        verdicts = [_verdict(_col(r, *PASS_COLS)) for r in rows]
+    for f in sorted(Path(folder).glob("*.json")):
         try:
-            costs = [float(c) for c in (_col(r, "cost", "cost_usd") for r in rows) if c not in (None, "")]
-        except ValueError:
-            costs = []
-        models = {normalize_model(_col(r, "model")) for r in rows if _col(r, "model")}
-        out.append({"file": f"tests/results/{f.name}", "label": f.stem.split("_", 1)[-1],
-                    "model": models.pop() if len(models) == 1 else None,
-                    "cases": len(rows), "passed": sum(1 for v in verdicts if v is True),
-                    "unscored": sum(1 for v in verdicts if v is None),
-                    "cost_usd": sum(costs) if len(costs) == len(rows) else None})
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            continue
+        if not isinstance(data, dict) or not isinstance(data.get("summary"), dict) or "runs" not in data:
+            continue
+        s, settings, runs = data["summary"], data.get("settings") or {}, data.get("runs") or {}
+        passed, failed = int(s.get("PASS") or 0), int(s.get("FAIL") or 0)
+        models = sorted({normalize_model(r.get("model")) for r in runs.values() if r.get("model")})
+        logged = [r.get("cost_usd") for r in runs.values()]
+        list_usd = None
+        if pricing is not None and runs:
+            priced = []
+            for key in runs:
+                log_file = f.with_suffix("") / "runs" / key / "run_log.json"
+                p = list_price(json.loads(log_file.read_text(encoding="utf-8")), pricing) if log_file.exists() else None
+                priced.append(p["usd"] if p else None)
+            list_usd = sum(priced) if all(x is not None for x in priced) else None
+        out.append({
+            "file": f"tests/results/{f.name}", "label": settings.get("label") or data.get("label") or f.stem,
+            "model": models[0] if len(models) == 1 else None, "models": models,
+            "prompt_version": settings.get("prompt_version"), "backend": settings.get("backend"),
+            "mode": settings.get("mode") or "", "cases": int(s.get("cases") or 0), "passed": passed, "failed": failed,
+            "unscored": int(s.get("cases") or 0) - passed - failed,
+            "pass_rate": passed / (passed + failed) if passed + failed else None,
+            "runs": len(runs),
+            "cost_usd": sum(float(c) for c in logged) if runs and all(c is not None for c in logged) else None,
+            "cost_sources": sorted({str(r.get("cost_source")) for r in runs.values() if r.get("cost_source")}),
+            "list_usd": list_usd,
+        })
     return out
+
+
+def run_cost(r: dict) -> tuple[float | None, str]:
+    """Cost of one scored test run: list price if every run log was found, else the logged cost."""
+    if r.get("list_usd") is not None:
+        return r["list_usd"], "list price"
+    if r.get("cost_usd") is not None:
+        return r["cost_usd"], "logged (" + (", ".join(r.get("cost_sources") or []) or "source not logged") + ")"
+    return None, "–"
 
 
 # ============================================================================== calculations
@@ -212,16 +220,23 @@ def vs_today(per_brief: float | None, d12: dict) -> dict:
 
 
 def model_choice(runs: list[dict], results: list[dict], pricing: dict) -> list[dict]:
+    """Per model: cost per brief from the run logs, and the pass rate of its latest scored test run that actually
+    ran the pipeline on that model alone (re-scores of saved runs and mixed-model results are skipped, so no run
+    is counted twice)."""
     rows = []
     for m in MODELS:
-        res = [r for r in results if r["model"] == m]
-        passed, cases = sum(r["passed"] for r in res), sum(r["cases"] for r in res)
-        cost = sum(r["cost_usd"] for r in res) if res and all(r["cost_usd"] is not None for r in res) else None
+        res = [r for r in results if r["model"] == m and r["mode"].startswith("ran the pipeline")]
+        latest = max(res, key=lambda r: r["file"]) if res else None
+        cost, cost_basis = run_cost(latest) if latest else (None, "–")
         rows.append({"model": m, "runs_logged": sum(1 for r in runs if normalize_model(r.get("model")) == m),
                      "cost_per_brief": cost_per_brief(runs, pricing, m),
-                     "test_runs": [r["file"] for r in res], "cases": cases, "passed": passed,
-                     "pass_rate": passed / cases if cases else None,
-                     "cost_per_correct": cost / passed if cost is not None and passed else None})
+                     "test_run": latest["file"] if latest else None,
+                     "prompt_version": latest["prompt_version"] if latest else None,
+                     "cases": latest["cases"] if latest else 0, "passed": latest["passed"] if latest else 0,
+                     "failed": latest["failed"] if latest else 0,
+                     "pass_rate": latest["pass_rate"] if latest else None,
+                     "suite_cost": cost, "cost_basis": cost_basis,
+                     "cost_per_correct": cost / latest["passed"] if cost is not None and latest["passed"] else None})
     return rows
 
 
@@ -259,7 +274,7 @@ def build(logs: Path = LOGS, results_dir: Path = RESULTS, pricing_path: Path = P
     """(summary with every number, {filename: markdown table})."""
     pricing = load_pricing(pricing_path)
     runs, problems = load_runs(logs)
-    results = load_results(results_dir)
+    results = load_results(results_dir, pricing)
     groups = summarize_runs(runs, pricing)
     per_brief = cost_per_brief(runs, pricing, DEFAULT_MODEL)
     d12 = pricing["today_d12"]
@@ -271,9 +286,10 @@ def build(logs: Path = LOGS, results_dir: Path = RESULTS, pricing_path: Path = P
         "scale": scale(per_brief, pricing["volumes"]["briefs_per_month"]),
         "vs_today": vs_today(per_brief, d12),
         "model_choice": model_choice(runs, results, pricing),
-        "cost_per_correct": [{"file": r["file"], "label": r["label"], "model": r["model"], "cases": r["cases"],
-                              "passed": r["passed"], "unscored": r["unscored"], "cost_usd": r["cost_usd"],
-                              "per_correct": r["cost_usd"] / r["passed"] if r["cost_usd"] is not None and r["passed"] else None}
+        "cost_per_correct": [{**{k: r[k] for k in ("file", "label", "model", "models", "prompt_version", "backend",
+                                                   "mode", "cases", "passed", "failed", "unscored", "pass_rate", "runs")},
+                              "cost_usd": run_cost(r)[0], "cost_basis": run_cost(r)[1],
+                              "per_correct": run_cost(r)[0] / r["passed"] if run_cost(r)[0] is not None and r["passed"] else None}
                              for r in results],
         "launch_bill": launch_bill(per_brief, pricing),
     }
@@ -307,15 +323,19 @@ def build(logs: Path = LOGS, results_dir: Path = RESULTS, pricing_path: Path = P
                   "`openrouter_billed` is what OpenRouter charged."]
     t["cost_per_brief.md"] = "\n".join(lines) + "\n"
 
-    lines = ["# Cost per correct answer", "", "Source: scored test runs in `tests/results/*.csv`.", "",
-             "| Test run | Model | Cases | Passed | Total cost | Cost per correct answer |", "|---|---|---|---|---|---|"]
-    lines += [f"| [{r['label']}](../../{r['file']}) | {r['model'] or 'not recorded'} | {r['cases']} | {r['passed']} | "
-              f"{_usd(r['cost_usd'])} | {_usd(r['per_correct'])} |" for r in summary["cost_per_correct"]]
+    lines = ["# Cost per correct answer", "", "Source: scored test runs, `tests/results/*.json` (written by "
+             "`tests/run_tests.py`).", "",
+             "| Test run | Model | Prompt | Cases | PASS | FAIL | Not scored | Model runs | Cost of the runs | Cost basis | Cost per correct answer |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    lines += [f"| [{r['label']}](../../{r['file']}) | {r['model'] or ', '.join(r['models'] or []) or 'not recorded'} | "
+              f"{r['prompt_version'] or '–'} | {r['cases']} | {r['passed']} | {r['failed']} | {r['unscored']} | {r['runs']} | "
+              f"{_usd(r['cost_usd'])} | {r['cost_basis']} | {_usd(r['per_correct'])} |" for r in summary["cost_per_correct"]]
     if not results:
-        lines += ["| – | – | – | – | PENDING | PENDING |", "",
-                  "PENDING: no scored test run yet. Needs `python -m tests.run_tests` (#13) to write a results CSV "
-                  "with a pass/fail and a cost column."]
-    lines += ["", "Cost per correct answer = total cost of the test run ÷ cases passed."]
+        lines += ["| – | – | – | – | – | – | – | – | PENDING | – | PENDING |", "",
+                  "PENDING: no scored test run yet. Needs `python -m tests.run_tests --label baseline` (#14)."]
+    lines += ["", "Cost per correct answer = cost of the model runs the test run made (each run counted once) ÷ cases "
+              "that PASS. Not scored = N/A, NO KEY, PENDING or ERROR. The per-case cost column in the results CSV is "
+              "not added up: several cases share one run."]
     t["cost_per_correct_answer.md"] = "\n".join(lines) + "\n"
 
     lines = ["# Cost at scale", "", f"Default model {DEFAULT_MODEL} (D8). Cost per brief = mean list price over its "
@@ -342,15 +362,18 @@ def build(logs: Path = LOGS, results_dir: Path = RESULTS, pricing_path: Path = P
     t["vs_today.md"] = "\n".join(lines) + "\n"
 
     lines = ["# Model choice: pass rate vs cost (same snapshot)", "", src, "",
-             "| Model | Real runs | List price per brief | Test cases passed | Pass rate | Cost per correct answer |",
-             "|---|---|---|---|---|---|"]
+             "| Model | Real runs | List price per brief | Test run | PASS / (PASS + FAIL) | Pass rate | Cost per correct answer |",
+             "|---|---|---|---|---|---|---|"]
     lines += [f"| {m['model']} | {m['runs_logged']} | {_usd(m['cost_per_brief'])} | "
-              f"{str(m['passed']) + '/' + str(m['cases']) if m['cases'] else 'PENDING'} | "
+              f"{'[' + m['test_run'].split('/')[-1] + '](../../' + m['test_run'] + ')' if m['test_run'] else 'PENDING'} | "
+              f"{str(m['passed']) + ' / ' + str(m['passed'] + m['failed']) if m['test_run'] else 'PENDING'} | "
               f"{'PENDING' if m['pass_rate'] is None else format(m['pass_rate'], '.0%')} | {_usd(m['cost_per_correct'])} |"
               for m in summary["model_choice"]]
     if any(m["pass_rate"] is None for m in summary["model_choice"]):
         lines += ["", "PENDING until the same snapshot is run and scored on each model through the OpenRouter backend "
-                  "(`--backend openrouter --model <model>`), with the model recorded in the test results CSV."]
+                  "(`python -m tests.run_tests --label <model> --backend openrouter --model <model>`)."]
+    lines += ["", "Pass rate = PASS / (PASS + FAIL), the latest test run that ran the pipeline on that model alone. "
+              "Compare models only on runs with the same cases and prompt version (shown in each results file)."]
     t["model_choice.md"] = "\n".join(lines) + "\n"
 
     data = pricing["data"]

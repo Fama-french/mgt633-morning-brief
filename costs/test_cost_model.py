@@ -35,12 +35,6 @@ class TmpCase(unittest.TestCase):
     def write_logs(self, rows, extra_lines=()):
         self.logs.write_text("\n".join([json.dumps(r) for r in rows] + list(extra_lines)) + "\n", encoding="utf-8")
 
-    def write_results(self, name, rows):
-        with (self.results / name).open("w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0]))
-            w.writeheader()
-            w.writerows(rows)
-
 
 class PricingFile(unittest.TestCase):
     def test_prices_match_the_page_read_on_2026_12_14(self):
@@ -162,51 +156,142 @@ class Logs(TmpCase):
         self.assertIsNone(cm.cost_per_brief(runs, PRICING, "claude-haiku-5-5"))
 
 
+def results_json(label, runs, verdicts, mode="ran the pipeline", prompt="v1"):
+    """A results file in the shape tests/run_tests.py writes (write_results): settings, summary, runs, cases."""
+    count = {k: sum(1 for v in verdicts if v == k) for k in ("PASS", "FAIL", "N/A", "NO KEY", "PENDING", "ERROR")}
+    scored = count["PASS"] + count["FAIL"]
+    models = sorted({r["model"] for r in runs.values() if r.get("model")})
+    return {"label": label,
+            "settings": {"label": label, "ran_at": "2026-12-17T20:00:00-05:00", "mode": mode,
+                         "model": ", ".join(models), "prompt_version": prompt, "backend": "claude_code",
+                         "runs": f"{len(runs)} found, 0 failed", "duration_s": 1.0},
+            "summary": {**count, "cases": len(verdicts),
+                        "pass_rate": round(count["PASS"] / scored, 3) if scored else None, "traps_pass": 0, "traps_fail": 0},
+            "runs": runs,
+            "cases": [{"case": f"T{i:02d}", "result": v, "cost_usd": 0.026} for i, v in enumerate(verdicts, 1)]}
+
+
+def three_runs(model="claude-opus-5-5", cost=0.026):
+    return {f"2026-12-10/{p}": {"tokens": 13500, "cost_usd": cost, "cost_source": "claude_code_list_price_estimate",
+                                "model": model, "prompt_version": "v1", "backend": "claude_code"}
+            for p in ("maya_oil_gas", "daniel_cre_credit", "maya_oil_gas__no-traps")}
+
+
 class Results(TmpCase):
-    def test_cost_per_correct_answer(self):
-        self.write_results("2026-12-16_baseline.csv", [
-            {"case_id": f"c{i}", "pass/fail": v, "tokens": 100, "cost": "0.1", "model": "anthropic/claude-opus-5.5"}
-            for i, v in enumerate(["pass", "pass", "fail", "PASS"])])
-        (r,) = cm.load_results(self.results)
-        self.assertEqual((r["cases"], r["passed"], r["unscored"], r["model"], r["label"]),
-                         (4, 3, 0, "claude-opus-5-5", "baseline"))
-        self.assertAlmostEqual(r["cost_usd"], 0.4, places=12)
-        summary, _ = cm.build(self.logs, self.results)
-        self.assertAlmostEqual(summary["cost_per_correct"][0]["per_correct"], 0.4 / 3, places=12)
+    def put(self, stem, data, run_logs=None, csv_rows=None):
+        (self.results / f"{stem}.json").write_text(json.dumps(data), encoding="utf-8")
+        for key, log in (run_logs or {}).items():
+            d = self.results / stem / "runs" / key
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "run_log.json").write_text(json.dumps(log), encoding="utf-8")
+        if csv_rows:
+            with (self.results / f"{stem}.csv").open("w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=list(csv_rows[0]))
+                w.writeheader()
+                w.writerows(csv_rows)
 
-    def test_missing_cost_gives_no_cost_per_correct(self):
-        self.write_results("2026-12-16_x.csv", [{"case_id": "a", "pass/fail": "pass", "cost": ""},
-                                                {"case_id": "b", "pass/fail": "pass", "cost": "0.2"}])
-        (r,) = cm.load_results(self.results)
-        self.assertIsNone(r["cost_usd"])
+    def test_each_run_counted_once_not_per_case(self):
+        # 5 cases share 3 runs of $0.026: the CSV's per-case column would add up to $0.130; the true cost is $0.078.
+        verdicts = ["PASS", "PASS", "FAIL", "PASS", "N/A"]
+        self.put("2026-12-17_2000_baseline", results_json("baseline", three_runs(), verdicts),
+                 csv_rows=[{"case": f"T{i}", "result": v, "cost_usd": "0.026"} for i, v in enumerate(verdicts)])
+        (r,) = cm.load_results(self.results, PRICING)
+        self.assertEqual((r["label"], r["cases"], r["passed"], r["failed"], r["unscored"], r["runs"]),
+                         ("baseline", 5, 3, 1, 1, 3))
+        self.assertAlmostEqual(r["cost_usd"], 0.078, places=12)
+        self.assertEqual(r["pass_rate"], 0.75)                                         # 3 / (3 + 1), N/A not scored
+        summary, tables = cm.build(self.logs, self.results)
+        row = summary["cost_per_correct"][0]
+        self.assertAlmostEqual(row["per_correct"], 0.026, places=12)                   # $0.078 ÷ 3 PASS
+        self.assertTrue(row["cost_basis"].startswith("logged"))
+        self.assertIn("$0.0260", tables["cost_per_correct_answer.md"])
+
+    def test_runs_are_repriced_at_list_price_when_their_logs_are_saved(self):
+        runs = three_runs(cost=0.03)                                                   # logged 0.03, list is 0.026
+        self.put("2026-12-17_2000_baseline", results_json("baseline", runs, ["PASS", "PASS"]),
+                 run_logs={k: run() for k in runs})
+        (r,) = cm.load_results(self.results, PRICING)
+        self.assertAlmostEqual(r["list_usd"], 0.078, places=12)
+        self.assertEqual(cm.run_cost(r), (r["list_usd"], "list price"))
+        summary, _ = cm.build(self.logs, self.results)
+        self.assertAlmostEqual(summary["cost_per_correct"][0]["per_correct"], 0.039, places=12)   # 0.078 ÷ 2
+
+    def test_one_missing_run_log_falls_back_to_logged_cost(self):
+        runs = three_runs(cost=0.03)
+        first = next(iter(runs))
+        self.put("2026-12-17_2000_baseline", results_json("baseline", runs, ["PASS"]), run_logs={first: run()})
+        (r,) = cm.load_results(self.results, PRICING)
+        self.assertIsNone(r["list_usd"])
+        self.assertAlmostEqual(cm.run_cost(r)[0], 0.09, places=12)
+
+    def test_missing_logged_cost_gives_no_cost(self):
+        runs = three_runs()
+        runs[next(iter(runs))]["cost_usd"] = None
+        self.put("2026-12-17_2000_x", results_json("x", runs, ["PASS"]))
         summary, _ = cm.build(self.logs, self.results)
         self.assertIsNone(summary["cost_per_correct"][0]["per_correct"])
 
-    def test_zero_passed_gives_no_cost_per_correct(self):
-        self.write_results("2026-12-16_x.csv", [{"case_id": "a", "pass/fail": "fail", "cost": "0.2"}])
+    def test_zero_pass_gives_no_cost_per_correct(self):
+        self.put("2026-12-17_2000_x", results_json("x", three_runs(), ["FAIL", "ERROR"]))
         summary, _ = cm.build(self.logs, self.results)
         self.assertIsNone(summary["cost_per_correct"][0]["per_correct"])
 
-    def test_unrecognized_verdict_is_unscored(self):
-        self.write_results("2026-12-16_x.csv", [{"case_id": "a", "result": "maybe", "cost": "0.2"}])
-        (r,) = cm.load_results(self.results)
-        self.assertEqual((r["passed"], r["unscored"]), (0, 1))
+    def test_model_comes_from_the_runs(self):
+        self.put("2026-12-17_2000_h", results_json("h", three_runs("anthropic/claude-haiku-5.5"), ["PASS"]))
+        mixed = {**three_runs(), "2026-12-11/maya_oil_gas": {**three_runs()["2026-12-10/maya_oil_gas"],
+                                                            "model": "claude-sonnet-5-5"}}
+        self.put("2026-12-17_2001_mixed", results_json("mixed", mixed, ["PASS"]))
+        by = {r["label"]: r for r in cm.load_results(self.results, PRICING)}
+        self.assertEqual(by["h"]["model"], "claude-haiku-5-5")
+        self.assertIsNone(by["mixed"]["model"])
+        self.assertEqual(by["mixed"]["models"], ["claude-opus-5-5", "claude-sonnet-5-5"])
 
-    def test_csv_without_pass_column_is_ignored(self):
-        self.write_results("2026-12-16_other.csv", [{"a": 1}])
-        self.assertEqual(cm.load_results(self.results), [])
+    def test_other_files_are_ignored(self):
+        (self.results / "notes.json").write_text(json.dumps({"a": 1}), encoding="utf-8")
+        (self.results / "list.json").write_text("[1, 2]", encoding="utf-8")
+        (self.results / "bad.json").write_text("{not json", encoding="utf-8")
+        (self.results / "2026-12-17_x.csv").write_text("case,result,cost_usd\nT1,PASS,9\n", encoding="utf-8")
+        self.assertEqual(cm.load_results(self.results, PRICING), [])
 
-    def test_model_choice(self):
-        for m, verdicts in (("claude-opus-5-5", ["pass", "pass"]), ("claude-haiku-5-5", ["pass", "fail"])):
-            self.write_results(f"2026-12-16_{m}.csv", [{"case_id": str(i), "pass/fail": v, "cost": "0.05", "model": m}
-                                                       for i, v in enumerate(verdicts)])
-        rows = {r["model"]: r for r in cm.model_choice([run()], cm.load_results(self.results), PRICING)}
-        self.assertEqual(rows["claude-opus-5-5"]["pass_rate"], 1.0)
-        self.assertAlmostEqual(rows["claude-opus-5-5"]["cost_per_correct"], 0.05, places=12)
-        self.assertAlmostEqual(rows["claude-opus-5-5"]["cost_per_brief"], 0.026, places=12)
-        self.assertEqual(rows["claude-haiku-5-5"]["pass_rate"], 0.5)
-        self.assertAlmostEqual(rows["claude-haiku-5-5"]["cost_per_correct"], 0.1, places=12)
+    def test_model_choice_uses_latest_real_run_per_model(self):
+        self.put("2026-12-17_2000_opus", results_json("opus", three_runs(), ["PASS", "FAIL"]))
+        self.put("2026-12-17_2100_opus2", results_json("opus2", three_runs(), ["PASS", "PASS"]))
+        self.put("2026-12-17_2200_rescore", results_json("rescore", three_runs(), ["FAIL", "FAIL"],
+                                                         mode="scored saved runs in tests/results/x/runs"))
+        self.put("2026-12-17_2000_haiku", results_json("haiku", three_runs("claude-haiku-5-5", 0.0007),
+                                                       ["PASS", "FAIL", "FAIL", "PASS"]))
+        rows = {r["model"]: r for r in cm.model_choice([run()], cm.load_results(self.results, PRICING), PRICING)}
+        opus = rows["claude-opus-5-5"]
+        self.assertEqual((opus["test_run"], opus["pass_rate"]), ("tests/results/2026-12-17_2100_opus2.json", 1.0))
+        self.assertAlmostEqual(opus["cost_per_correct"], 0.039, places=12)              # 0.078 ÷ 2
+        self.assertAlmostEqual(opus["cost_per_brief"], 0.026, places=12)
+        haiku = rows["claude-haiku-5-5"]
+        self.assertEqual(haiku["pass_rate"], 0.5)
+        self.assertAlmostEqual(haiku["cost_per_correct"], 0.00105, places=12)           # 0.0021 ÷ 2
         self.assertIsNone(rows["claude-sonnet-5-5"]["pass_rate"])
+
+    def test_reads_what_the_real_test_runner_writes(self):
+        try:
+            from tests import run_tests as rt
+        except (Exception, SystemExit):                                                 # noqa: BLE001  stub on old main
+            self.skipTest("tests/run_tests.py is not on this branch")
+        if not hasattr(rt, "write_results"):
+            self.skipTest("tests/run_tests.py has no write_results")
+        rows = [{"case": f"T{i:02d}", "title": "t", "tested": "t", "expected": "e", "got": "g", "result": v,
+                 "designed_to_fail": False, "tokens": 13500, "cost_usd": 0.026}
+                for i, v in enumerate([rt.PASS, rt.PASS, rt.FAIL, rt.NA], 1)]
+        settings = {"label": "baseline", "ran_at": "2026-12-17T20:00:00-05:00", "mode": "ran the pipeline",
+                    "model": "claude-opus-5-5", "prompt_version": "v1", "backend": "claude_code"}
+        old = rt.RESULTS
+        rt.RESULTS = self.results
+        try:
+            rt.write_results(rows, "baseline", settings, three_runs(), "2026-12-17_2000")
+        finally:
+            rt.RESULTS = old
+        (r,) = cm.load_results(self.results, PRICING)
+        self.assertEqual((r["model"], r["passed"], r["failed"], r["unscored"], r["runs"]),
+                         ("claude-opus-5-5", 2, 1, 1, 3))
+        self.assertAlmostEqual(r["cost_usd"], 0.078, places=12)
 
 
 class Arithmetic(unittest.TestCase):

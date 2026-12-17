@@ -1,0 +1,78 @@
+# Issue #16 cost model tests, 2026-12-17 18:42 EST
+# Command: python -m unittest costs.test_cost_model -v   (offline; made-up logs and results in temp folders)
+# Python: Python 3.15.2  branch: 16-cost-model
+
+test_launch_bill (costs.test_cost_model.Arithmetic.test_launch_bill) ... ok
+test_launch_bill_adds_data_costs (costs.test_cost_model.Arithmetic.test_launch_bill_adds_data_costs) ... ok
+test_scale (costs.test_cost_model.Arithmetic.test_scale) ... ok
+test_today_d12 (costs.test_cost_model.Arithmetic.test_today_d12) ... ok
+test_vs_today (costs.test_cost_model.Arithmetic.test_vs_today) ... ok
+test_cache_write_ttl (costs.test_cost_model.ListPrice.test_cache_write_ttl) ... ok
+test_haiku_long_prompt_tier_starts_above_100k (costs.test_cost_model.ListPrice.test_haiku_long_prompt_tier_starts_above_100k) ... ok
+test_haiku_short_prompt (costs.test_cost_model.ListPrice.test_haiku_short_prompt) ... ok
+test_long_prompt_tier_counts_cache_writes (costs.test_cost_model.ListPrice.test_long_prompt_tier_counts_cache_writes) ... ok
+test_missing_optional_token_fields_count_as_zero (costs.test_cost_model.ListPrice.test_missing_optional_token_fields_count_as_zero) ... ok
+test_model_name_normalization (costs.test_cost_model.ListPrice.test_model_name_normalization) ... ok
+test_opus (costs.test_cost_model.ListPrice.test_opus) ... ok
+test_opus_has_no_long_prompt_tier (costs.test_cost_model.ListPrice.test_opus_has_no_long_prompt_tier) ... ok
+test_prompt_tokens (costs.test_cost_model.ListPrice.test_prompt_tokens) ... ok
+test_sonnet (costs.test_cost_model.ListPrice.test_sonnet) ... ok
+test_unknown_model_is_not_priced (costs.test_cost_model.ListPrice.test_unknown_model_is_not_priced) ... ok
+test_bad_lines_are_reported_not_dropped_silently (costs.test_cost_model.Logs.test_bad_lines_are_reported_not_dropped_silently) ... ok
+test_cost_per_brief_uses_only_that_model (costs.test_cost_model.Logs.test_cost_per_brief_uses_only_that_model) ... ok
+test_missing_log_file_is_reported (costs.test_cost_model.Logs.test_missing_log_file_is_reported) ... ok
+test_summary_groups_by_backend_model_and_prompt (costs.test_cost_model.Logs.test_summary_groups_by_backend_model_and_prompt) ... ok
+test_d12_values (costs.test_cost_model.PricingFile.test_d12_values) ... ok
+test_missing_price_is_an_error_not_a_zero (costs.test_cost_model.PricingFile.test_missing_price_is_an_error_not_a_zero) ... ok
+test_prices_match_the_page_read_on_2026_12_14 (costs.test_cost_model.PricingFile.test_prices_match_the_page_read_on_2026_12_14) ... ok
+test_each_run_counted_once_not_per_case (costs.test_cost_model.Results.test_each_run_counted_once_not_per_case) ... ok
+test_missing_logged_cost_gives_no_cost (costs.test_cost_model.Results.test_missing_logged_cost_gives_no_cost) ... ok
+test_model_choice_uses_latest_real_run_per_model (costs.test_cost_model.Results.test_model_choice_uses_latest_real_run_per_model) ... ok
+test_model_comes_from_the_runs (costs.test_cost_model.Results.test_model_comes_from_the_runs) ... ok
+test_one_missing_run_log_falls_back_to_logged_cost (costs.test_cost_model.Results.test_one_missing_run_log_falls_back_to_logged_cost) ... ok
+test_other_files_are_ignored (costs.test_cost_model.Results.test_other_files_are_ignored) ... ok
+test_reads_what_the_real_test_runner_writes (costs.test_cost_model.Results.test_reads_what_the_real_test_runner_writes) ... skipped 'tests/run_tests.py is not on this branch'
+test_runs_are_repriced_at_list_price_when_their_logs_are_saved (costs.test_cost_model.Results.test_runs_are_repriced_at_list_price_when_their_logs_are_saved) ... ok
+test_zero_pass_gives_no_cost_per_correct (costs.test_cost_model.Results.test_zero_pass_gives_no_cost_per_correct) ... ok
+test_build_is_deterministic_and_writes (costs.test_cost_model.Tables.test_build_is_deterministic_and_writes) ... ok
+test_cli_check_writes_nothing (costs.test_cost_model.Tables.test_cli_check_writes_nothing) ... ok
+test_no_runs_means_pending_never_a_number (costs.test_cost_model.Tables.test_no_runs_means_pending_never_a_number) ... ok
+test_tables_from_runs (costs.test_cost_model.Tables.test_tables_from_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.022s
+
+OK (skipped=1)
+
+# Same tests on a copy of origin/main (b7cd6db) + this branch's costs/ files, where tests/run_tests.py is Anna's real runner,
+# so test_reads_what_the_real_test_runner_writes runs instead of skipping:
+test_reads_what_the_real_test_runner_writes (costs.test_cost_model.Results.test_reads_what_the_real_test_runner_writes) ... ok
+Ran 36 tests in 0.031s
+OK
+
+# Mutation check (21 deliberate bugs injected into costs/cost_model.py one at a time; each must fail the suite):
+caught   1: prompt_tokens(run) > lp["threshold_tokens"]
+caught   2: for k in ("input_tokens", "cache_read_tokens", "cache_write_tokens")
+caught   3: * row["cache_read"]
+caught   4: pricing.get("default_cache_write_ttl", "5m")
+caught   5: return mean(usd) if usd else None
+caught   6: per_brief / t["usd_per_minute"]
+caught   7: labor + d12["terminal_usd_per_month"]
+caught   8: > LOGGED_VS_LIST_TOLERANCE
+caught   9: api + data_usd + hosting if
+caught   10: row, tier = lp, "long_prompt"
+caught   11: "pass_rate": passed / (passed + failed) if passed + failed else None
+caught   12: "unscored": int(s.get("cases") or 0) - passed - failed
+caught   13: "cost_usd": sum(float(c) for c in logged) if runs and all(c is not None for c in logged) else None
+caught   14: list_usd = sum(priced) if all(x is not None for x in priced) else None
+caught   15: if r.get("list_usd") is not None:
+caught   16: "per_correct": run_cost(r)[0] / r["passed"] if
+caught   17: r["model"] == m and r["mode"].startswith("ran the pipeline")
+caught   18: latest = max(res, key=lambda r: r["file"]) if res else None
+caught   19: "model": models[0] if len(models) == 1 else None
+caught   20: "cost_per_correct": cost / latest["passed"] if
+caught   21: if not isinstance(data, dict) or not isinstance(data.get("summary"), dict) or "runs" not in data:
+21/21 mutants caught
+
+# Tables generated from the real inputs on this date:
+0 run(s), 0 scored test run(s); cost per brief (claude-opus-5-5): PENDING
