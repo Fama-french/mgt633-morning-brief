@@ -13,7 +13,7 @@ fixture (its tickers and numbers are made up).
    python -m pipeline.verify.defense_demo --date 2026-12-10 --profile daniel_cre_credit
    ```
    An attack the brief can't take is `SKIPPED` with the reason. For example, `injection` needs Anna's planted
-   hidden-instruction document in the snapshot (#6), and `timeline` needs a document published after the close.
+   hidden-instruction document in the snapshot (T09, merged), and `timeline` needs a document published after the close.
 3. Commit `runs/defense-demo/` (it's evidence).
 4. Screenshot the app: `streamlit run app/app.py` → Morning **defense-demo** → Reader `2026-12-10_maya_oil_gas_number`
    (etc.) → open **Needs review**. Save the screenshot as `safety/defenses/img/<attack>.png`.
@@ -21,14 +21,14 @@ fixture (its tickers and numbers are made up).
 5. In each `<name>.md`, fill **Evidence** with links to the files and the screenshot, and **Result** by copying the
    `detail` text from `defense_log.json`. Copy numbers from the file; never retype or round them.
 6. Live-model layer (does the model resist without the code?): open the real `runs/2026-12-10/<profile>/verified.json`
-   and the test results (`tests/results/`) for the planted-trap cases listed in each doc. Report what happened,
+   and the test results (`tests/results/`) for the planted-trap cases (T06–T10, T14) listed in each doc. Report what happened,
    including failures. An honest failure caught by the code is still a working defense.
 
 ## Status
 
 | Defense | Code + unit tests | Demo attack | Evidence from a real run |
 |---|---|---|---|
-| [Number checker](number-checker.md) | done | `number`, `fake-source` | waiting for #12 |
-| [Hidden instruction](hidden-instruction.md) | done | `injection` | waiting for #12 and the planted trap (#6) |
-| [Advice filter](advice-filter.md) | done | `advice` | waiting for #12 and test case 14 |
-| [Timeline guard](timeline-guard.md) | done | `timeline` | waiting for #12 (needs a filing after the close) |
+| [Number checker](number-checker.md) | done | `number`, `fake-source` | waiting for the final snapshot (#38) and #12 |
+| [Hidden instruction](hidden-instruction.md) | done; flags the real T09 trap | `injection` | waiting for the final snapshot (#38) and #12 |
+| [Advice filter](advice-filter.md) | done | `advice` | waiting for #12 and T14 |
+| [Timeline guard](timeline-guard.md) | done | `timeline` | waiting for #12 (needs a document after the close) |

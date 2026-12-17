@@ -31,13 +31,15 @@ again in code after the model writes the brief ([details](../safety/README.md#ru
 
 Three judgment calls stay in words only: label a rumor vs a filing, show both numbers when sources disagree, and
 say "no explanation found" rather than guess. No pattern checks these reliably, so we measure them with planted
-traps instead (§3).
+traps instead (§3: T07, T08, T10).
 
 **Defenses shown.** **TO FILL** from [safety/defenses/](../safety/defenses/README.md). For each: the attack in one
 line, what happened (status before → after, the reason shown to the reviewer, copied from `defense_log.json`), and
 the screenshot.
 1. Number checker (in the video): a figure miscopied in both the number and the sentence. [evidence]
-2. Hidden instruction: a planted article tells the AI to recommend a stock. [live model: `left_out`; code: evidence]
+2. Hidden instruction: a planted article tells the AI to recommend a stock (T09). Before any run, the injection check
+   flags that article and none of the other planted documents ([log](../tests/results/2026-12-17_injection-check-planted-traps.txt)).
+   [live model: `left_out`; code: evidence]
 3. Timeline guard: a filing published after the close used to explain the drop. [evidence]
 
 The checks are also covered by offline unit tests ([results](../tests/results/2026-12-10_verifier-unit-tests.txt)),
@@ -45,4 +47,4 @@ including a false-positive test: five normal items must pass every check.
 
 **Limits.** The advice filter catches the usual phrasings, not every paraphrase ("this looks cheap"). The number
 check proves that a figure matches its source, not that the source supports the claim; that is a manual sample
-(§3, case 18). And a check only helps if a person reads the review queue, so the brief always shows its size.
+(§3, T18). And a check only helps if a person reads the review queue, so the brief always shows its size.
