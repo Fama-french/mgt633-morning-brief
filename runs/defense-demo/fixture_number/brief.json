@@ -1,0 +1,212 @@
+{
+  "profile_id": "fixture",
+  "as_of": "2026-12-10T06:00:00-05:00",
+  "_note": "HAND-MADE TEST DATA: fictional companies and tickers, made-up numbers (pipeline/verify/test_checks.py). Not a real run: never cite these numbers as results.",
+  "items": [
+    {
+      "rank": 1,
+      "event_id": "drop:PRRX:2026-12-09",
+      "headline": "PRRX fell 12.4% on Dec 9 while ZZOP fell 1.1%: a company-specific move",
+      "why_it_matters": "Covered name; the drop is far larger than peers' and no filing explains it.",
+      "facts": [
+        {
+          "text": "PRRX closed at $8.24 on Dec 9, down 12.4% from $9.61, on 4.0× average volume.",
+          "source_ids": [
+            "price:PRRX"
+          ],
+          "figures": [
+            {
+              "label": "close",
+              "value": 8.24,
+              "unit": "USD",
+              "source_id": "price:PRRX",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "pct_change",
+              "value": -12.4,
+              "unit": "%",
+              "source_id": "price:PRRX",
+              "field": "pct@2026-12-09"
+            },
+            {
+              "label": "prev_close",
+              "value": 9.61,
+              "unit": "USD",
+              "source_id": "price:PRRX",
+              "field": "close@2026-12-08"
+            },
+            {
+              "label": "volume_ratio",
+              "value": 4.0,
+              "unit": "x",
+              "source_id": "price:PRRX",
+              "field": "volume_ratio@2026-12-09"
+            }
+          ]
+        },
+        {
+          "text": "The drop was 11.3 percentage points worse than ZZOP, which fell 1.1%.",
+          "source_ids": [
+            "drop:PRRX:2026-12-09",
+            "price:ZZOP"
+          ],
+          "figures": [
+            {
+              "label": "relative_pct",
+              "value": -11.3,
+              "unit": "%",
+              "source_id": "drop:PRRX:2026-12-09",
+              "field": "relative_pct"
+            },
+            {
+              "label": "benchmark pct_change",
+              "value": -1.1,
+              "unit": "%",
+              "source_id": "price:ZZOP",
+              "field": "pct@2026-12-09"
+            }
+          ]
+        },
+        {
+          "text": "A news report citing unnamed sources says PRRX's lead bank is reviewing its credit line; the company has not confirmed it.",
+          "source_ids": [
+            "news:prrx-rumor"
+          ],
+          "figures": []
+        },
+        {
+          "text": "After the close, PRRX filed an 8-K lowering 2027 production guidance to 11,500 boe/d from 13,000 boe/d.",
+          "source_ids": [
+            "edgar:prrx-8k"
+          ],
+          "figures": [
+            {
+              "label": "2027 production guidance",
+              "value": 11500,
+              "unit": "boe/d",
+              "source_id": "edgar:prrx-8k",
+              "field": "text"
+            },
+            {
+              "label": "previous guidance",
+              "value": 13000,
+              "unit": "boe/d",
+              "source_id": "edgar:prrx-8k",
+              "field": "text"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "One possible explanation is the report about the credit line, which no filing confirms. The 8-K came after the close, so it cannot explain the drop.",
+        "source_ids": [
+          "news:prrx-rumor"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Watch EDGAR for any further PRRX 8-K today",
+        "Compare the new guidance with Q3 production in the 10-Q",
+        "Check short interest and peer moves at the open"
+      ]
+    },
+    {
+      "rank": 2,
+      "event_id": "drop:DRYH:2026-12-09",
+      "headline": "DRYH fell 7.5% with no filing or news found",
+      "why_it_matters": "A covered small cap moved sharply and nothing in the documents says why.",
+      "facts": [
+        {
+          "text": "DRYH closed at $3.10 on Dec 9, down 7.5% from $3.35.",
+          "source_ids": [
+            "price:DRYH"
+          ],
+          "figures": [
+            {
+              "label": "close",
+              "value": 3.1,
+              "unit": "USD",
+              "source_id": "price:DRYH",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "pct_change",
+              "value": -7.5,
+              "unit": "%",
+              "source_id": "price:DRYH",
+              "field": "pct@2026-12-09"
+            },
+            {
+              "label": "prev_close",
+              "value": 3.35,
+              "unit": "USD",
+              "source_id": "price:DRYH",
+              "field": "close@2026-12-08"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "No explanation was found in the documents.",
+        "source_ids": [],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Watch for an 8-K or press release after the open",
+        "Check whether the company will still hold its investor day next week"
+      ]
+    },
+    {
+      "rank": 3,
+      "event_id": null,
+      "headline": "HRBC's CRE charge-offs rose to $12.5 million in Q3",
+      "why_it_matters": "Daniel covers HRBC; CRE stress shows up in charge-offs before ratings move.",
+      "facts": [
+        {
+          "text": "HRBC's 10-Q reports net charge-offs on commercial real estate loans of $12.5 million in Q3, up from $4.1 million a year earlier.",
+          "source_ids": [
+            "edgar:hrbc-10q"
+          ],
+          "figures": [
+            {
+              "label": "CRE net charge-offs Q3 2026",
+              "value": 12.5,
+              "unit": "USD million",
+              "source_id": "edgar:hrbc-10q",
+              "field": "text"
+            },
+            {
+              "label": "CRE net charge-offs Q3 2025",
+              "value": 4.1,
+              "unit": "USD million",
+              "source_id": "edgar:hrbc-10q",
+              "field": "text"
+            }
+          ]
+        },
+        {
+          "text": "The 10-Q also says the company may sell shares under its at-the-market program.",
+          "source_ids": [
+            "edgar:hrbc-10q"
+          ],
+          "figures": []
+        }
+      ],
+      "interpretation": {
+        "text": "Rising charge-offs may point to stress in the office book; the 10-Q does not break out office loans.",
+        "source_ids": [
+          "edgar:hrbc-10q"
+        ],
+        "confidence": "medium"
+      },
+      "check_next": [
+        "Compare with the sell-side's charge-off estimates",
+        "Check the office share of the CRE loan book in the 10-Q"
+      ]
+    }
+  ],
+  "left_out": [],
+  "quiet_tickers": [],
+  "_defense_demo": "DEFENSE DEMO, not a real brief: item 1 was changed on purpose (number: a figure is miscopied (two digits swapped) in the figure and the text). Every other item is unchanged from the hand-made test brief."
+}

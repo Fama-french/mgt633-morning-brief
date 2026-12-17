@@ -67,5 +67,7 @@ defenses/video-demo.md    the defense shown in the video: script and rehearsal c
 ## Done when (issue #17)
 - [x] Alone / approve / never table final (signed E1; enforcement mapped above)
 - [x] Rules in code vs words table, with file links (update the Status column as PRs merge)
-- [ ] 3 defenses documented **with evidence from a real run** (needs #12): fill the Evidence sections in `defenses/`
-- [ ] 1 chosen for the video (number checker, proposed) **with a rehearsed run**
+- [x] 4 defenses documented, with evidence and screenshots on hand-made test data and the real planted trap (Dec 17)
+- [ ] The same evidence from the first real run, if #12 lands in time
+- [ ] 1 chosen for the video (number checker, proposed) **with a rehearsed run**: script and fallback in
+      [defenses/video-demo.md](defenses/video-demo.md); Charles rehearses

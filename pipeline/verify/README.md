@@ -38,7 +38,12 @@ the real verifier, and saves the evidence (see [safety/defenses/](../../safety/d
 ```bash
 python -m pipeline.run_morning --date 2026-12-10 --profile maya_oil_gas        # a real run first
 python -m pipeline.verify.defense_demo --date 2026-12-10 --profile maya_oil_gas  # every attack
+python -m pipeline.verify.defense_demo --fixture        # no real run yet: the hand-made test data instead
 ```
+
+`--fixture` uses the fictional companies from `test_checks.py` (PRRX, DRYH, HRBC only; not the fixture's WTI or
+10-year items, whose made-up values could pass for real ones) and writes `runs/defense-demo/fixture_<attack>/`.
+Every file it writes starts with a `_note` saying it is hand-made test data.
 
 | `--attack` | What it plays | Must be stopped by |
 |---|---|---|
