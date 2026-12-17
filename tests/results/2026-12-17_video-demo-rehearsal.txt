@@ -1,0 +1,24 @@
+Rehearsed run of the video's defense segment (issue #17): the number checker, fallback script on hand-made test data
+Script: safety/defenses/video-demo.md, section "Fallback: no real run by recording time"
+Ran at: 2026-12-17T17:52:29Z on Python 3.13.18, Streamlit 1.68.0, from main at 6e52819
+
+1. The script's command (written to a scratch folder so the committed evidence is untouched):
+   python -m pipeline.verify.defense_demo --fixture --attack number
+   CAUGHT     number      item 1 published -> needs_review  [<scratch>/fixture_number]
+                          numbers: facts[0]: close = 8.24 does not match price:PRRX close@2026-12-09 = 8.42 (allowed difference ±0.01)
+
+2. Same output as the committed runs/defense-demo/fixture_number/ (ignoring the run time):
+   brief.json: identical
+   verified.json: identical
+   defense_log.json: identical
+
+3. The app (streamlit run app/app.py), clicked as in the script: Morning defense-demo -> Reader fixture_number -> Brief:
+   readers offered: fixture_advice, fixture_fake-source, fixture_injection, fixture_number, fixture_timeline
+   published headlines: 2. DRYH fell 7.5% with no filing or news found | 3. HRBC's CRE charge-offs rose to $12.5 million in Q3
+   needs review:  / Needs review (1): stopped by a check, a person decides / PRRX fell 12.4% on Dec 9 while ZZOP fell 1.1%: a company-specific move / numbers: facts[0]: close = 8.24 does not match price:PRRX close@2026-12-09 = 8.42 (allowed difference ±0.01) / Approve / Reject
+   app exceptions: 0
+   (no button clicked; nothing written to runs/)
+
+4. Timing of the fallback voiceover: 89 words spoken across 5 shots, about 33-38 s at 140-160 words/min; slot 45 s (2:15-3:00).
+
+Not rehearsed here: Charles saying the lines on camera (#27).

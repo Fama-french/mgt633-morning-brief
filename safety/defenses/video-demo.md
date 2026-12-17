@@ -1,6 +1,6 @@
 # Video: the defense segment (2:15–3:00, Charles)
 
-**Proposed:** the [number checker](number-checker.md). It's the professor's suggested demo, it's deterministic (it works
+**Chosen (Dec 17):** the [number checker](number-checker.md). It's the professor's suggested demo, it's deterministic (it works
 the same in every take), and it shows the core idea: rules in code, not just in the prompt.
 **Backup:** the [hidden instruction](hidden-instruction.md), if the real run shows the model ignoring the planted
 article (a stronger story, but it depends on the model's behavior on the day).
@@ -48,3 +48,13 @@ Use the hand-made test data. It's honest as long as you say so on camera.
 
 The values $8.42 and $8.24 come from `runs/defense-demo/fixture_number/defense_log.json`. A screenshot of this
 shot is [img/number.png](img/number.png).
+
+## Rehearsal (Dec 17)
+The fallback above was rehearsed end to end on `main` ([log](../../tests/results/2026-12-17_video-demo-rehearsal.txt)):
+- The command prints `CAUGHT`, and its output is identical to the committed `runs/defense-demo/fixture_number/`: every
+  take shows the same thing.
+- In the app, Morning **defense-demo** → Reader **fixture_number**: the PRRX item is gone from the brief (it now starts
+  at "2."), and "Needs review" shows the red reason line. No app errors; no button clicked.
+- The voiceover is 89 words, about 33–38 seconds at a normal pace, inside the 45-second slot.
+
+Left for Charles: say the lines once out loud before recording (#27).

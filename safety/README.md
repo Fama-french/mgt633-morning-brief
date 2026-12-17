@@ -69,5 +69,4 @@ defenses/video-demo.md    the defense shown in the video: script and rehearsal c
 - [x] Rules in code vs words table, with file links (update the Status column as PRs merge)
 - [x] 4 defenses documented, with evidence and screenshots on hand-made test data and the real planted trap (Dec 17)
 - [ ] The same evidence from the first real run, if #12 lands in time
-- [ ] 1 chosen for the video (number checker, proposed) **with a rehearsed run**: script and fallback in
-      [defenses/video-demo.md](defenses/video-demo.md); Charles rehearses
+- [x] 1 chosen for the video (the number checker) **with a rehearsed run** (Dec 17): [defenses/video-demo.md](defenses/video-demo.md), [log](../tests/results/2026-12-17_video-demo-rehearsal.txt)
