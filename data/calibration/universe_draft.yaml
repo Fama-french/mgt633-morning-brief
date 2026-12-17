@@ -1,0 +1,20 @@
+# DRAFT universe for Issue #1 calibration. NOT the official profiles (profiles/*.yaml stay unchanged
+# until Karl and Leo approve D5). Filled from screen_universe.py output + manual 10-K review; every ticker
+# must have its supporting sources in data/calibration/universe_sources.md.
+calibration_window:
+  end: "2026-12-09"          # last close before the first frozen morning (2026-12-10 06:00 ET); Dec 10-11 excluded
+profiles:
+  maya_oil_gas:
+    benchmarks: [XOP]
+    # target ~7 producers (oil- and gas-weighted) + ~3 oilfield services, $300M-$2B market cap.
+    # DRAFT PROPOSAL (universe_sources.md), Karl's preliminary picks 2026-12-12; not approved.
+    # DEC pending its price check (fallback GRNT). Set aside: AMPY, EPSN, REI (< $300M), CLB, NBR (mostly non-US).
+    tickers: [HPK, REPX, VTS, WTI, SD, BKV, DEC, PUMP, ACDC, TTI]
+    commodities_fred: [DCOILWTICO, DCOILBRENTEU, DHHNGSP]
+  daniel_cre_credit:
+    benchmarks: [XLRE]
+    # target 2 equity REITs + 1 commercial mortgage REIT + 1 CRE-exposed regional bank;
+    # at least one with verified Texas/Houston exposure.
+    # DRAFT PROPOSAL (universe_sources.md), Karl's preliminary picks 2026-12-12; not approved.
+    # TRTX pending its price check. TXCP set aside (22 bars only).
+    tickers: [IVT, CUZ, TRTX, HTH]
