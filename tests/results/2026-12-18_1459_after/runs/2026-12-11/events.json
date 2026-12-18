@@ -1,0 +1,32 @@
+[
+  {
+    "event_id": "drop:HPK:2026-12-10",
+    "ticker": "HPK",
+    "type": "price_decline",
+    "date": "2026-12-10",
+    "close": 7.27,
+    "prev_close": 7.78,
+    "pct_change": -6.56,
+    "benchmark": "XOP",
+    "benchmark_pct": -1.85,
+    "relative_pct": -4.71,
+    "volume_ratio": 0.53,
+    "adjustments": [],
+    "explain_cutoff": "2026-12-10T16:00:00-05:00"
+  },
+  {
+    "event_id": "drop:TTI:2026-12-10",
+    "ticker": "TTI",
+    "type": "price_decline",
+    "date": "2026-12-10",
+    "close": 5.57,
+    "prev_close": 5.89,
+    "pct_change": -5.43,
+    "benchmark": "XOP",
+    "benchmark_pct": -1.85,
+    "relative_pct": -3.59,
+    "volume_ratio": 2.44,
+    "adjustments": [],
+    "explain_cutoff": "2026-12-10T16:00:00-05:00"
+  }
+]

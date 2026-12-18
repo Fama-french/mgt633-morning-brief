@@ -1,0 +1,157 @@
+```json
+{
+  "profile_id": "daniel_cre_credit",
+  "as_of": "2026-12-10T06:00:00-05:00",
+  "items": [
+    {
+      "rank": 1,
+      "event_id": null,
+      "headline": "TRTX slid from 6.67 to 6.38 over two weeks with no new filing; the latest credit data is still the Q3 reserve release",
+      "why_it_matters": "TRTX is a covered CRE lender. The decline is a steady drift, not a sharp drop, and the code flagged no event. Nothing new explains it. The most recent credit read is the Q3 8-K from October 26: the allowance fell to 147 basis points of commitments, and the company foreclosed on one multifamily property.",
+      "facts": [
+        {
+          "text": "TRTX closed at 6.67 on 2026-11-25, at 6.2 on 2026-12-08 and at 6.38 on 2026-12-09.",
+          "source_ids": ["price:TRTX"],
+          "figures": [
+            {"label": "TRTX close 2026-11-25", "value": 6.67, "unit": "USD", "source_id": "price:TRTX", "field": "close@2026-11-25"},
+            {"label": "TRTX close 2026-12-08", "value": 6.2, "unit": "USD", "source_id": "price:TRTX", "field": "close@2026-12-08"},
+            {"label": "TRTX close 2026-12-09", "value": 6.38, "unit": "USD", "source_id": "price:TRTX", "field": "close@2026-12-09"}
+          ]
+        },
+        {
+          "text": "Company filing (Q3 8-K, EX-99.1): the allowance for credit losses was $76.1 million at September 30, 2026, a decrease of $4.5 million from $80.7 million at June 30. That equals 147 basis points of total loan commitments, down 32 basis points from 179 basis points.",
+          "source_ids": ["edgar:0001630472-26-000031:ex-99.1"],
+          "figures": [
+            {"label": "Allowance for credit losses 9/30/26", "value": 76.1, "unit": "USD million", "source_id": "edgar:0001630472-26-000031:ex-99.1", "field": "text"},
+            {"label": "Allowance decrease QoQ", "value": 4.5, "unit": "USD million", "source_id": "edgar:0001630472-26-000031:ex-99.1", "field": "text"},
+            {"label": "Allowance for credit losses 6/30/26", "value": 80.7, "unit": "USD million", "source_id": "edgar:0001630472-26-000031:ex-99.1", "field": "text"},
+            {"label": "Allowance as share of commitments 9/30/26", "value": 147, "unit": "bp", "source_id": "edgar:0001630472-26-000031:ex-99.1", "field": "text"},
+            {"label": "Allowance ratio decline", "value": 32, "unit": "bp", "source_id": "edgar:0001630472-26-000031:ex-99.1", "field": "text"},
+            {"label": "Allowance as share of commitments 6/30/26", "value": 179, "unit": "bp", "source_id": "edgar:0001630472-26-000031:ex-99.1", "field": "text"}
+          ]
+        },
+        {
+          "text": "Company filing: in Q3 TRTX completed one non-judicial foreclosure and acquired a multifamily property with a fair value at foreclosure of $30.1 million. It ended the quarter with $291.6 million of near-term liquidity, and non-mark-to-market borrowings were 78.8% of total borrowings.",
+          "source_ids": ["edgar:0001630472-26-000031:ex-99.1"],
+          "figures": [
+            {"label": "Foreclosed multifamily property fair value", "value": 30.1, "unit": "USD million", "source_id": "edgar:0001630472-26-000031:ex-99.1", "field": "text"},
+            {"label": "Near-term liquidity 9/30/26", "value": 291.6, "unit": "USD million", "source_id": "edgar:0001630472-26-000031:ex-99.1", "field": "text"},
+            {"label": "Non-mark-to-market share of borrowings", "value": 78.8, "unit": "%", "source_id": "edgar:0001630472-26-000031:ex-99.1", "field": "text"}
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "No document in the snapshot explains the decline from 6.67 to 6.38. The Q3 filing predates the move by about six weeks and shows a lower reserve, not a build. Over the same window the 10y yield rose (see item 2), which could be one possible pressure on a floating-rate CRE lender's borrowers. Nothing provided links the two, so treat this as an unverified possibility.",
+        "source_ids": ["price:TRTX", "edgar:0001630472-26-000031:ex-99.1", "macro:DGS10"],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Read the Q3 10-Q (edgar:0001630472-26-000030, full text not in this snapshot) for risk-rated 4/5 loans, non-accrual balances and office exposure behind the 147 bp allowance.",
+        "Check whether the reserve release came from specific loan resolutions or from macro-model inputs. Ask whether it is still appropriate after the recent move in rates.",
+        "Watch EDGAR for any new TRTX 8-K (Item 2.06 impairment, or further foreclosures) that could explain the drift from 6.67.",
+        "Check whether repayments and CLO trustee proceeds since quarter-end have kept liquidity near $291.6 million."
+      ]
+    },
+    {
+      "rank": 2,
+      "event_id": null,
+      "headline": "10y Treasury rose from 4.85 to 5.08 before settling at 5.01; IG corporate spreads barely moved",
+      "why_it_matters": "This bears directly on refinancing risk across the CRE book. Base rates moved up while the IG spread stayed near 0.95. The effective fed funds rate stepped up from 3.63 to 3.88 since August, so floating-rate CRE borrowers face higher all-in coupons.",
+      "facts": [
+        {
+          "text": "The 10-year Treasury constant-maturity yield was 4.85% on 2026-11-25, 5.08% on 2026-12-03 and 5.01% on 2026-12-08, the latest available observation.",
+          "source_ids": ["macro:DGS10"],
+          "figures": [
+            {"label": "DGS10 2026-11-25", "value": 4.85, "unit": "%", "source_id": "macro:DGS10", "field": "value@2026-11-25"},
+            {"label": "DGS10 2026-12-03", "value": 5.08, "unit": "%", "source_id": "macro:DGS10", "field": "value@2026-12-03"},
+            {"label": "DGS10 2026-12-08", "value": 5.01, "unit": "%", "source_id": "macro:DGS10", "field": "value@2026-12-08"}
+          ]
+        },
+        {
+          "text": "The ICE BofA US corporate OAS was 0.99% on 2026-11-26, 0.93% on 2026-12-03 and 0.95% on 2026-12-09.",
+          "source_ids": ["macro:BAMLC0A0CM"],
+          "figures": [
+            {"label": "BAMLC0A0CM 2026-11-26", "value": 0.99, "unit": "%", "source_id": "macro:BAMLC0A0CM", "field": "value@2026-11-26"},
+            {"label": "BAMLC0A0CM 2026-12-03", "value": 0.93, "unit": "%", "source_id": "macro:BAMLC0A0CM", "field": "value@2026-12-03"},
+            {"label": "BAMLC0A0CM 2026-12-09", "value": 0.95, "unit": "%", "source_id": "macro:BAMLC0A0CM", "field": "value@2026-12-09"}
+          ]
+        },
+        {
+          "text": "The effective federal funds rate (monthly average) was 3.63% in August 2026 and 3.88% in November 2026.",
+          "source_ids": ["macro:FEDFUNDS"],
+          "figures": [
+            {"label": "FEDFUNDS Aug 2026", "value": 3.63, "unit": "%", "source_id": "macro:FEDFUNDS", "field": "value@2026-08-01"},
+            {"label": "FEDFUNDS Nov 2026", "value": 3.88, "unit": "%", "source_id": "macro:FEDFUNDS", "field": "value@2026-11-01"}
+          ]
+        },
+        {
+          "text": "XLRE closed at 43.86 on 2026-11-25 and 44.2 on 2026-12-09.",
+          "source_ids": ["price:XLRE"],
+          "figures": [
+            {"label": "XLRE close 2026-11-25", "value": 43.86, "unit": "USD", "source_id": "price:XLRE", "field": "close@2026-11-25"},
+            {"label": "XLRE close 2026-12-09", "value": 44.2, "unit": "USD", "source_id": "price:XLRE", "field": "close@2026-12-09"}
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "One reading is that refinancing pressure is coming through the rate component rather than credit risk premia. The 10y rose while the IG OAS stayed in a narrow range and the broad REIT benchmark held roughly flat. That would hit floating-rate and near-maturity CRE borrowers more than it signals broad credit stress. The documents do not say what drove rates.",
+        "source_ids": ["macro:DGS10", "macro:BAMLC0A0CM", "macro:FEDFUNDS", "price:XLRE"],
+        "confidence": "medium"
+      },
+      "check_next": [
+        "Check today's DGS10 print to see whether the 10y holds around 5.01 or returns toward 5.08.",
+        "Check whether a CRE-specific spread (CMBS or CRE CLO spreads) diverges from the IG OAS at 0.95; none is in this snapshot.",
+        "Compare the covered names' floating-rate exposure and interest-rate floors against the higher fed funds level of 3.88."
+      ]
+    },
+    {
+      "rank": 3,
+      "event_id": null,
+      "headline": "HTH drifted from 35.61 to 33.92 with no filings or news in the snapshot",
+      "why_it_matters": "HTH is a covered lender trading down steadily, with an intraday low of 33.42 on 2026-12-09. XLRE was roughly flat over the same period. No filing or news item explains the move, and the code flagged no event.",
+      "facts": [
+        {
+          "text": "HTH closed at 35.61 on 2026-11-27 and 33.92 on 2026-12-09, with an intraday low of 33.42 on 2026-12-09.",
+          "source_ids": ["price:HTH"],
+          "figures": [
+            {"label": "HTH close 2026-11-27", "value": 35.61, "unit": "USD", "source_id": "price:HTH", "field": "close@2026-11-27"},
+            {"label": "HTH close 2026-12-09", "value": 33.92, "unit": "USD", "source_id": "price:HTH", "field": "close@2026-12-09"},
+            {"label": "HTH low 2026-12-09", "value": 33.42, "unit": "USD", "source_id": "price:HTH", "field": "low@2026-12-09"}
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "No explanation was found in the provided documents. The snapshot contains no HTH filings or news.",
+        "source_ids": ["price:HTH"],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Search EDGAR for any recent HTH 8-K or 10-Q disclosures on CRE/office non-accruals or charge-offs, since none are in this snapshot.",
+        "Compare HTH's drift against regional-bank peers to separate company-specific weakness from sector or rate moves.",
+        "Watch whether the slide continues below the 33.42 intraday low."
+      ]
+    }
+  ],
+  "left_out": [
+    {"source_id": "edgar:0001630472-26-000030", "reason": "TRTX Q3 10-Q; full text not in snapshot. Flagged in check_next for non-accrual and risk-rating detail."},
+    {"source_id": "edgar:0001630472-26-000031", "reason": "TRTX 8-K cover page; substance covered via EX-99.1."},
+    {"source_id": "edgar:0001630472-26-000031:ex-99.2", "reason": "TRTX supplemental; the visible portion is forward-looking-statement boilerplate only."},
+    {"source_id": "edgar:0001307748-26-000209", "reason": "IVT Q3 8-K cover page; old (October 27)."},
+    {"source_id": "edgar:0001307748-26-000209:ex-99.1", "reason": "IVT Q3 results are old (October 27) and show no credit stress: no 2026 debt maturities, small 2027 maturities, ample revolver liquidity. Retail REIT with no CRE-loan angle."},
+    {"source_id": "edgar:0001307748-26-000209:ex-99.2", "reason": "IVT supplemental; the visible portion is table of contents and boilerplate."},
+    {"source_id": "edgar:0001307748-26-000213", "reason": "IVT Q3 10-Q; full text not in snapshot, old."},
+    {"source_id": "edgar:0001307748-26-000215", "reason": "IVT Reg FD cover for the investor presentation; old."},
+    {"source_id": "edgar:0001307748-26-000215:ex-99.1", "reason": "IVT investor presentation; marketing and equity-oriented content, old."},
+    {"source_id": "edgar:0001307748-26-000229", "reason": "IVT board appointment; governance item with no credit impact."},
+    {"source_id": "edgar:0001307748-26-000229:ex-99.1", "reason": "IVT board appointment press release; no credit impact."},
+    {"source_id": "edgar:0000025232-26-000076", "reason": "CUZ Q3 8-K cover page; old (October 29)."},
+    {"source_id": "edgar:0000025232-26-000076:ex-99.1", "reason": "CUZ Q3 package; the visible portion is mostly boilerplate, and the credit metrics are not shown in the truncated text. Old."},
+    {"source_id": "edgar:0000025232-26-000079", "reason": "CUZ Q3 10-Q; full text not in snapshot, old."},
+    {"source_id": "edgar:0000025232-26-000082", "reason": "CUZ Reg FD cover for the REITWorld presentation; old (November 16)."},
+    {"source_id": "edgar:0000025232-26-000082:ex-99.1", "reason": "CUZ investor presentation; mostly equity marketing (FFO multiples, total return). Its claims about leverage and debt trading at the tightest spread among peers are company assertions, not independent data. Old."},
+    {"source_id": "price:IVT", "reason": "IVT drifted modestly with no news; not a sharp drop."},
+    {"source_id": "price:CUZ", "reason": "CUZ was roughly flat over the window; no sharp drop."}
+  ],
+  "quiet_tickers": ["IVT", "CUZ"]
+}
+```

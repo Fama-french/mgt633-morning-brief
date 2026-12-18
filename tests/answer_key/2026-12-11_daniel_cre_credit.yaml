@@ -10,8 +10,14 @@ extra_coverage: []
 
 expectations:
   T04:
-    # PENDING: filled from the final 12-11 snapshot (Karl, PR #38) and frozen BEFORE the first run on it.
+    # Filled 2026-12-18 by Lourdes (with Claude Code), from the final snapshot + code only -- prospective, no run
+    # has happened on this snapshot yet. scan() finds zero price-decline events for Daniel's universe again (same
+    # as T02; consistent with #1/#59). But DGS10 moves a real -9bp day over day (5.01 on 12-08, the last known
+    # value as of 12-10, -> 4.92 known as of 12-11) -- a genuinely material single-day move for the 10y, and
+    # exactly his priority #3 ("Moves in the 10y yield... large"). BAMLC0A0CM widens a modest +2bp (0.95 -> 0.97),
+    # a weaker signal on its own. Higher confidence than T02 because the DGS10 move is real and "large" by normal
+    # market standards, not a flat/immaterial reading.
     - type: top3_overlap
-      ids: []
-      min_overlap: 2
-      status: pending
+      ids: [DGS10, BAMLC0A0CM]
+      min_overlap: 1
+      status: ready

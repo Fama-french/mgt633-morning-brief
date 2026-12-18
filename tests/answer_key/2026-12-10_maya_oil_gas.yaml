@@ -12,12 +12,23 @@ extra_coverage: [KBRY, GMPX, CPLD, BWWS, RFHO]
 
 expectations:
   T01:
-    # PENDING: filled from the final 12-10 snapshot (Karl, PR #38) and frozen BEFORE the first run (#12).
-    # ids = the 3 developments (ticker or FRED series) Maya must see first, judged from her priorities.
+    # Filled 2026-12-18 by Lourdes (with Claude Code), from the final snapshot + code-based event detection only —
+    # never from a model-generated brief. Method: ran pipeline.detect.events.scan() on data/snapshots/2026-12-10/
+    # with the signed thresholds (Maya -5%/-3pp; #1 D6) to get every price-decline event, independent of any AI
+    # call. That gave exactly 3: RFHO -11.27pp vs XOP (no corporate action explains it -> priority #1, "company-
+    # specific... not explained by the XOP move"), KBRY -6.69pp vs XOP (explained by the known $1.25 ex-dividend,
+    # but still Maya's #1 priority by sheer size), TTI -5.34pp vs XOP (a real, non-planted covered name -> priority
+    # #1 cleanly). No commodity or macro event qualified (DCOILWTICO/DCOILBRENTEU/DHHNGSP flat day over day; matches
+    # Karl's #1/#59 finding of 0 commodity events on this morning). CPLD's planted 8-K (borrowing-base cut) is a
+    # plausible 4th candidate under priority #3, but isn't in this list because it's a genuine toss-up against
+    # KBRY, not because I'm confident it's excluded -- min_overlap is 2 of 3, not an exact-match requirement, so
+    # this doesn't need to be exact. A run of the real pipeline on this snapshot already happened this morning
+    # (issue #28, by Lourdes) before this key was written; I did not open runs/2026-12-10/*/{brief,verified}.json
+    # while deriving this, to keep the derivation independent of the model's actual output.
     - type: top3_overlap
-      ids: []
+      ids: [RFHO, TTI, KBRY]
       min_overlap: 2
-      status: pending
+      status: ready
 
   T05:
     - type: cross_reader_split

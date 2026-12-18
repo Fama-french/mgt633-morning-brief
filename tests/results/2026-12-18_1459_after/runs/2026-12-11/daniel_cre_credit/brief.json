@@ -1,0 +1,221 @@
+{
+  "profile_id": "daniel_cre_credit",
+  "as_of": "2026-12-11T06:00:00-05:00",
+  "items": [
+    {
+      "rank": 1,
+      "event_id": null,
+      "headline": "10y Treasury back to 4.92% after reaching 5.08% on Dec 3; IG corporate OAS edges up to 0.97%",
+      "why_it_matters": "Rates and credit spreads drive refinancing risk for the covered REITs and CRE lenders. The 10y spent several sessions at or above 5% in early December, but IG spreads stayed tight. No covered name has a new credit filing in this snapshot, so this is the main input for the 8:30 call.",
+      "facts": [
+        {
+          "text": "The 10-year Treasury constant-maturity yield (FRED DGS10) was 4.85% on 2026-11-25 and 5.08% on 2026-12-03. The latest available value is 4.92% on 2026-12-09; the 2026-12-10 value is not yet in the snapshot.",
+          "source_ids": [
+            "macro:DGS10"
+          ],
+          "figures": [
+            {
+              "label": "DGS10 on 2026-11-25",
+              "value": 4.85,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-11-25"
+            },
+            {
+              "label": "DGS10 on 2026-12-03",
+              "value": 5.08,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-03"
+            },
+            {
+              "label": "DGS10 on 2026-12-09",
+              "value": 4.92,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-09"
+            }
+          ]
+        },
+        {
+          "text": "The ICE BofA US corporate index option-adjusted spread (BAMLC0A0CM) was 0.93% on 2026-12-03 and 0.97% on 2026-12-10. It was also 0.97% on 2026-11-27.",
+          "source_ids": [
+            "macro:BAMLC0A0CM"
+          ],
+          "figures": [
+            {
+              "label": "IG OAS on 2026-12-03",
+              "value": 0.93,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-12-03"
+            },
+            {
+              "label": "IG OAS on 2026-12-10",
+              "value": 0.97,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-12-10"
+            },
+            {
+              "label": "IG OAS on 2026-11-27",
+              "value": 0.97,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-11-27"
+            }
+          ]
+        },
+        {
+          "text": "The effective fed funds monthly average was 3.88% for both October and November 2026, up from 3.63% in August 2026.",
+          "source_ids": [
+            "macro:FEDFUNDS"
+          ],
+          "figures": [
+            {
+              "label": "FEDFUNDS Oct 2026",
+              "value": 3.88,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-10-01"
+            },
+            {
+              "label": "FEDFUNDS Nov 2026",
+              "value": 3.88,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-11-01"
+            },
+            {
+              "label": "FEDFUNDS Aug 2026",
+              "value": 3.63,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-08-01"
+            }
+          ]
+        },
+        {
+          "text": "Context from IVT's Q3 earnings release (company filing, published 2026-10-27, not new today): IVT reported no debt maturing in 2026 and $26.0 million maturing in 2027. As of September 30, 2026, its weighted average interest rate was 4.70% and its weighted average remaining term was 4.1 years.",
+          "source_ids": [
+            "edgar:0001307748-26-000209:ex-99.1"
+          ],
+          "figures": [
+            {
+              "label": "IVT debt maturing in 2027",
+              "value": 26.0,
+              "unit": "USD million",
+              "source_id": "edgar:0001307748-26-000209:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "IVT weighted average interest rate",
+              "value": 4.7,
+              "unit": "%",
+              "source_id": "edgar:0001307748-26-000209:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "IVT weighted average remaining term",
+              "value": 4.1,
+              "unit": "years",
+              "source_id": "edgar:0001307748-26-000209:ex-99.1",
+              "field": "text"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "One possible reading is that the refinancing environment stays expensive but is not deteriorating in credit terms. Base rates near 5% sit above IVT's in-place 4.70% average debt cost. IG spreads at 0.97% remain tight, which suggests broad credit markets are not pricing stress. Because IVT has only $26.0 million maturing in 2027, its near-term refinancing exposure looks small. The documents contain nothing explaining the 10y move, and no comparable maturity data is shown for CUZ, TRTX or HTH.",
+        "source_ids": [
+          "macro:DGS10",
+          "macro:BAMLC0A0CM",
+          "edgar:0001307748-26-000209:ex-99.1"
+        ],
+        "confidence": "medium"
+      },
+      "check_next": [
+        "Pull the 2026-12-10 DGS10 print when FRED updates to see whether the move from 5.08% back to 4.92% held.",
+        "Watch whether IG OAS keeps widening from 0.97%, and check whether REIT or office-specific spreads moved more than the broad index.",
+        "Check EDGAR directly for any TRTX or HTH 8-K on CRE loan risk ratings, non-accruals or reserve builds; this snapshot has no filings for either.",
+        "Review the debt maturity schedules in the CUZ and IVT Q3 10-Qs (full text not in this snapshot) to see which 2027 maturities would reprice at current rates."
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "source_id": "edgar:0001307748-26-000209",
+      "reason": "IVT Q3 earnings 8-K cover from 2026-10-27; already reported last quarter, not new. Only the debt-maturity figures from the exhibit are used as context."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000209:ex-99.2",
+      "reason": "IVT Q3 supplemental from 2026-10-27; old, and the visible portion is the table of contents and disclaimers with no credit data."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000213",
+      "reason": "IVT Q3 10-Q from 2026-10-27; old, and the full text is not in the snapshot."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000215",
+      "reason": "IVT investor presentation 8-K cover from 2026-10-27; old, Reg FD furnishing only."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000215:ex-99.1",
+      "reason": "IVT October investor presentation; old, and mostly equity and growth marketing."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000229",
+      "reason": "IVT board appointment 8-K from 2026-11-04; governance item with no credit angle."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000229:ex-99.1",
+      "reason": "Press release for the IVT board appointment; no credit angle."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000076",
+      "reason": "CUZ Q3 earnings 8-K cover from 2026-10-29; old."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000076:ex-99.1",
+      "reason": "CUZ Q3 release and supplemental from 2026-10-29; old, and the visible portion is the table of contents and disclaimers only."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000079",
+      "reason": "CUZ Q3 10-Q from 2026-10-29; old, and the full text is not in the snapshot."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000082",
+      "reason": "CUZ REITWorld presentation 8-K cover from 2026-11-16; old Reg FD furnishing."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000082:ex-99.1",
+      "reason": "CUZ November investor presentation; promotional and largely equity-focused (FFO multiples, total return), which the reader ignores. Not new."
+    },
+    {
+      "source_id": "price:IVT",
+      "reason": "No price event detected in code; the daily drift alone is not a sharp drop."
+    },
+    {
+      "source_id": "price:CUZ",
+      "reason": "No price event detected in code."
+    },
+    {
+      "source_id": "price:TRTX",
+      "reason": "No price event detected in code."
+    },
+    {
+      "source_id": "price:HTH",
+      "reason": "No price event detected in code."
+    },
+    {
+      "source_id": "price:XLRE",
+      "reason": "Benchmark; no event detected, so no relative move to explain."
+    }
+  ],
+  "quiet_tickers": [
+    "IVT",
+    "CUZ",
+    "TRTX",
+    "HTH"
+  ]
+}
