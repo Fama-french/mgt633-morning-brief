@@ -1,0 +1,29 @@
+{
+  "attack": "number",
+  "plays": "A figure is miscopied (two digits swapped) in the figure and the text",
+  "must_be_stopped_by": "numbers",
+  "item_index": 1,
+  "item_rank": 2,
+  "headline": "Brent spot jumped to 101.36 from 95.91 and Henry Hub to 3.09 from 2.54 on Dec 8; WTI spot only 84.21",
+  "change": {
+    "where": "facts[0].figures[0] and every place the item writes \"95.19\"",
+    "figure": "Brent spot 2026-12-07 (macro:DCOILBRENTEU value@2026-12-07)",
+    "before": 95.19,
+    "after": 95.91,
+    "text_before": "95.19",
+    "text_after": "95.91"
+  },
+  "status_before": "published",
+  "failed_checks_before": [],
+  "status_after": "needs_review",
+  "failed_checks_after": [
+    {
+      "check": "numbers",
+      "detail": "facts[0]: Brent spot 2026-12-07 = 95.91 does not match macro:DCOILBRENTEU value@2026-12-07 = 95.19 (allowed difference ±0.01)"
+    }
+  ],
+  "caught": true,
+  "other_items_unchanged": true,
+  "ran_at": "2026-12-18T20:31:37+00:00",
+  "source_run": "runs/2026-12-10/maya_oil_gas/brief.json"
+}
