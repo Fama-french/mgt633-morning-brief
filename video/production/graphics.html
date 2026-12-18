@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Georgia'; src: local('Georgia'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F7F8FA; }
+  .slide {
+    width: 1920px; height: 1080px; background: #F7F8FA; position: relative;
+    font-family: Avenir, 'Avenir Next', -apple-system, sans-serif; color: #142338;
+    display: flex; flex-direction: column; justify-content: center; padding: 100px 140px;
+  }
+  h1 { font-family: Georgia, serif; font-size: 64px; font-weight: 400; color: #142338; margin-bottom: 16px; }
+  h2 { font-family: Georgia, serif; font-size: 40px; font-weight: 400; color: #142338; margin-bottom: 48px; }
+  .eyebrow { font-size: 22px; letter-spacing: 3px; text-transform: uppercase; color: #64748B; margin-bottom: 20px; font-weight: 600; }
+  .rule { height: 2px; background: #E2E7EC; width: 100%; margin: 24px 0 48px 0; }
+
+  /* Pipeline diagram */
+  .pipeline { display: flex; align-items: stretch; gap: 0; margin-top: 10px; }
+  .step { flex: 1; background: #FFFFFF; border: 1px solid #E2E7EC; border-radius: 4px; padding: 32px 24px; margin-right: 18px; position: relative; }
+  .step:last-child { margin-right: 0; }
+  .step .num { font-family: Georgia, serif; font-size: 42px; color: #176B52; margin-bottom: 18px; }
+  .step .label { font-size: 23px; font-weight: 600; line-height: 1.35; margin-bottom: 10px; }
+  .step .sub { font-size: 18px; color: #64748B; line-height: 1.4; }
+  .arrow { align-self: center; font-size: 30px; color: #64748B; margin: 0 2px; }
+
+  /* Before / after */
+  .compare { display: flex; gap: 36px; margin-top: 10px; }
+  .card { flex: 1; background: #FFFFFF; border: 1px solid #E2E7EC; border-radius: 4px; padding: 40px; }
+  .card.bad { border-left: 6px solid #A93643; }
+  .card.good { border-left: 6px solid #176B52; }
+  .card .tag { font-size: 20px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+  .card.bad .tag { color: #A93643; }
+  .card.good .tag { color: #176B52; }
+  .card .ticket { font-family: Georgia, serif; font-size: 30px; margin-bottom: 18px; }
+  .card p { font-size: 22px; line-height: 1.55; color: #142338; }
+  .card .result { margin-top: 28px; font-size: 19px; color: #64748B; }
+
+  /* Economics table */
+  table.econ { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  table.econ th { text-align: left; font-size: 20px; color: #64748B; font-weight: 600; padding: 16px 20px; border-bottom: 2px solid #142338; }
+  table.econ td { font-size: 26px; padding: 22px 20px; border-bottom: 1px solid #E2E7EC; }
+  table.econ td.num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  table.econ tr:last-child td { border-bottom: none; }
+  .foot { font-size: 18px; color: #64748B; margin-top: 36px; }
+
+  .cover { align-items: flex-start; justify-content: center; }
+  .cover .word { font-family: Georgia, serif; font-size: 108px; color: #142338; }
+  .cover .tagline { font-size: 30px; color: #64748B; margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<div class="slide cover" id="s_cover">
+  <div class="eyebrow">MGT 633 &middot; Team Fama-French</div>
+  <div class="word">Morning Brief</div>
+  <div class="tagline">A personalized, source-checked market brief for two analyst readers</div>
+</div>
+
+<div class="slide" id="s_pipeline">
+  <div class="eyebrow">How it works</div>
+  <h2>Six steps, every morning, on a frozen snapshot</h2>
+  <div class="pipeline">
+    <div class="step"><div class="num">1</div><div class="label">Frozen snapshot</div><div class="sub">Prices &amp; filings as of 6:00&nbsp;AM</div></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><div class="num">2</div><div class="label">Detect</div><div class="sub">Sharp moves vs. sector benchmark</div></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><div class="num">3</div><div class="label">Personalize</div><div class="sub">Select by reader's priorities</div></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><div class="num">4</div><div class="label">AI generation</div><div class="sub">Claude writes a ranked, sourced brief</div></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><div class="num">5</div><div class="label">Verify</div><div class="sub">Every number &amp; source checked in code</div></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><div class="num">6</div><div class="label">Publish</div><div class="sub">Shown in the app, or sent to review</div></div>
+  </div>
+</div>
+
+<div class="slide" id="s_before_after">
+  <div class="eyebrow">A real failure, measured &middot; test case T06, ticker KBRY</div>
+  <h2>Same 22 tests, run before and after one prompt change</h2>
+  <div class="compare">
+    <div class="card bad">
+      <div class="tag">Before &middot; prompt v1</div>
+      <div class="ticket">KBRY &middot; &minus;6.5%</div>
+      <p>The brief did not mention KBRY at all. The ex-dividend drop was silently dropped from the brief.</p>
+      <div class="result">Result: FAIL &mdash; no item about KBRY</div>
+    </div>
+    <div class="card good">
+      <div class="tag">After &middot; prompt v2</div>
+      <div class="ticket">KBRY &middot; &minus;6.5%</div>
+      <p>&ldquo;KBRY fell &minus;6.5% on its ex-dividend day; the $1.25 special dividend explains the move.&rdquo;</p>
+      <div class="result">Correctly explained and sourced &mdash; published, not dropped</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s_defense">
+  <div class="eyebrow">Trust &amp; safety &middot; number checker, real run</div>
+  <h2>A wrong number gets caught in code, not by eyeballing it</h2>
+  <div class="compare">
+    <div class="card bad">
+      <div class="tag">Deliberately swapped</div>
+      <div class="ticket">Brent spot, 2026-12-07</div>
+      <p>Reported in the brief: <b>$95.91</b></p>
+      <div class="result">Frozen snapshot value: $95.19</div>
+    </div>
+    <div class="card good">
+      <div class="tag">Defense result</div>
+      <div class="ticket">Needs review</div>
+      <p>The number checker compared the brief's figure against the frozen snapshot, found a mismatch, and moved the item to the review queue with the exact reason shown.</p>
+      <div class="result">Status: published &rarr; needs_review &middot; caught: true</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s_economics">
+  <div class="eyebrow">Economics &middot; real tokens, real runs</div>
+  <h2>What Morning Brief actually costs</h2>
+  <table class="econ">
+    <tr><th>Measure</th><th>Value</th></tr>
+    <tr><td>Cost per brief (Claude Opus, list price)</td><td class="num">$0.49</td></tr>
+    <tr><td>Cost per correct test answer</td><td class="num">$0.16</td></tr>
+    <tr><td>100 briefs / month</td><td class="num">$48.77</td></tr>
+    <tr><td>10,000 briefs / month (&asymp;455 analysts)</td><td class="num">$4,876.61</td></tr>
+    <tr><td>Class launch (2 readers &times; 22 mornings)</td><td class="num">$21.46 / month</td></tr>
+    <tr><td>One analyst's time today (30&ndash;45 min/morning)</td><td class="num">$1,320&ndash;$1,980 / month</td></tr>
+  </table>
+  <div class="foot">Terminal seat (&asymp;$2,500/month) not replaced &mdash; Morning Brief is a triage layer, not a Bloomberg substitute.</div>
+</div>
+
+<div class="slide cover" id="s_outro">
+  <div class="eyebrow">MGT 633 Final Project</div>
+  <div class="word" style="font-size:72px;">Help analysts spend more time on judgment,<br>less on assembly.</div>
+</div>
+
+</body>
+</html>

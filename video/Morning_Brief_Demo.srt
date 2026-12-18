@@ -1,0 +1,191 @@
+1
+00:00:00,000 --> 00:00:05,500
+Maya and Daniel are buy-side analysts. A real analyst we interviewed this week scans
+
+2
+00:00:05,500 --> 00:00:11,000
+the market thirty to forty-five minutes a day before her eight-thirty meeting,
+
+3
+00:00:11,000 --> 00:00:16,500
+ninety minutes in earnings season. Bloomberg costs about thirty-two thousand dollars
+
+4
+00:00:16,500 --> 00:00:22,000
+a year and still floods her with generic alerts. Asking Chat-G-P-T directly is
+
+5
+00:00:22,000 --> 00:00:27,500
+cheap, but nothing checks its numbers, and nothing stops it from giving her a trade
+
+6
+00:00:27,500 --> 00:00:33,000
+call. Morning Brief is built to close that gap.
+
+7
+00:00:33,000 --> 00:00:39,427
+Every morning, Morning Brief runs six steps on a frozen snapshot: load prices and
+
+8
+00:00:39,427 --> 00:00:45,855
+filings as of six A.M., detect sharp price declines against the sector benchmark,
+
+9
+00:00:45,855 --> 00:00:52,283
+select only what this reader cares about, let Claude write a ranked, sourced brief,
+
+10
+00:00:52,283 --> 00:00:58,711
+check every number and source in code, and show the result in the app. The A-I only
+
+11
+00:00:58,711 --> 00:01:05,139
+writes one step; code decides what it sees before, and what the reader sees after.
+
+12
+00:01:05,139 --> 00:01:11,556
+Here's the real brief for December tenth. For Maya, the oil and gas analyst, the top
+
+13
+00:01:11,556 --> 00:01:17,972
+story is a divergence: Brent crude jumped from ninety-five nineteen to one-oh-one
+
+14
+00:01:17,972 --> 00:01:24,388
+thirty-six, but U.S. crude barely moved, and the brief says plainly it doesn't know
+
+15
+00:01:24,388 --> 00:01:30,805
+why, instead of guessing. Every fact traces to a source link, kept visibly separate
+
+16
+00:01:30,805 --> 00:01:37,221
+from the interpretation. Now watch what happens when we change just one thing: the
+
+17
+00:01:37,221 --> 00:01:43,637
+reader. Same morning, same data. Switch to Daniel, the commercial real estate
+
+18
+00:01:43,637 --> 00:01:50,053
+analyst. His top story is completely different: the ten-year Treasury yield holding
+
+19
+00:01:50,053 --> 00:01:56,470
+above five percent while credit spreads widen. Two different, personalized briefs.
+
+20
+00:01:56,470 --> 00:02:02,621
+Language models can miscopy a number, and a wrong price looks just as confident as a
+
+21
+00:02:02,621 --> 00:02:08,772
+right one. So we never trust a number just because the model wrote it. In Maya's
+
+22
+00:02:08,772 --> 00:02:14,924
+real brief, we deliberately swapped two digits: ninety-five nineteen became
+
+23
+00:02:14,924 --> 00:02:21,075
+ninety-five ninety-one, in both the figure and the sentence. Our number checker
+
+24
+00:02:21,075 --> 00:02:27,227
+looks every figure up against the frozen snapshot, sees it doesn't match, and pulls
+
+25
+00:02:27,227 --> 00:02:33,378
+the item into a needs-review queue, with the exact reason shown. This rule lives in
+
+26
+00:02:33,378 --> 00:02:39,530
+code, not just the prompt, so it holds even if the model ignores its instructions.
+
+27
+00:02:39,530 --> 00:02:44,830
+Not everything worked the first time. We planted a trap: a company whose stock fell
+
+28
+00:02:44,830 --> 00:02:50,130
+six and a half percent only because it paid a special dividend, not because of bad
+
+29
+00:02:50,130 --> 00:02:55,430
+news. In our first prompt, the brief didn't mention this company at all. It just
+
+30
+00:02:55,430 --> 00:03:00,730
+dropped the story. We rewrote the instructions to always check for an ex-dividend
+
+31
+00:03:00,730 --> 00:03:06,030
+explanation. In the next version, the brief correctly reported the one dollar
+
+32
+00:03:06,030 --> 00:03:11,330
+twenty-five dividend and the exact math. A real, measured improvement, caught by
+
+33
+00:03:11,330 --> 00:03:16,630
+running the same twenty-two test cases before and after, not by eyeballing the
+
+34
+00:03:16,630 --> 00:03:21,930
+output.
+
+35
+00:03:21,930 --> 00:03:27,480
+We measured real cost, not an estimate. Each brief costs about forty-nine cents in
+
+36
+00:03:27,480 --> 00:03:33,030
+model tokens with Claude Opus. Across our full test suite, that's about sixteen
+
+37
+00:03:33,030 --> 00:03:38,580
+cents per correct answer. At scale, a hundred briefs a month cost about forty-nine
+
+38
+00:03:38,580 --> 00:03:44,130
+dollars. Ten thousand briefs, roughly four hundred fifty analysts, cost about
+
+39
+00:03:44,130 --> 00:03:49,680
+forty-nine hundred dollars. Compare that to today: one analyst's morning scan alone
+
+40
+00:03:49,680 --> 00:03:55,230
+runs over a thousand dollars a month in salary time, before the terminal
+
+41
+00:03:55,230 --> 00:04:00,780
+subscription.
+
+42
+00:04:00,780 --> 00:04:06,102
+The analyst we interviewed rated our sample brief four out of five for structure,
+
+43
+00:04:06,102 --> 00:04:11,425
+and told us exactly what's missing: ranking by portfolio exposure, competitor news,
+
+44
+00:04:11,425 --> 00:04:16,748
+changes versus consensus. Real feedback for next steps. This project also touches
+
+45
+00:04:16,748 --> 00:04:22,071
+our class debate on whether A-I makes people worse at thinking for themselves.
+
+46
+00:04:22,071 --> 00:04:27,394
+Because Morning Brief never gives a trade call, and always shows its work, we land
+
+47
+00:04:27,394 --> 00:04:32,717
+on the side that it should make analysts better at their own judgment, not replace
+
+48
+00:04:32,717 --> 00:04:38,040
+it.
