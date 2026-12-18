@@ -1,0 +1,45 @@
+{
+  "run_id": "2026-12-11-daniel_cre_credit-735522",
+  "date": "2026-12-11",
+  "profile_id": "daniel_cre_credit",
+  "backend": "openrouter",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2",
+  "ran_at": "2026-12-18T21:39:25.072946+00:00",
+  "input_tokens": 27227,
+  "output_tokens": 16000,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.0107227,
+  "cost_source": "openrouter_billed",
+  "duration_s": 67.18,
+  "reasoning_tokens": 10184,
+  "finish_reason": "length",
+  "model_slug": "anthropic/claude-haiku-5.5",
+  "provider": "Claude Platform on AWS",
+  "generation_id": "gen-1797629899-DgSMFvMwdSHIcexcNJIy",
+  "prompt_path": "tests/results/2026-12-18_1634_model_haiku_openrouter/runs/2026-12-11/daniel_cre_credit/prompt.txt",
+  "raw_reply_path": "tests/results/2026-12-18_1634_model_haiku_openrouter/runs/2026-12-11/daniel_cre_credit/raw_reply.txt",
+  "schema_ok": false,
+  "schema_errors": [
+    "reply is not valid JSON: Expecting ',' delimiter: line 148 column 6 (char 13208)"
+  ],
+  "context": {
+    "sources_in_snapshot": 88,
+    "sources_relevant": 21,
+    "sources_sent": 21,
+    "sources_dropped_over_cap": [],
+    "sources_after_as_of_ignored": [],
+    "documents_truncated": [
+      "edgar:0001307748-26-000209:ex-99.1",
+      "edgar:0001307748-26-000209:ex-99.2",
+      "edgar:0001307748-26-000215:ex-99.1",
+      "edgar:0000025232-26-000076:ex-99.1",
+      "edgar:0001307748-26-000229:ex-99.1",
+      "edgar:0000025232-26-000082:ex-99.1"
+    ],
+    "events_sent": []
+  },
+  "test_label": "model_haiku_openrouter",
+  "test_variant": null
+}

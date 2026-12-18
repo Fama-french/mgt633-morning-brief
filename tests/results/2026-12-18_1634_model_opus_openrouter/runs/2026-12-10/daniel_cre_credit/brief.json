@@ -1,0 +1,383 @@
+{
+  "profile_id": "daniel_cre_credit",
+  "as_of": "2026-12-10T06:00:00-05:00",
+  "items": [
+    {
+      "rank": 1,
+      "event_id": null,
+      "headline": "10-year Treasury holds above 5% after the early-December jump, with fed funds at 3.88",
+      "why_it_matters": "A 10y yield above 5% raises the long-term rate that CRE borrowers face at refinancing. The higher fed funds level feeds into floating-rate CRE loan coupons. Both bear on refinancing and default risk across Daniel's lenders and REITs.",
+      "facts": [
+        {
+          "text": "The 10-year Treasury yield was 4.85 on 2026-11-25. It rose to 5.06 on 2026-12-01 and 5.08 on 2026-12-03. The latest available value is 5.01 on 2026-12-08.",
+          "source_ids": [
+            "macro:DGS10"
+          ],
+          "figures": [
+            {
+              "label": "DGS10 2026-11-25",
+              "value": 4.85,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-11-25"
+            },
+            {
+              "label": "DGS10 2026-12-01",
+              "value": 5.06,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-01"
+            },
+            {
+              "label": "DGS10 2026-12-03",
+              "value": 5.08,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-03"
+            },
+            {
+              "label": "DGS10 2026-12-08",
+              "value": 5.01,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-08"
+            }
+          ]
+        },
+        {
+          "text": "The monthly average effective fed funds rate was 3.63 in August 2026, 3.75 in September 2026, and 3.88 in both October and November 2026.",
+          "source_ids": [
+            "macro:FEDFUNDS"
+          ],
+          "figures": [
+            {
+              "label": "FEDFUNDS Aug 2026",
+              "value": 3.63,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-08-01"
+            },
+            {
+              "label": "FEDFUNDS Sep 2026",
+              "value": 3.75,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-09-01"
+            },
+            {
+              "label": "FEDFUNDS Oct 2026",
+              "value": 3.88,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-10-01"
+            },
+            {
+              "label": "FEDFUNDS Nov 2026",
+              "value": 3.88,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-11-01"
+            }
+          ]
+        },
+        {
+          "text": "In its Q3 release (published 2026-10-27), IVT reported a weighted average interest rate on its debt of 4.70% as of 2026-09-30. It reported no debt maturing in 2026 and $26.0 million maturing in 2027.",
+          "source_ids": [
+            "edgar:0001307748-26-000209:ex-99.1"
+          ],
+          "figures": [
+            {
+              "label": "IVT weighted average interest rate",
+              "value": 4.7,
+              "unit": "%",
+              "source_id": "edgar:0001307748-26-000209:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "IVT debt maturing 2027",
+              "value": 26.0,
+              "unit": "USD million",
+              "source_id": "edgar:0001307748-26-000209:ex-99.1",
+              "field": "text"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "One possible reading: with the 10y at 5.01 and IVT's in-place debt costing 4.70%, any covered REIT refinancing near-term would likely do so at a higher coupon than its existing debt. For IVT the near-term exposure looks small, given the $26.0 million due in 2027. The documents do not show CUZ's or TRTX borrowers' maturity profiles in the visible text. Nothing in the documents explains why yields moved.",
+        "source_ids": [
+          "macro:DGS10",
+          "edgar:0001307748-26-000209:ex-99.1"
+        ],
+        "confidence": "medium"
+      },
+      "check_next": [
+        "Pull the 2026-12-09 DGS10 print, not yet in this snapshot, to see whether the yield is holding above 5%.",
+        "Review the CUZ Q3 debt schedule (page 28 of its EX-99.1, truncated here) for 2027 maturities and fixed versus floating mix.",
+        "Check the TRTX 10-Q for borrower debt-service coverage and interest-rate-cap expirations given the higher fed funds level."
+      ]
+    },
+    {
+      "rank": 2,
+      "event_id": null,
+      "headline": "Investment-grade corporate spreads remain tight near 0.95",
+      "why_it_matters": "Credit spreads are the other half of refinancing cost. Tight spreads partly offset the higher Treasury base rate for borrowers who can access the bond market.",
+      "facts": [
+        {
+          "text": "The ICE BofA US corporate option-adjusted spread was 0.99 on 2026-11-26. It narrowed to 0.93 on 2026-12-03 and stood at 0.95 on 2026-12-09.",
+          "source_ids": [
+            "macro:BAMLC0A0CM"
+          ],
+          "figures": [
+            {
+              "label": "OAS 2026-11-26",
+              "value": 0.99,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-11-26"
+            },
+            {
+              "label": "OAS 2026-12-03",
+              "value": 0.93,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-12-03"
+            },
+            {
+              "label": "OAS 2026-12-09",
+              "value": 0.95,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-12-09"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "One possible reading: the broad corporate market is not showing stress, so the higher-rate pressure appears to come mainly from Treasury yields rather than credit risk premia. This is a broad IG index, not a CRE or office-specific measure, so it may not reflect conditions for office borrowers.",
+        "source_ids": [
+          "macro:BAMLC0A0CM",
+          "macro:DGS10"
+        ],
+        "confidence": "medium"
+      },
+      "check_next": [
+        "Compare against a REIT or CRE-specific spread measure, or CMBS/CRE CLO spreads, which are not in this snapshot.",
+        "Watch whether spreads widen if the 10y stays above 5%."
+      ]
+    },
+    {
+      "rank": 3,
+      "event_id": null,
+      "headline": "TRTX: no new filings. Q3 showed a reserve release; shares drifted lower into early December",
+      "why_it_matters": "TRTX is the covered CRE lender, and reserve trends are Daniel's second priority. The latest reserve data is from the Q3 release published 2026-10-26, so it is not new today. It is the baseline to test against the next filing. The code did not flag a sharp price drop.",
+      "facts": [
+        {
+          "text": "In its Q3 release, TRTX reported an allowance for credit losses of $76.1 million at 2026-09-30, down from $80.7 million at 2026-06-30. That equals 147 basis points of total loan commitments, versus 179 basis points.",
+          "source_ids": [
+            "edgar:0001630472-26-000031:ex-99.1"
+          ],
+          "figures": [
+            {
+              "label": "Allowance 2026-09-30",
+              "value": 76.1,
+              "unit": "USD million",
+              "source_id": "edgar:0001630472-26-000031:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "Allowance 2026-06-30",
+              "value": 80.7,
+              "unit": "USD million",
+              "source_id": "edgar:0001630472-26-000031:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "Allowance/commitments 2026-09-30",
+              "value": 147,
+              "unit": "bp",
+              "source_id": "edgar:0001630472-26-000031:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "Allowance/commitments 2026-06-30",
+              "value": 179,
+              "unit": "bp",
+              "source_id": "edgar:0001630472-26-000031:ex-99.1",
+              "field": "text"
+            }
+          ]
+        },
+        {
+          "text": "The weighted average risk rating was 3.0, unchanged. TRTX completed one non-judicial foreclosure on a multifamily property with a fair value of $30.1 million. It reported near-term liquidity of $291.6 million, and non-mark-to-market borrowings were 78.8% of total borrowings.",
+          "source_ids": [
+            "edgar:0001630472-26-000031:ex-99.1"
+          ],
+          "figures": [
+            {
+              "label": "Weighted average risk rating",
+              "value": 3.0,
+              "unit": "rating",
+              "source_id": "edgar:0001630472-26-000031:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "Foreclosed property fair value",
+              "value": 30.1,
+              "unit": "USD million",
+              "source_id": "edgar:0001630472-26-000031:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "Near-term liquidity",
+              "value": 291.6,
+              "unit": "USD million",
+              "source_id": "edgar:0001630472-26-000031:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "Non-mark-to-market borrowings share",
+              "value": 78.8,
+              "unit": "%",
+              "source_id": "edgar:0001630472-26-000031:ex-99.1",
+              "field": "text"
+            }
+          ]
+        },
+        {
+          "text": "TRTX closed at 6.67 on 2026-11-25, 6.2 on 2026-12-08 and 6.38 on 2026-12-09. Q3 book value per common share was $10.85.",
+          "source_ids": [
+            "price:TRTX",
+            "edgar:0001630472-26-000031:ex-99.1"
+          ],
+          "figures": [
+            {
+              "label": "TRTX close 2026-11-25",
+              "value": 6.67,
+              "unit": "USD",
+              "source_id": "price:TRTX",
+              "field": "close@2026-11-25"
+            },
+            {
+              "label": "TRTX close 2026-12-08",
+              "value": 6.2,
+              "unit": "USD",
+              "source_id": "price:TRTX",
+              "field": "close@2026-12-08"
+            },
+            {
+              "label": "TRTX close 2026-12-09",
+              "value": 6.38,
+              "unit": "USD",
+              "source_id": "price:TRTX",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "Book value per share 2026-09-30",
+              "value": 10.85,
+              "unit": "USD",
+              "source_id": "edgar:0001630472-26-000031:ex-99.1",
+              "field": "text"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "No document published since the Q3 filings explains the drift from 6.67 to 6.2. No explanation was found. The Q3 data (lower allowance, unchanged 3.0 risk rating, $291.6 million liquidity) did not point to rising credit stress as of quarter-end. However, the visible text does not break out office exposure or loans rated 4 or 5.",
+        "source_ids": [
+          "edgar:0001630472-26-000031:ex-99.1",
+          "price:TRTX"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Read the TRTX Q3 10-Q (full text not in snapshot) for office loan exposure, risk-rated 4/5 loans, and non-accrual status.",
+        "Watch for any TRTX 8-K on loan modifications, foreclosures or REO before the Q4 filing.",
+        "Compare TRTX's move with XLRE and with other CRE mortgage REITs not covered here."
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "source_id": "edgar:0001630472-26-000030",
+      "reason": "TRTX Q3 10-Q; full text not included in snapshot. Flagged in check_next."
+    },
+    {
+      "source_id": "edgar:0001630472-26-000031",
+      "reason": "8-K cover page only; substance is in EX-99.1."
+    },
+    {
+      "source_id": "edgar:0001630472-26-000031:ex-99.2",
+      "reason": "Visible text is forward-looking-statement boilerplate."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000209",
+      "reason": "IVT 8-K cover page; dated October."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000209:ex-99.2",
+      "reason": "Visible text is a table of contents and boilerplate."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000213",
+      "reason": "IVT 10-Q; full text not in snapshot. Q3 release shows no credit stress."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000215",
+      "reason": "Investor presentation 8-K cover page; dated October."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000215:ex-99.1",
+      "reason": "Promotional investor presentation from October; equity-focused."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000229",
+      "reason": "Director appointment; no credit relevance."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000229:ex-99.1",
+      "reason": "Director appointment press release; no credit relevance."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000076",
+      "reason": "CUZ Q3 8-K cover page; dated October."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000076:ex-99.1",
+      "reason": "CUZ Q3 results from October; visible text is boilerplate and the debt schedule is truncated. Flagged in check_next."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000079",
+      "reason": "CUZ 10-Q; full text not in snapshot."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000082",
+      "reason": "Cover page for a conference presentation."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000082:ex-99.1",
+      "reason": "Promotional conference presentation from mid-November; contains equity valuation and total-return commentary, which is in the reader's ignore list."
+    },
+    {
+      "source_id": "price:CUZ",
+      "reason": "No price event detected; trading in a narrow range."
+    },
+    {
+      "source_id": "price:HTH",
+      "reason": "No price event detected and no HTH documents in snapshot."
+    },
+    {
+      "source_id": "price:IVT",
+      "reason": "No price event detected."
+    },
+    {
+      "source_id": "price:XLRE",
+      "reason": "Benchmark; no notable move."
+    }
+  ],
+  "quiet_tickers": [
+    "IVT",
+    "CUZ",
+    "HTH"
+  ]
+}

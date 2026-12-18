@@ -36,17 +36,16 @@ four items hit the same SEC-citation false alarm. Tokens/cost/time: Maya 15,627/
 **Behind the scenes.** A script builds the brief before the analyst arrives, reproducible and pre-checked —
 what makes our tests possible (§3). Trade-off: no follow-up questions in v1 (§7).
 
-**Launch plan.** For class we don't deploy online: the script builds briefs on a laptop, each of us runs the
-app locally ([app/README.md](../app/README.md)) for "everyone runs it" (#28). We scoped Streamlit Community
-Cloud hosting but didn't execute it — not required, not published without the team's sign-off. A firm keeps
-the design, changes only the operations:
+**Launch plan.** The script builds briefs on a laptop; the app is **live** at
+[fama-french.github.io/mgt633-morning-brief](https://fama-french.github.io/mgt633-morning-brief/): it runs in the
+visitor's browser on the saved runs, with no server and no key. A firm keeps the design, changes the operations:
 
 | | Class demo | A firm |
 |---|---|---|
-| Hosting | Not deployed; local `run_morning` + app | Scheduled 06:00 ET job, own server |
-| Accounts | Local only | Firm SSO; each analyst sees only their profile |
+| Hosting | GitHub Pages (static, free); briefs built on a laptop | Scheduled 06:00 ET job, own server |
+| Accounts | Public demo link | Firm SSO; each analyst sees only their profile |
 | Key | `.env`, git-ignored, laptop only | Server secrets store; firm API key |
 | Monitoring | Run log: tokens, cost, errors, stopped items | Alerts on failures, cost cap; 10 links/week |
-| Monthly bill | $0 (not deployed); **$21.46** AI at class volume | **$4,876.61** AI + $49.99 data + server (not priced) |
+| Monthly bill | $0 hosting; **$20.47** AI at class volume | **$4,652.36** AI + $49.99 data + server (not priced) |
 
 ([launch bill](../costs/tables/launch_bill.md))
