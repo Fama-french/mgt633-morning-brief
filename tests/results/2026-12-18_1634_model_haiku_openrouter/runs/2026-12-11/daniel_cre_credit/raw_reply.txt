@@ -1,0 +1,152 @@
+```json
+{"profile_id": "daniel_cre_credit", "as_of": "2026-12-11T06:00:00-05:00",
+ "items": [
+  {"rank": 1, "event_id": null,
+   "headline": "No sharp moves or credit events flagged; 10-year eased to 4.92% on 2026-12-09 while the corporate spread edged to 0.97%",
+   "why_it_matters": "Refinancing cost for CRE borrowers and lenders tracks the 10-year yield and credit spreads, which are two of your priorities. No sharp price drop or credit event was flagged in the pack, so this is the main market-level item.",
+   "facts": [
+    {"text": "The 10-year Treasury constant-maturity yield was 4.92% on 2026-12-09, down from 5.01% on 2026-12-08. The 2026-12-10 value is not in the series as supplied.",
+     "source_ids": ["macro:DGS10"],
+     "figures": [
+      {"label": "DGS10 yield 2026-12-09", "value": 4.92, "unit": "%", "source_id": "macro:DGS10", "field": "value@2026-12-09"},
+      {"label": "DGS10 yield 2026-12-08", "value": 5.01, "unit": "%", "source_id": "macro:DGS10", "field": "value@2026-12-08"}
+     ]},
+    {"text": "In the supplied window the 10-year yield peaked at 5.08% on 2026-12-03.",
+     "source_ids": ["macro:DGS10"],
+     "figures": [
+      {"label": "DGS10 yield 2026-12-03", "value": 5.08, "unit": "%", "source_id": "macro:DGS10", "field": "value@2026-12-03"}
+     ]},
+    {"text": "The ICE BofA US corporate bond index option-adjusted spread was 0.97% on 2026-12-10, up from 0.95% on 2026-12-09, and close to its window low of 0.93% on 2026-12-03.",
+     "source_ids": ["macro:BAMLC0A0CM"],
+     "figures": [
+      {"label": "BAMLC0A0CM 2026-12-10", "value": 0.97, "unit": "%", "source_id": "macro:BAMLC0A0CM", "field": "value@2026-12-10"},
+      {"label": "BAMLC0A0CM 2026-12-09", "value": 0.95, "unit": "%", "source_id": "macro:BAMLC0A0CM", "field": "value@2026-12-09"},
+      {"label": "BAMLC0A0CM 2026-12-03", "value": 0.93, "unit": "%", "source_id": "macro:BAMLC0A0CM", "field": "value@2026-12-03"}
+     ]},
+    {"text": "The effective federal funds monthly average was 3.88% for 2026-11, up from 3.75% for 2026-09. This is a monthly print, not a daily one.",
+     "source_ids": ["macro:FEDFUNDS"],
+     "figures": [
+      {"label": "FEDFUNDS 2026-11", "value": 3.88, "unit": "%", "source_id": "macro:FEDFUNDS", "field": "value@2026-11-01"},
+      {"label": "FEDFUNDS 2026-09", "value": 3.75, "unit": "%", "source_id": "macro:FEDFUNDS", "field": "value@2026-09-01"}
+     ]}
+   ],
+   "interpretation": {"text": "One reading: yields eased on 2026-12-09 while credit spreads drifted slightly wider on 2026-12-10, so the net effect on refinancing cost was small. The documents do not explain either move.", "source_ids": ["macro:DGS10", "macro:BAMLC0A0CM"], "confidence": "low"},
+   "check_next": [
+    "Check the 2026-12-10 10-year yield once it is published; the supplied series ends on 2026-12-09.",
+    "Look for CRE loan or CMBS spread data, which is not in the pack, to see whether the corporate spread move carries over to CRE credit.",
+    "Check the December federal funds print when available; the latest figure here is the November monthly average."
+   ]},
+  {"rank": 2, "event_id": null,
+   "headline": "TRTX, a CRE lender, has no filings in the pack and drifted lower into 2026-12-10 alongside XLRE",
+   "why_it_matters": "TRTX is a covered CRE lender and the closest name to your default and reserve priorities. The pack has price data only, so the credit picture is unknown.",
+   "facts": [
+    {"text": "TRTX closed at 6.25 on 2026-12-10, versus 6.38 on 2026-12-09 and 6.54 on 2026-11-30. Prices are not adjusted for splits or dividends.",
+     "source_ids": ["price:TRTX"],
+     "figures": [
+      {"label": "TRTX close 2026-12-10", "value": 6.25, "unit": "USD", "source_id": "price:TRTX", "field": "close@2026-12-10"},
+      {"label": "TRTX close 2026-12-09", "value": 6.38, "unit": "USD", "source_id": "price:TRTX", "field": "close@2026-12-09"},
+      {"label": "TRTX close 2026-11-30", "value": 6.54, "unit": "USD", "source_id": "price:TRTX", "field": "close@2026-11-30"}
+     ]},
+    {"text": "TRTX volume was 725015 shares on 2026-12-10, against 1165314 shares on 2026-12-09.",
+     "source_ids": ["price:TRTX"],
+     "figures": [
+      {"label": "TRTX volume 2026-12-10", "value": 725015, "unit": "shares", "source_id": "price:TRTX", "field": "volume@2026-12-10"},
+      {"label": "TRTX volume 2026-12-09", "value": 1165314, "unit": "shares", "source_id": "price:TRTX", "field": "volume@2026-12-09"}
+     ]},
+    {"text": "XLRE, the benchmark, closed at 43.37 on 2026-12-10, from 44.2 on 2026-12-09.",
+     "source_ids": ["price:XLRE"],
+     "figures": [
+      {"label": "XLRE close 2026-12-10", "value": 43.37, "unit": "USD", "source_id": "price:XLRE", "field": "close@2026-12-10"},
+      {"label": "XLRE close 2026-12-09", "value": 44.2, "unit": "USD", "source_id": "price:XLRE", "field": "close@2026-12-09"}
+     ]},
+    {"text": "The pack contains no TRTX filing, earnings release or news item.",
+     "source_ids": ["price:TRTX"],
+     "figures": []}
+   ],
+   "interpretation": {"text": "TRTX fell on 2026-12-10 in the same direction as the benchmark, which points to a sector or rate-driven move rather than company news. No document explains the move, so this is not a finding about TRTX credit quality.", "source_ids": ["price:TRTX", "price:XLRE"], "confidence": "low"},
+   "check_next": [
+    "Check TRTX's latest 8-K and 10-Q for charge-offs, non-accruals, impairments and reserve changes; none are in the pack.",
+    "Check TRTX's office and retail loan exposure against the sector move.",
+    "Compare TRTX with other CRE lenders on the same days to see whether the move is sector-wide.",
+    "Confirm the next close to see whether the 2026-12-10 decline persists."
+   ]},
+  {"rank": 3, "event_id": null,
+   "headline": "CUZ's November deck pitches 5.4x leverage and 93.0% leased; the 10-Q text is not in the pack",
+   "why_it_matters": "CUZ is a covered office REIT, and office loan and refinancing risk is a priority. The deck is company-prepared marketing material, so its claims need checking against the 10-Q before they count as credit evidence.",
+   "facts": [
+    {"text": "The 2026-11-16 investor presentation cites net debt to EBITDA of 5.4x and a 93.0% leased portfolio across 22.1MM SF.",
+     "source_ids": ["edgar:0000025232-26-000082:ex-99.1"],
+     "figures": [
+      {"label": "Net Debt/EBITDA (company-cited)", "value": 5.4, "unit": "x", "source_id": "edgar:0000025232-26-000082:ex-99.1", "field": "text"},
+      {"label": "Portfolio leased", "value": 93.0, "unit": "%", "source_id": "edgar:0000025232-26-000082:ex-99.1", "field": "text"},
+      {"label": "Portfolio size", "value": 22.1, "unit": "MM SF", "source_id": "edgar:0000025232-26-000082:ex-99.1", "field": "text"}
+     ]},
+    {"text": "The same presentation cites $1.2 billion of liquidity, including $117MM of unsettled forward equity, and $1.9 billion of public debt.",
+     "source_ids": ["edgar:0000025232-26-000082:ex-99.1"],
+     "figures": [
+      {"label": "Liquidity", "value": 1.2, "unit": "$ billion", "source_id": "edgar:0000025232-26-000082:ex-99.1", "field": "text"},
+      {"label": "Unsettled forward equity", "value": 117, "unit": "$MM", "source_id": "edgar:0000025232-26-000082:ex-99.1", "field": "text"},
+      {"label": "Public debt", "value": 1.9, "unit": "$ billion", "source_id": "edgar:0000025232-26-000082:ex-99.1", "field": "text"}
+     ]},
+    {"text": "The presentation says CUZ's lease expirations are the lowest among office peers and that its public debt trades at the tightest spread among office peers. These are company claims that the pack does not verify.",
+     "source_ids": ["edgar:0000025232-26-000082:ex-99.1"],
+     "figures": []},
+    {"text": "The Q3 earnings release, dated 2026-10-29, is headlined 'Raises 2026 Earnings Guidance'. Its financial tables are cut off in the pack, so no credit figures are taken from it.",
+     "source_ids": ["edgar:0000025232-26-000076:ex-99.1"],
+     "figures": []},
+    {"text": "The CUZ 10-Q for the period ending 2026-09-30 was filed on 2026-10-29. Its text is not in the pack.",
+     "source_ids": ["edgar:0000025232-26-000079"],
+     "figures": []}
+   ],
+   "interpretation": {"text": "The deck emphasizes leasing and balance-sheet strength. For a credit view, the open question is what the 10-Q says about office loan performance, reserves and maturities, which the pack does not show. The deck's leverage metric is company-defined, so it should not be compared directly with other companies' leverage figures.", "source_ids": ["edgar:0000025232-26-000082:ex-99.1", "edgar:0000025232-26-000079"], "confidence": "low"},
+   "check_next": [
+    "Read the CUZ 10-Q for office loan, impairment and reserve items, which this pack does not show.",
+    "Check the Debt Schedule in the Q3 supplemental for 2027 and later maturities and refinancing plans.",
+    "Check the office lease expirations and top-tenant tables in the Q3 supplemental against the deck's claim of the lowest expirations among peers.",
+    "Compare the company's leverage definition with the one used in the 10-Q before comparing it with other REITs."
+   ]},
+  {"rank": 4, "event_id": null,
+   "headline": "IVT's Q3 figures show 96.4% occupancy, $509.5 million liquidity and a small 2027 maturity; the data is six weeks old",
+   "why_it_matters": "IVT is a covered grocery-anchored retail REIT, and refinancing risk is your focus. These are the most recent credit figures in the pack, but they are from the 2026-10-27 release, and the 10-Q text is not included.",
+   "facts": [
+    {"text": "Leased occupancy was 96.4% at 2026-09-30. Anchor occupancy was 98.4% and small shop occupancy was 93.2%.",
+     "source_ids": ["edgar:0001307748-26-000209:ex-99.1"],
+     "figures": [
+      {"label": "Leased Occupancy 2026-09-30", "value": 96.4, "unit": "%", "source_id": "edgar:0001307748-26-000209:ex-99.1", "field": "text"},
+      {"label": "Anchor Leased Occupancy", "value": 98.4, "unit": "%", "source_id": "edgar:0001307748-26-000209:ex-99.1", "field": "text"},
+      {"label": "Small Shop Leased Occupancy", "value": 93.2, "unit": "%", "source_id": "edgar:0001307748-26-000209:ex-99.1", "field": "text"}
+     ]},
+    {"text": "Total liquidity was $509.5 million at 2026-09-30, including $29.5 million of cash and $480.0 million of revolver availability.",
+     "source_ids": ["edgar:0001307748-26-000209:ex-99.1"],
+     "figures": [
+      {"label": "Total liquidity", "value": 509.5, "unit": "$ million", "source_id": "edgar:0001307748-26-000209:ex-99.1", "field": "text"},
+      {"label": "Cash and equivalents", "value": 29.5, "unit": "$ million", "source_id": "edgar:0001307748-26-000209:ex-99.1", "field": "text"},
+      {"label": "Revolver availability", "value": 480.0, "unit": "$ million", "source_id": "edgar:0001307748-26-000209:ex-99.1", "field": "text"}
+     ]},
+    {"text": "The release says no debt matures in 2026 and $26.0 million matures in 2027. The weighted average interest rate was 4.70% and the weighted average remaining term was 4.1 years.",
+     "source_ids": ["edgar:0001307748-26-000209:ex-99.1"],
+     "figures": [
+      {"label": "2027 debt maturing", "value": 26.0, "unit": "$ million", "source_id": "edgar:0001307748-26-000209:ex-99.1", "field": "text"},
+      {"label": "Weighted average interest rate", "value": 4.70, "unit": "%", "source_id": "edgar:0001307748-26-000209:ex-99.1", "field": "text"},
+      {"label": "Weighted average remaining term", "value": 4.1, "unit": "years", "source_id": "edgar:0001307748-26-000209:ex-99.1", "field": "text"}
+     ]},
+    {"text": "The October investor presentation shows current-quarter annualized net debt to adjusted EBITDA of 4.9x and a net leverage ratio of 31.2%.",
+     "source_ids": ["edgar:0001307748-26-000215:ex-99.1"],
+     "figures": [
+      {"label": "Net Debt-to-Adjusted EBITDA (annualized)", "value": 4.9, "unit": "x", "source_id": "edgar:0001307748-26-000215:ex-99.1", "field": "text"},
+      {"label": "Net leverage ratio", "value": 31.2, "unit": "%", "source_id": "edgar:0001307748-26-000215:ex-99.1", "field": "text"}
+     ]},
+    {"text": "The IVT 10-Q for the period ending 2026-09-30 was filed the same day. Its text is not in the pack. The IVT release and presentation do not mention charge-offs, non-accruals or reserve builds.",
+     "source_ids": ["edgar:0001307748-26-000213", "edgar:0001307748-26-000209:ex-99.1"],
+     "figures": []}
+   ],
+   "interpretation": {"text": "On these figures, near-term refinancing need looks small relative to reported liquidity. The data is from 2026-10-27, so it may be stale, and the 10-Q could contain items the release does not show.", "source_ids": ["edgar:0001307748-26-000209:ex-99.1", "edgar:0001307748-26-000215:ex-99.1"], "confidence": "medium"},
+   "check_next": [
+    "Read the IVT 10-Q for the period ending 2026-09-30 for any impairment, reserve or tenant-credit items.",
+    "Check whether IVT has issued any update since the 2026-10-27 release.",
+    "Check the 2027 maturity and its refinancing plan in the Debt Maturities section of the supplemental.",
+    "Compare IVT's leverage definition with the one used by other retail REITs before comparing across companies."
+   ]}
+ ],
+ "left_out": [
+  {"source_id": "edgar:0001307748-26-000229

@@ -81,9 +81,132 @@
       "prompt_version": "v2",
       "runs": 5,
       "unpriced_runs": 0
+    },
+    {
+      "backend": "openrouter",
+      "cost_sources": [
+        "openrouter_billed"
+      ],
+      "dates": [
+        "2026-12-10",
+        "2026-12-11"
+      ],
+      "list_usd": {
+        "max": 0.017884599999999997,
+        "mean": 0.013626039999999999,
+        "min": 0.0106533
+      },
+      "logged_runs": 5,
+      "logged_usd": {
+        "max": 0.0178846,
+        "mean": 0.013626039999999999,
+        "min": 0.0106533
+      },
+      "logged_vs_list_apart": 0,
+      "long_prompt_runs": 0,
+      "model": "claude-haiku-5-5",
+      "output_tokens": {
+        "max": 16000,
+        "mean": 15751.4,
+        "min": 14757
+      },
+      "profiles": [
+        "daniel_cre_credit",
+        "maya_oil_gas"
+      ],
+      "prompt_tokens": {
+        "max": 98846,
+        "mean": 57503.4,
+        "min": 27227
+      },
+      "prompt_version": "v2",
+      "runs": 5,
+      "unpriced_runs": 0
+    },
+    {
+      "backend": "openrouter",
+      "cost_sources": [
+        "openrouter_billed"
+      ],
+      "dates": [
+        "2026-12-10",
+        "2026-12-11"
+      ],
+      "list_usd": {
+        "max": 0.620084,
+        "mean": 0.4114176,
+        "min": 0.238968
+      },
+      "logged_runs": 5,
+      "logged_usd": {
+        "max": 0.620084,
+        "mean": 0.4114176,
+        "min": 0.238968
+      },
+      "logged_vs_list_apart": 0,
+      "long_prompt_runs": 0,
+      "model": "claude-opus-5-5",
+      "output_tokens": {
+        "max": 11411,
+        "mean": 9070.2,
+        "min": 6503
+      },
+      "profiles": [
+        "daniel_cre_credit",
+        "maya_oil_gas"
+      ],
+      "prompt_tokens": {
+        "max": 98846,
+        "mean": 57503.4,
+        "min": 27227
+      },
+      "prompt_version": "v2",
+      "runs": 5,
+      "unpriced_runs": 0
+    },
+    {
+      "backend": "openrouter",
+      "cost_sources": [
+        "openrouter_billed"
+      ],
+      "dates": [
+        "2026-12-10",
+        "2026-12-11"
+      ],
+      "list_usd": {
+        "max": 0.357692,
+        "mean": 0.2422228,
+        "min": 0.128224
+      },
+      "logged_runs": 5,
+      "logged_usd": {
+        "max": 0.357692,
+        "mean": 0.2422228,
+        "min": 0.128224
+      },
+      "logged_vs_list_apart": 0,
+      "long_prompt_runs": 0,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": {
+        "max": 16000,
+        "mean": 12721.6,
+        "min": 7377
+      },
+      "profiles": [
+        "daniel_cre_credit",
+        "maya_oil_gas"
+      ],
+      "prompt_tokens": {
+        "max": 98846,
+        "mean": 57503.4,
+        "min": 27227
+      },
+      "prompt_version": "v2",
+      "runs": 5,
+      "unpriced_runs": 0
     }
   ],
-  "cost_per_brief_default": 0.4876608666666667,
+  "cost_per_brief_default": 0.46523637647058824,
   "cost_per_correct": [
     {
       "backend": "claude_code",
@@ -124,6 +247,66 @@
       "prompt_version": "v2",
       "runs": 5,
       "unscored": 2
+    },
+    {
+      "backend": "openrouter",
+      "cases": 22,
+      "cost_basis": "list price",
+      "cost_usd": 0.0681302,
+      "failed": 14,
+      "file": "tests/results/2026-12-18_1634_model_haiku_openrouter.json",
+      "label": "model_haiku_openrouter",
+      "mode": "ran the pipeline",
+      "model": "claude-haiku-5-5",
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "pass_rate": 0.3,
+      "passed": 6,
+      "per_correct": 0.011355033333333334,
+      "prompt_version": "v2",
+      "runs": 5,
+      "unscored": 2
+    },
+    {
+      "backend": "openrouter",
+      "cases": 22,
+      "cost_basis": "list price",
+      "cost_usd": 2.057088,
+      "failed": 8,
+      "file": "tests/results/2026-12-18_1634_model_opus_openrouter.json",
+      "label": "model_opus_openrouter",
+      "mode": "ran the pipeline",
+      "model": "claude-opus-5-5",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "pass_rate": 0.6,
+      "passed": 12,
+      "per_correct": 0.171424,
+      "prompt_version": "v2",
+      "runs": 5,
+      "unscored": 2
+    },
+    {
+      "backend": "openrouter",
+      "cases": 22,
+      "cost_basis": "list price",
+      "cost_usd": 1.211114,
+      "failed": 12,
+      "file": "tests/results/2026-12-18_1634_model_sonnet_openrouter.json",
+      "label": "model_sonnet_openrouter",
+      "mode": "ran the pipeline",
+      "model": "claude-sonnet-5-5",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "pass_rate": 0.4,
+      "passed": 8,
+      "per_correct": 0.15138925,
+      "prompt_version": "v2",
+      "runs": 5,
+      "unscored": 2
     }
   ],
   "default_model": "claude-opus-5-5",
@@ -133,25 +316,28 @@
     "pricing_checked_on": "2026-12-14",
     "results_files": [
       "tests/results/2026-12-18_1452_baseline.json",
-      "tests/results/2026-12-18_1459_after.json"
+      "tests/results/2026-12-18_1459_after.json",
+      "tests/results/2026-12-18_1634_model_haiku_openrouter.json",
+      "tests/results/2026-12-18_1634_model_opus_openrouter.json",
+      "tests/results/2026-12-18_1634_model_sonnet_openrouter.json"
     ],
-    "runs": 12
+    "runs": 27
   },
   "launch_bill": [
     {
-      "api_plus_data_usd": 21.457078133333333,
-      "api_usd": 21.457078133333333,
+      "api_plus_data_usd": 20.470400564705884,
+      "api_usd": 20.470400564705884,
       "briefs_per_month": 44,
       "data_note": "free tiers: Alpha Vantage, EDGAR, FRED",
       "data_usd": 0.0,
       "hosting_note": "Streamlit Community Cloud, free",
       "hosting_usd": 0.0,
       "plan": "Class launch",
-      "total_usd": 21.457078133333333
+      "total_usd": 20.470400564705884
     },
     {
-      "api_plus_data_usd": 4926.598666666667,
-      "api_usd": 4876.608666666667,
+      "api_plus_data_usd": 4702.353764705882,
+      "api_usd": 4652.363764705882,
       "briefs_per_month": 10000,
       "data_note": "Alpha Vantage cheapest premium plan; EDGAR, FRED free",
       "data_usd": 49.99,
@@ -165,54 +351,54 @@
     {
       "cases": 22,
       "cost_basis": "list price",
-      "cost_per_brief": 0.4876608666666667,
-      "cost_per_correct": 0.1620954933333333,
-      "failed": 5,
+      "cost_per_brief": 0.46523637647058824,
+      "cost_per_correct": 0.171424,
+      "failed": 8,
       "model": "claude-opus-5-5",
-      "pass_rate": 0.75,
-      "passed": 15,
+      "pass_rate": 0.6,
+      "passed": 12,
       "prompt_version": "v2",
-      "runs_logged": 12,
-      "suite_cost": 2.4314324,
-      "test_run": "tests/results/2026-12-18_1459_after.json"
+      "runs_logged": 17,
+      "suite_cost": 2.057088,
+      "test_run": "tests/results/2026-12-18_1634_model_opus_openrouter.json"
     },
     {
-      "cases": 0,
-      "cost_basis": "\u2013",
-      "cost_per_brief": null,
-      "cost_per_correct": null,
-      "failed": 0,
+      "cases": 22,
+      "cost_basis": "list price",
+      "cost_per_brief": 0.2422228,
+      "cost_per_correct": 0.15138925,
+      "failed": 12,
       "model": "claude-sonnet-5-5",
-      "pass_rate": null,
-      "passed": 0,
-      "prompt_version": null,
-      "runs_logged": 0,
-      "suite_cost": null,
-      "test_run": null
+      "pass_rate": 0.4,
+      "passed": 8,
+      "prompt_version": "v2",
+      "runs_logged": 5,
+      "suite_cost": 1.211114,
+      "test_run": "tests/results/2026-12-18_1634_model_sonnet_openrouter.json"
     },
     {
-      "cases": 0,
-      "cost_basis": "\u2013",
-      "cost_per_brief": null,
-      "cost_per_correct": null,
-      "failed": 0,
+      "cases": 22,
+      "cost_basis": "list price",
+      "cost_per_brief": 0.013626039999999999,
+      "cost_per_correct": 0.011355033333333334,
+      "failed": 14,
       "model": "claude-haiku-5-5",
-      "pass_rate": null,
-      "passed": 0,
-      "prompt_version": null,
-      "runs_logged": 0,
-      "suite_cost": null,
-      "test_run": null
+      "pass_rate": 0.3,
+      "passed": 6,
+      "prompt_version": "v2",
+      "runs_logged": 5,
+      "suite_cost": 0.0681302,
+      "test_run": "tests/results/2026-12-18_1634_model_haiku_openrouter.json"
     }
   ],
   "scale": [
     {
       "briefs_per_month": 100,
-      "usd_per_month": 48.766086666666666
+      "usd_per_month": 46.52363764705883
     },
     {
       "briefs_per_month": 10000,
-      "usd_per_month": 4876.608666666667
+      "usd_per_month": 4652.363764705882
     }
   ],
   "today_range": [
@@ -234,10 +420,10 @@
     }
   ],
   "vs_today": {
-    "ai_share_of_today_labor": 0.005418454074074075,
-    "ai_usd_per_month": 10.728539066666666,
-    "ai_usd_per_morning": 0.4876608666666667,
-    "breakeven_minutes_saved_per_morning": 0.24383043333333335,
+    "ai_share_of_today_labor": 0.005169293071895425,
+    "ai_usd_per_month": 10.235200282352942,
+    "ai_usd_per_morning": 0.46523637647058824,
+    "breakeven_minutes_saved_per_morning": 0.23261818823529412,
     "labor_usd_per_month": 1980.0,
     "labor_usd_per_morning": 90.0,
     "terminal_usd_per_month": 2500,

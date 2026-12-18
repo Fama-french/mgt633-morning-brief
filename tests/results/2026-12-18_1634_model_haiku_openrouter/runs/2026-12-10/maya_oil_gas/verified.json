@@ -1,0 +1,29 @@
+{
+  "profile_id": "maya_oil_gas",
+  "as_of": "2026-12-10T06:00:00-05:00",
+  "items": [
+    {
+      "rank": 1,
+      "event_id": null,
+      "headline": "The AI's reply could not be read",
+      "why_it_matters": "The brief for this reader was not produced. A person should look at the raw reply (Behind the scenes) or re-run.",
+      "facts": [],
+      "interpretation": null,
+      "check_next": [],
+      "checks": [
+        {
+          "check": "schema",
+          "passed": false,
+          "detail": "no JSON object found in the reply"
+        }
+      ],
+      "status": "needs_review"
+    }
+  ],
+  "left_out": [],
+  "quiet_tickers": [],
+  "summary": {
+    "published": 0,
+    "needs_review": 1
+  }
+}

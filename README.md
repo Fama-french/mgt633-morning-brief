@@ -9,6 +9,7 @@ Team: Leo · Lourdes · Anna · Karl · Charles
 
 ## For the grader: see it in 2 minutes (no API key, no account)
 
+- **Code on GitHub** (history, pull requests, who did what): https://github.com/Fama-french/mgt633-morning-brief
 - **Open it online, nothing to install:** https://fama-french.github.io/mgt633-morning-brief/ (the app runs in your
   browser on the saved real runs; first load takes 20–40 s).
 - **Watch:** [`video/Morning_Brief_Demo.mp4`](video/Morning_Brief_Demo.mp4) (4:38). **Read:** `report/MorningBrief_Report.pdf`.

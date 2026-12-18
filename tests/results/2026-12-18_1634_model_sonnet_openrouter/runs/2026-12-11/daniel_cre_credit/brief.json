@@ -1,0 +1,401 @@
+{
+  "profile_id": "daniel_cre_credit",
+  "as_of": "2026-12-11T06:00:00-05:00",
+  "items": [
+    {
+      "rank": 1,
+      "event_id": null,
+      "headline": "HTH and TRTX closed lower over the last ten sessions, and all covered names and XLRE fell on 12-10; no explanation in the documents",
+      "why_it_matters": "A sharp price drop in a covered CRE lender is your top priority. The snapshot has no filing, reserve, non-accrual or news item for HTH or TRTX that explains the weakness, so this is a price observation only.",
+      "facts": [
+        {
+          "text": "HTH closed at 35.61 on 2026-11-27 and 33.41 on 2026-12-10 (prices not adjusted for dividends).",
+          "source_ids": [
+            "price:HTH"
+          ],
+          "figures": [
+            {
+              "label": "HTH close 11-27",
+              "value": 35.61,
+              "unit": "USD",
+              "source_id": "price:HTH",
+              "field": "close@2026-11-27"
+            },
+            {
+              "label": "HTH close 12-10",
+              "value": 33.41,
+              "unit": "USD",
+              "source_id": "price:HTH",
+              "field": "close@2026-12-10"
+            }
+          ]
+        },
+        {
+          "text": "TRTX closed at 6.67 on 2026-11-27 and 6.25 on 2026-12-10.",
+          "source_ids": [
+            "price:TRTX"
+          ],
+          "figures": [
+            {
+              "label": "TRTX close 11-27",
+              "value": 6.67,
+              "unit": "USD",
+              "source_id": "price:TRTX",
+              "field": "close@2026-11-27"
+            },
+            {
+              "label": "TRTX close 12-10",
+              "value": 6.25,
+              "unit": "USD",
+              "source_id": "price:TRTX",
+              "field": "close@2026-12-10"
+            }
+          ]
+        },
+        {
+          "text": "The XLRE benchmark closed at 44.2 on 2026-12-09 and 43.37 on 2026-12-10. CUZ closed at 29.74 and then 29.11 on the same two days.",
+          "source_ids": [
+            "price:XLRE",
+            "price:CUZ"
+          ],
+          "figures": [
+            {
+              "label": "XLRE close 12-09",
+              "value": 44.2,
+              "unit": "USD",
+              "source_id": "price:XLRE",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "XLRE close 12-10",
+              "value": 43.37,
+              "unit": "USD",
+              "source_id": "price:XLRE",
+              "field": "close@2026-12-10"
+            },
+            {
+              "label": "CUZ close 12-09",
+              "value": 29.74,
+              "unit": "USD",
+              "source_id": "price:CUZ",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "CUZ close 12-10",
+              "value": 29.11,
+              "unit": "USD",
+              "source_id": "price:CUZ",
+              "field": "close@2026-12-10"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "No explanation was found in the provided documents for the HTH or TRTX weakness. HTH, TRTX, CUZ, IVT and XLRE all closed lower on 12-10, so part of the move may be sector-wide, but the documents do not show a cause. No 10-year yield print for 12-10 is available yet to test a rates link.",
+        "source_ids": [
+          "price:HTH",
+          "price:TRTX",
+          "price:XLRE",
+          "price:CUZ",
+          "price:IVT"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Check EDGAR for any HTH or TRTX 8-K or 10-Q (non-accruals, CRE reserves, impairments) filed after the snapshot.",
+        "Compare HTH and TRTX moves with XLRE on a same-day basis once you have live prices.",
+        "Check whether the 12-10 10-year yield print explains the broad real estate decline.",
+        "Check whether either name went ex-dividend recently; the snapshot has no dividend data for them."
+      ]
+    },
+    {
+      "rank": 2,
+      "event_id": null,
+      "headline": "10-year yield stayed around 5% in early December; corporate spreads are tight and barely moved",
+      "why_it_matters": "A high 10-year yield raises refinancing costs for CRE borrowers. Tight spreads mean the pressure comes from the base rate, not from credit spreads widening.",
+      "facts": [
+        {
+          "text": "The 10-year Treasury yield (DGS10) was 4.85 on 2026-11-25, peaked at 5.08 on 2026-12-03 and was 4.92 on 2026-12-09, the latest observation.",
+          "source_ids": [
+            "macro:DGS10"
+          ],
+          "figures": [
+            {
+              "label": "DGS10 11-25",
+              "value": 4.85,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-11-25"
+            },
+            {
+              "label": "DGS10 12-03",
+              "value": 5.08,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-03"
+            },
+            {
+              "label": "DGS10 12-09",
+              "value": 4.92,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-09"
+            }
+          ]
+        },
+        {
+          "text": "The ICE BofA US corporate OAS (BAMLC0A0CM) was 0.93 on 2026-12-03 and 0.97 on 2026-12-10.",
+          "source_ids": [
+            "macro:BAMLC0A0CM"
+          ],
+          "figures": [
+            {
+              "label": "BAMLC0A0CM 12-03",
+              "value": 0.93,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-12-03"
+            },
+            {
+              "label": "BAMLC0A0CM 12-10",
+              "value": 0.97,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-12-10"
+            }
+          ]
+        },
+        {
+          "text": "The effective fed funds rate (monthly average) was 3.63 in July 2026 and 3.88 in both October and November 2026.",
+          "source_ids": [
+            "macro:FEDFUNDS"
+          ],
+          "figures": [
+            {
+              "label": "FEDFUNDS 2026-07",
+              "value": 3.63,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-07-01"
+            },
+            {
+              "label": "FEDFUNDS 2026-11",
+              "value": 3.88,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-11-01"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "One possible reading is that refinancing pressure is coming from the level of benchmark rates (10-year near 5%, policy rate higher than in July) rather than from wider credit spreads. The data show tight spreads and a 10-year that eased on 12-09, which supports this reading. The 12-10 10-year print is not in the snapshot.",
+        "source_ids": [
+          "macro:DGS10",
+          "macro:BAMLC0A0CM",
+          "macro:FEDFUNDS"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Pull the 12-10 DGS10 print when FRED updates.",
+        "Compare the 10-year level with maturities and floating-rate exposure in TRTX and HTH CRE books.",
+        "Watch whether the corporate OAS moves above recent range."
+      ]
+    },
+    {
+      "rank": 3,
+      "event_id": null,
+      "headline": "CUZ (office REIT): Q3 results and November presentation make leverage claims; reserve and loan detail sits in the 10-Q",
+      "why_it_matters": "CUZ is the office name in your universe. The company says it has low leverage, but these are company statements and the snapshot does not include the 10-Q or the full release.",
+      "facts": [
+        {
+          "text": "On 2026-10-29 CUZ filed an 8-K with Q3 2026 results. The release headline says it raises 2026 earnings guidance. The full text is truncated in the snapshot. A 10-Q for the period ending 2026-09-30 was also filed; its text is not included.",
+          "source_ids": [
+            "edgar:0000025232-26-000076:ex-99.1",
+            "edgar:0000025232-26-000079"
+          ],
+          "figures": []
+        },
+        {
+          "text": "The company's 2026-11-16 investor presentation, prepared for an industry conference, states 5.4x Net Debt/EBITDA, which it calls the lowest among office peers, and 93.0% leased. These are management claims, not independently verified.",
+          "source_ids": [
+            "edgar:0000025232-26-000082:ex-99.1"
+          ],
+          "figures": [
+            {
+              "label": "Net Debt/EBITDA",
+              "value": 5.4,
+              "unit": "x",
+              "source_id": "edgar:0000025232-26-000082:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "Leased",
+              "value": 93.0,
+              "unit": "%",
+              "source_id": "edgar:0000025232-26-000082:ex-99.1",
+              "field": "text"
+            }
+          ]
+        },
+        {
+          "text": "CUZ closed at 29.74 on 2026-12-09 and 29.11 on 2026-12-10.",
+          "source_ids": [
+            "price:CUZ"
+          ],
+          "figures": [
+            {
+              "label": "CUZ close 12-09",
+              "value": 29.74,
+              "unit": "USD",
+              "source_id": "price:CUZ",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "CUZ close 12-10",
+              "value": 29.11,
+              "unit": "USD",
+              "source_id": "price:CUZ",
+              "field": "close@2026-12-10"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "The documents show no sign of loan or office stress at CUZ, but they are mostly company marketing material and the 10-Q was not available to read. Absence of stress in these excerpts is not confirmation.",
+        "source_ids": [
+          "edgar:0000025232-26-000082:ex-99.1",
+          "edgar:0000025232-26-000079"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Read the CUZ 10-Q for impairments, real estate debt investment reserves and borrower credit comments.",
+        "Check the debt schedule in the Q3 supplemental (listed at page 28) for near-term maturities.",
+        "Check the lease expiration schedule in the Q3 supplemental against the 'lowest among peers' claim.",
+        "These filings are six weeks old or more, so they are not new today."
+      ]
+    },
+    {
+      "rank": 4,
+      "event_id": null,
+      "headline": "IVT (grocery-anchored retail): Q3 shows long debt runway and low near-term maturities; older news",
+      "why_it_matters": "For refinancing risk with the 10-year near 5%, IVT's disclosed maturity wall and average rate give a baseline. The release dates from 2026-10-27, so this is not new.",
+      "facts": [
+        {
+          "text": "IVT's Q3 release says it had $509.5 million of total liquidity as of 2026-09-30 and no debt maturing in 2026. It has $26.0 million of debt maturing in 2027.",
+          "source_ids": [
+            "edgar:0001307748-26-000209:ex-99.1"
+          ],
+          "figures": [
+            {
+              "label": "Total liquidity (USD millions)",
+              "value": 509.5,
+              "unit": "USD",
+              "source_id": "edgar:0001307748-26-000209:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "2027 debt maturities (USD millions)",
+              "value": 26.0,
+              "unit": "USD",
+              "source_id": "edgar:0001307748-26-000209:ex-99.1",
+              "field": "text"
+            }
+          ]
+        },
+        {
+          "text": "IVT's weighted average interest rate on its debt was 4.70% as of 2026-09-30.",
+          "source_ids": [
+            "edgar:0001307748-26-000209:ex-99.1"
+          ],
+          "figures": [
+            {
+              "label": "Weighted average interest rate",
+              "value": 4.7,
+              "unit": "%",
+              "source_id": "edgar:0001307748-26-000209:ex-99.1",
+              "field": "text"
+            }
+          ]
+        },
+        {
+          "text": "Leased occupancy was 96.4% at 2026-09-30. The Q3 investor presentation shows Net Debt-to-Adjusted EBITDA of 4.9x.",
+          "source_ids": [
+            "edgar:0001307748-26-000209:ex-99.1",
+            "edgar:0001307748-26-000215:ex-99.1"
+          ],
+          "figures": [
+            {
+              "label": "Leased occupancy",
+              "value": 96.4,
+              "unit": "%",
+              "source_id": "edgar:0001307748-26-000209:ex-99.1",
+              "field": "text"
+            },
+            {
+              "label": "Current quarter annualized Net Debt-to-Adjusted EBITDA",
+              "value": 4.9,
+              "unit": "x",
+              "source_id": "edgar:0001307748-26-000215:ex-99.1",
+              "field": "text"
+            }
+          ]
+        },
+        {
+          "text": "IVT closed at 31.14 on 2026-12-09 and 30.81 on 2026-12-10.",
+          "source_ids": [
+            "price:IVT"
+          ],
+          "figures": [
+            {
+              "label": "IVT close 12-09",
+              "value": 31.14,
+              "unit": "USD",
+              "source_id": "price:IVT",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "IVT close 12-10",
+              "value": 30.81,
+              "unit": "USD",
+              "source_id": "price:IVT",
+              "field": "close@2026-12-10"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "One possible reading is that IVT faces little near-term refinancing pressure, since the filing shows small 2027 maturities and ample revolver availability. Any new debt could price above the current blended rate if benchmark yields stay elevated (see rates item). This rests only on company-reported Q3 figures.",
+        "source_ids": [
+          "edgar:0001307748-26-000209:ex-99.1"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Review the IVT supplemental debt maturity table (listed at page 9) for 2028 and later maturities and floating-rate or swap exposure.",
+        "Check the 10-Q for covenant compliance detail.",
+        "The 2027 guidance for interest expense will be the next datapoint on refinancing cost."
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "source_id": "edgar:0001307748-26-000229",
+      "reason": "IVT board appointment (Item 5.02); no credit or CRE-loan relevance."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000215",
+      "reason": "IVT investor presentation 8-K largely duplicates the Q3 release; used only for the leverage ratio."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000213",
+      "reason": "IVT 10-Q: full text not in snapshot, so no reserve or loan detail could be assessed."
+    }
+  ],
+  "quiet_tickers": [
+    "TRTX",
+    "HTH"
+  ]
+}
