@@ -1,0 +1,27 @@
+{
+ "as_of": "2026-12-11T06:00:00-05:00",
+ "status": "final",
+ "universe": [
+  "IVT",
+  "CUZ",
+  "TRTX",
+  "HTH",
+  "HPK",
+  "REPX",
+  "VTS",
+  "WTI",
+  "SD",
+  "BKV",
+  "DEC",
+  "PUMP",
+  "ACDC",
+  "TTI"
+ ],
+ "benchmarks": [
+  "XLRE",
+  "XOP"
+ ],
+ "fetched_at": "2026-12-14T15:06:00-05:00",
+ "fetched_by": "Karl",
+ "notes": "FINAL: complete universe from the signed profiles; every snapshot check passed. Universe from profiles/. FRED rule day_before: series as known on 2026-12-10; observations dated on or after 2026-12-11 dropped (0). Price documents are stamped 16:30 ET on the bar date; bars are not adjusted. Filings accepted in the 45 days before as_of. News: none; Alpha Vantage NEWS_SENTIMENT is premium-only on our key. 8-K press releases (EX-99) and planted documents stand in for news, pending Leo's approval. Planted documents: 0."
+}
