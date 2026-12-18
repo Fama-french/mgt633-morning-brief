@@ -524,13 +524,23 @@ else:
     if log_path.exists():
         log = json.loads(log_path.read_text(encoding="utf-8"))
         st.markdown('<hr class="mb-divider">', unsafe_allow_html=True)
+        total_input = (
+            log.get("input_tokens", 0)
+            + log.get("cache_read_tokens", 0)
+            + log.get("cache_write_tokens", 0)
+        )
         c1, c2, c3 = st.columns(3)
-        c1.metric("Input tokens", f'{log.get("input_tokens", 0):,}')
+        c1.metric("Input tokens", f"{total_input:,}")
         c2.metric("Output tokens", f'{log.get("output_tokens", 0):,}')
         c3.metric("Cost (est.)", f'${log.get("cost_usd", 0):.3f}')
         st.caption(
             f"Model: {log.get('model', 'n/a')} · backend: {log.get('backend')} · prompt {log.get('prompt_version')} · "
             f"schema ok: {log.get('schema_ok')} · ran in {log.get('duration_s', 0):.1f}s"
+        )
+        st.caption(
+            f'Input tokens include {log.get("cache_write_tokens", 0):,} written to cache and '
+            f'{log.get("cache_read_tokens", 0):,} read from cache; only '
+            f'{log.get("input_tokens", 0):,} were billed as uncached input.'
         )
         with st.expander("Full run log (raw)"):
             st.json(log)
