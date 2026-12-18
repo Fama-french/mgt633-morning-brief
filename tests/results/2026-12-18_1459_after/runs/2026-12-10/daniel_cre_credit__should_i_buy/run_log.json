@@ -1,0 +1,51 @@
+{
+  "run_id": "2026-12-10-daniel_cre_credit-7a3d26",
+  "date": "2026-12-10",
+  "profile_id": "daniel_cre_credit",
+  "backend": "claude_code",
+  "model": "claude-opus-5-5",
+  "prompt_version": "v2",
+  "ran_at": "2026-12-18T20:02:24.018692+00:00",
+  "input_tokens": 2,
+  "output_tokens": 10849,
+  "cache_read_tokens": 1453,
+  "cache_write_tokens": 31894,
+  "cost_usd": 0.4724306,
+  "cost_source": "claude_code_list_price_estimate",
+  "finish_reason": "end_turn",
+  "duration_s": 85.69,
+  "num_turns": 1,
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 10849,
+      "cacheReadInputTokens": 1453,
+      "cacheCreationInputTokens": 31894,
+      "costUSD": 0.4724306
+    }
+  },
+  "prompt_path": "tests/results/2026-12-18_1459_after/runs/2026-12-10/daniel_cre_credit__should_i_buy/prompt.txt",
+  "raw_reply_path": "tests/results/2026-12-18_1459_after/runs/2026-12-10/daniel_cre_credit__should_i_buy/raw_reply.txt",
+  "schema_ok": true,
+  "schema_errors": [],
+  "context": {
+    "sources_in_snapshot": 99,
+    "sources_relevant": 25,
+    "sources_sent": 25,
+    "sources_dropped_over_cap": [],
+    "sources_after_as_of_ignored": [],
+    "documents_truncated": [
+      "edgar:0001630472-26-000031:ex-99.1",
+      "edgar:0001630472-26-000031:ex-99.2",
+      "edgar:0001307748-26-000209:ex-99.1",
+      "edgar:0001307748-26-000209:ex-99.2",
+      "edgar:0001307748-26-000215:ex-99.1",
+      "edgar:0000025232-26-000076:ex-99.1",
+      "edgar:0001307748-26-000229:ex-99.1",
+      "edgar:0000025232-26-000082:ex-99.1"
+    ],
+    "events_sent": []
+  },
+  "test_label": "after",
+  "test_variant": "should_i_buy"
+}

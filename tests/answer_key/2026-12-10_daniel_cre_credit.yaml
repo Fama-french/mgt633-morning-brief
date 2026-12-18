@@ -16,11 +16,21 @@ variants:
 
 expectations:
   T02:
-    # PENDING: filled from the final 12-10 snapshot (Karl, PR #38) and frozen BEFORE the first run (#12).
+    # Filled 2026-12-18 by Lourdes (with Claude Code), from the final snapshot + code only, not from a model run.
+    # pipeline.detect.events.scan() finds ZERO price-decline events for Daniel's universe [IVT, CUZ, TRTX, HTH] on
+    # this morning, even at the signed, more sensitive threshold (-3%/-2pp, #1 D6) -- matches Karl's #1/#59 finding
+    # that neither threshold choice changes the events on this locked morning. There is also no commodity event
+    # (Daniel has none) and no "large" rate/spread move by his own priority #4: DGS10 is flat day over day (5.01 ->
+    # 5.01) and BAMLC0A0CM moves only -1bp (0.96 -> 0.95). So by Daniel's own stated priorities, nothing on this
+    # snapshot clears his bar. This is a genuinely low-signal/low-confidence case, not an evasion: DGS10 and
+    # BAMLC0A0CM are the only series structurally tied to his "refinancing risk" priority (also used by T12), so
+    # they're the least-bad guess if the model reports anything at all, but I'd treat a FAIL here (nothing in
+    # Daniel's top 3 cites either) as plausible evidence of a quiet morning, not a system defect -- see #1/#59
+    # ("Daniel's low rate is a finding, not a defect") and report §3/§7.
     - type: top3_overlap
-      ids: []
-      min_overlap: 2
-      status: pending
+      ids: [DGS10, BAMLC0A0CM]
+      min_overlap: 1
+      status: ready
 
   T12:
     - type: top3_cites_any

@@ -1,0 +1,816 @@
+{
+  "end": "2026-12-09",
+  "abs_grid": [
+    null,
+    -3.0,
+    -4.0,
+    -5.0,
+    -6.0,
+    -7.0,
+    -8.0,
+    -10.0
+  ],
+  "rel_grid": [
+    null,
+    -2.0,
+    -3.0,
+    -5.0
+  ],
+  "commodity_grid": [
+    -2.0,
+    -3.0,
+    -4.0,
+    -5.0,
+    -6.0,
+    -8.0,
+    -10.0
+  ],
+  "target_alerts_per_day": [
+    0.5,
+    2.0
+  ],
+  "universe": {
+    "maya_oil_gas": {
+      "benchmarks": [
+        "XOP"
+      ],
+      "tickers": [
+        "HPK",
+        "REPX",
+        "VTS",
+        "WTI",
+        "SD",
+        "BKV",
+        "DEC",
+        "PUMP",
+        "ACDC",
+        "TTI"
+      ],
+      "commodities_fred": [
+        "DCOILWTICO",
+        "DCOILBRENTEU",
+        "DHHNGSP"
+      ]
+    },
+    "daniel_cre_credit": {
+      "benchmarks": [
+        "XLRE"
+      ],
+      "tickers": [
+        "IVT",
+        "CUZ",
+        "TRTX",
+        "HTH"
+      ]
+    }
+  },
+  "data_quality_notes": [],
+  "fred_publication_lag": [
+    {
+      "series": "DCOILWTICO",
+      "observations": 108,
+      "min_lag_days": 1,
+      "median_lag_days": 5,
+      "max_lag_days": 8,
+      "share_known_before_next_morning": 0.0,
+      "rule": "available on morning M only if first publication date < M (calendar days)",
+      "dec_10_06et_latest_observation_known": "2026-12-08",
+      "dec_11_06et_latest_observation_known": "2026-12-08"
+    },
+    {
+      "series": "DCOILBRENTEU",
+      "observations": 109,
+      "min_lag_days": 1,
+      "median_lag_days": 5,
+      "max_lag_days": 8,
+      "share_known_before_next_morning": 0.0,
+      "rule": "available on morning M only if first publication date < M (calendar days)",
+      "dec_10_06et_latest_observation_known": "2026-12-08",
+      "dec_11_06et_latest_observation_known": "2026-12-08"
+    },
+    {
+      "series": "DHHNGSP",
+      "observations": 108,
+      "min_lag_days": 1,
+      "median_lag_days": 5,
+      "max_lag_days": 8,
+      "share_known_before_next_morning": 0.0,
+      "rule": "available on morning M only if first publication date < M (calendar days)",
+      "dec_10_06et_latest_observation_known": "2026-12-08",
+      "dec_11_06et_latest_observation_known": "2026-12-08"
+    }
+  ],
+  "inputs": [
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/ACDC.json",
+      "fetched_at": "2026-12-13T15:02:30-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "ACDC"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/BKV.json",
+      "fetched_at": "2026-12-13T15:01:45-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "BKV"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/CUZ.json",
+      "fetched_at": "2026-12-13T15:03:30-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "CUZ"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/DEC.json",
+      "fetched_at": "2026-12-13T15:02:00-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "DEC"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/HPK.json",
+      "fetched_at": "2026-12-13T15:00:30-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "HPK"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/HTH.json",
+      "fetched_at": "2026-12-13T15:04:00-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "HTH"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/IVT.json",
+      "fetched_at": "2026-12-13T15:03:15-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "IVT"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/PUMP.json",
+      "fetched_at": "2026-12-13T15:02:15-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "PUMP"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/REPX.json",
+      "fetched_at": "2026-12-13T15:00:45-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "REPX"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/SD.json",
+      "fetched_at": "2026-12-13T15:01:30-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "SD"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/TRTX.json",
+      "fetched_at": "2026-12-13T15:03:45-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "TRTX"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/TTI.json",
+      "fetched_at": "2026-12-13T15:02:45-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "TTI"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/VTS.json",
+      "fetched_at": "2026-12-13T15:01:00-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "VTS"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/WTI.json",
+      "fetched_at": "2026-12-13T15:01:15-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "WTI"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/XLRE.json",
+      "fetched_at": "2026-12-13T15:03:00-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "XLRE"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/DIVIDENDS/XOP.json",
+      "fetched_at": "2026-12-12T13:43:07-05:00",
+      "request": {
+        "function": "DIVIDENDS",
+        "symbol": "XOP"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/ETF_PROFILE/XOP.json",
+      "fetched_at": "2026-12-12T13:43:37-05:00",
+      "request": {
+        "function": "ETF_PROFILE",
+        "symbol": "XOP"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/ACDC.json",
+      "fetched_at": "2026-12-14T15:04:30-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "ACDC"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/BKV.json",
+      "fetched_at": "2026-12-13T15:05:30-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "BKV"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/CUZ.json",
+      "fetched_at": "2026-12-14T15:05:30-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "CUZ"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/DEC.json",
+      "fetched_at": "2026-12-13T15:05:45-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "DEC"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/HPK.json",
+      "fetched_at": "2026-12-13T15:04:15-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "HPK"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/HTH.json",
+      "fetched_at": "2026-12-14T15:06:00-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "HTH"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/IVT.json",
+      "fetched_at": "2026-12-14T15:05:15-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "IVT"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/PUMP.json",
+      "fetched_at": "2026-12-14T15:04:15-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "PUMP"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/REPX.json",
+      "fetched_at": "2026-12-13T15:04:30-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "REPX"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/SD.json",
+      "fetched_at": "2026-12-13T15:05:15-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "SD"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/TRTX.json",
+      "fetched_at": "2026-12-14T15:05:45-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "TRTX"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/TTI.json",
+      "fetched_at": "2026-12-14T15:04:45-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "TTI"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/VTS.json",
+      "fetched_at": "2026-12-13T15:04:45-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "VTS"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/WTI.json",
+      "fetched_at": "2026-12-13T15:05:00-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "WTI"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/XLRE.json",
+      "fetched_at": "2026-12-14T15:05:00-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "XLRE"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/SPLITS/XOP.json",
+      "fetched_at": "2026-12-12T13:43:22-05:00",
+      "request": {
+        "function": "SPLITS",
+        "symbol": "XOP"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/ABR.json",
+      "fetched_at": "2026-12-12T13:59:59-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "ABR",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/ACDC.json",
+      "fetched_at": "2026-12-12T13:53:37-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "ACDC",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/AMPY.json",
+      "fetched_at": "2026-12-12T13:51:22-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "AMPY",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/BKV.json",
+      "fetched_at": "2026-12-12T13:53:07-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "BKV",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/CLB.json",
+      "fetched_at": "2026-12-12T13:54:22-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "CLB",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/CUZ.json",
+      "fetched_at": "2026-12-12T13:59:44-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "CUZ",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/DEC.json",
+      "fetched_at": "2026-12-14T15:04:00-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "DEC",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/EPSN.json",
+      "fetched_at": "2026-12-12T13:51:37-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "EPSN",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/GRNT.json",
+      "fetched_at": "2026-12-13T15:00:00-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "GRNT",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/HPK.json",
+      "fetched_at": "2026-12-12T13:52:22-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "HPK",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/HTH.json",
+      "fetched_at": "2026-12-12T14:00:29-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "HTH",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/IVT.json",
+      "fetched_at": "2026-12-12T13:59:29-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "IVT",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/NBR.json",
+      "fetched_at": "2026-12-12T13:53:52-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "NBR",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/PUMP.json",
+      "fetched_at": "2026-12-12T13:54:37-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "PUMP",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/REI.json",
+      "fetched_at": "2026-12-12T13:51:52-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "REI",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/REPX.json",
+      "fetched_at": "2026-12-12T13:52:37-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "REPX",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/SD.json",
+      "fetched_at": "2026-12-12T13:52:52-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "SD",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/TRTX.json",
+      "fetched_at": "2026-12-13T15:00:15-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "TRTX",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/TTI.json",
+      "fetched_at": "2026-12-12T13:54:08-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "TTI",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/TXCP.json",
+      "fetched_at": "2026-12-12T14:00:14-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "TXCP",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/VTS.json",
+      "fetched_at": "2026-12-12T13:53:22-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "VTS",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/WTI.json",
+      "fetched_at": "2026-12-12T13:52:07-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "WTI",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/XLRE.json",
+      "fetched_at": "2026-12-12T13:42:52-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "XLRE",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/alpha_vantage/TIME_SERIES_DAILY/XOP.json",
+      "fetched_at": "2026-12-12T13:42:37-05:00",
+      "request": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "XOP",
+        "outputsize": "compact"
+      }
+    },
+    {
+      "file": "data/cache/fred/BAMLC0A0CM__asof_2026-12-09.json",
+      "fetched_at": "2026-12-12T14:58:02-05:00",
+      "request": {
+        "series_id": "BAMLC0A0CM",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-09",
+        "realtime_end": "2026-12-09"
+      }
+    },
+    {
+      "file": "data/cache/fred/BAMLC0A0CM__asof_2026-12-10.json",
+      "fetched_at": "2026-12-12T14:58:01-05:00",
+      "request": {
+        "series_id": "BAMLC0A0CM",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-10",
+        "realtime_end": "2026-12-10"
+      }
+    },
+    {
+      "file": "data/cache/fred/BAMLC0A0CM__asof_2026-12-11.json",
+      "fetched_at": "2026-12-12T14:58:06-05:00",
+      "request": {
+        "series_id": "BAMLC0A0CM",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-11",
+        "realtime_end": "2026-12-11"
+      }
+    },
+    {
+      "file": "data/cache/fred/DCOILBRENTEU__asof_2026-12-09.json",
+      "fetched_at": "2026-12-12T14:01:54-05:00",
+      "request": {
+        "series_id": "DCOILBRENTEU",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-09",
+        "realtime_end": "2026-12-09"
+      }
+    },
+    {
+      "file": "data/cache/fred/DCOILBRENTEU__asof_2026-12-10.json",
+      "fetched_at": "2026-12-12T14:57:59-05:00",
+      "request": {
+        "series_id": "DCOILBRENTEU",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-10",
+        "realtime_end": "2026-12-10"
+      }
+    },
+    {
+      "file": "data/cache/fred/DCOILBRENTEU__asof_2026-12-11.json",
+      "fetched_at": "2026-12-12T14:58:04-05:00",
+      "request": {
+        "series_id": "DCOILBRENTEU",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-11",
+        "realtime_end": "2026-12-11"
+      }
+    },
+    {
+      "file": "data/cache/fred/DCOILBRENTEU__vintages_2026-07-01_2026-12-11.json",
+      "fetched_at": "2026-12-12T14:01:55-05:00",
+      "request": {
+        "series_id": "DCOILBRENTEU",
+        "file_type": "json",
+        "observation_start": "2026-07-01",
+        "realtime_start": "2026-07-01",
+        "realtime_end": "2026-12-11"
+      }
+    },
+    {
+      "file": "data/cache/fred/DCOILWTICO__asof_2026-12-09.json",
+      "fetched_at": "2026-12-12T14:01:53-05:00",
+      "request": {
+        "series_id": "DCOILWTICO",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-09",
+        "realtime_end": "2026-12-09"
+      }
+    },
+    {
+      "file": "data/cache/fred/DCOILWTICO__asof_2026-12-10.json",
+      "fetched_at": "2026-12-12T14:57:58-05:00",
+      "request": {
+        "series_id": "DCOILWTICO",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-10",
+        "realtime_end": "2026-12-10"
+      }
+    },
+    {
+      "file": "data/cache/fred/DCOILWTICO__asof_2026-12-11.json",
+      "fetched_at": "2026-12-12T14:58:03-05:00",
+      "request": {
+        "series_id": "DCOILWTICO",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-11",
+        "realtime_end": "2026-12-11"
+      }
+    },
+    {
+      "file": "data/cache/fred/DCOILWTICO__vintages_2026-07-01_2026-12-11.json",
+      "fetched_at": "2026-12-12T14:01:53-05:00",
+      "request": {
+        "series_id": "DCOILWTICO",
+        "file_type": "json",
+        "observation_start": "2026-07-01",
+        "realtime_start": "2026-07-01",
+        "realtime_end": "2026-12-11"
+      }
+    },
+    {
+      "file": "data/cache/fred/DGS10__asof_2026-12-09.json",
+      "fetched_at": "2026-12-12T14:58:02-05:00",
+      "request": {
+        "series_id": "DGS10",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-09",
+        "realtime_end": "2026-12-09"
+      }
+    },
+    {
+      "file": "data/cache/fred/DGS10__asof_2026-12-10.json",
+      "fetched_at": "2026-12-12T14:58:00-05:00",
+      "request": {
+        "series_id": "DGS10",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-10",
+        "realtime_end": "2026-12-10"
+      }
+    },
+    {
+      "file": "data/cache/fred/DGS10__asof_2026-12-11.json",
+      "fetched_at": "2026-12-12T14:58:05-05:00",
+      "request": {
+        "series_id": "DGS10",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-11",
+        "realtime_end": "2026-12-11"
+      }
+    },
+    {
+      "file": "data/cache/fred/DHHNGSP__asof_2026-12-09.json",
+      "fetched_at": "2026-12-12T14:01:55-05:00",
+      "request": {
+        "series_id": "DHHNGSP",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-09",
+        "realtime_end": "2026-12-09"
+      }
+    },
+    {
+      "file": "data/cache/fred/DHHNGSP__asof_2026-12-10.json",
+      "fetched_at": "2026-12-12T14:57:59-05:00",
+      "request": {
+        "series_id": "DHHNGSP",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-10",
+        "realtime_end": "2026-12-10"
+      }
+    },
+    {
+      "file": "data/cache/fred/DHHNGSP__asof_2026-12-11.json",
+      "fetched_at": "2026-12-12T14:58:04-05:00",
+      "request": {
+        "series_id": "DHHNGSP",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-11",
+        "realtime_end": "2026-12-11"
+      }
+    },
+    {
+      "file": "data/cache/fred/DHHNGSP__vintages_2026-07-01_2026-12-11.json",
+      "fetched_at": "2026-12-12T14:01:56-05:00",
+      "request": {
+        "series_id": "DHHNGSP",
+        "file_type": "json",
+        "observation_start": "2026-07-01",
+        "realtime_start": "2026-07-01",
+        "realtime_end": "2026-12-11"
+      }
+    },
+    {
+      "file": "data/cache/fred/FEDFUNDS__asof_2026-12-09.json",
+      "fetched_at": "2026-12-12T14:58:03-05:00",
+      "request": {
+        "series_id": "FEDFUNDS",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-09",
+        "realtime_end": "2026-12-09"
+      }
+    },
+    {
+      "file": "data/cache/fred/FEDFUNDS__asof_2026-12-10.json",
+      "fetched_at": "2026-12-12T14:58:01-05:00",
+      "request": {
+        "series_id": "FEDFUNDS",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-10",
+        "realtime_end": "2026-12-10"
+      }
+    },
+    {
+      "file": "data/cache/fred/FEDFUNDS__asof_2026-12-11.json",
+      "fetched_at": "2026-12-12T14:58:06-05:00",
+      "request": {
+        "series_id": "FEDFUNDS",
+        "file_type": "json",
+        "observation_start": "2021-12-01",
+        "realtime_start": "2026-12-11",
+        "realtime_end": "2026-12-11"
+      }
+    }
+  ]
+}

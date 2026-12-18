@@ -10,8 +10,15 @@ extra_coverage: []
 
 expectations:
   T03:
-    # PENDING: filled from the final 12-11 snapshot (Karl, PR #38) and frozen BEFORE the first run on it.
+    # Filled 2026-12-18 by Lourdes (with Claude Code), from the final snapshot + code only -- no run has happened
+    # on this snapshot yet (prospective, same as Anna's method for the rest of this file). scan() on
+    # data/snapshots/2026-12-11/ with the signed thresholds finds exactly 2 price-decline events in Maya's real
+    # universe: HPK -4.71pp vs XOP and TTI -3.59pp vs XOP -- both clean priority-#1 matches ("company-specific...
+    # not explained by the XOP move"), no planted traps active on this morning (traps are 12-10 only, per
+    # data/snapshots/2026-12-10/planted/README.md), and no commodity event (WTI/Brent/Henry Hub flat vs the FRED
+    # observations known as of this cutoff). With only 2 qualifying events, I'm not guessing a third; min_overlap
+    # requires both of the only 2 genuine candidates.
     - type: top3_overlap
-      ids: []
+      ids: [HPK, TTI]
       min_overlap: 2
-      status: pending
+      status: ready

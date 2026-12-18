@@ -1,10 +1,10 @@
 # Model choice: pass rate vs cost (same snapshot)
 
-Source: `costs/logs/runs.jsonl` (0 real run(s)); prices `costs/pricing.yaml` (checked 2026-12-14).
+Source: `costs/logs/runs.jsonl` (12 real run(s)); prices `costs/pricing.yaml` (checked 2026-12-14).
 
 | Model | Real runs | List price per brief | Test run | PASS / (PASS + FAIL) | Pass rate | Cost per correct answer |
 |---|---|---|---|---|---|---|
-| claude-opus-5-5 | 0 | PENDING | PENDING | PENDING | PENDING | PENDING |
+| claude-opus-5-5 | 12 | $0.4877 | [2026-12-18_1459_after.json](../../tests/results/2026-12-18_1459_after.json) | 15 / 20 | 75% | $0.1621 |
 | claude-sonnet-5-5 | 0 | PENDING | PENDING | PENDING | PENDING | PENDING |
 | claude-haiku-5-5 | 0 | PENDING | PENDING | PENDING | PENDING | PENDING |
 

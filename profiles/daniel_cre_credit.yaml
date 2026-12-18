@@ -1,5 +1,4 @@
-# Tickers: preliminary universe from #1 (Karl, 2026-12-12), approved to build on by Leo the same day.
-# TRTX is pending final price validation (Karl, #1) — keep an eye on #1 for the final sign-off.
+# Tickers: universe from #1 (Karl, 2026-12-12), signed off 2026-12-18 (D5, Leo + Lourdes) — no changes.
 profile_id: daniel_cre_credit
 name: Daniel
 role: >
@@ -9,7 +8,7 @@ morning: >
   Same 7:15–8:25 ET window; leads a short credit call at 8:30.
 universe:
   tickers: [IVT, CUZ, TRTX, HTH]   # HTH (Hilltop Holdings) is Dallas-based; CUZ (Cousins Properties) has an Austin/Dallas office book —
-                                    # the closest matches to the "Texas-exposed name" tip. Neither is Houston-specific; confirm with Karl (#1).
+                                    # the closest matches to the "Texas-exposed name" tip. Neither is Houston-specific; universe signed off as-is (D5).
   benchmarks: [XLRE]
 priorities:
   - Sharp price drop in a covered CRE lender or REIT
@@ -21,6 +20,6 @@ ignore:
   - Equity-only commentary such as analyst price targets
 indicators: [DGS10, BAMLC0A0CM, FEDFUNDS]
 thresholds:
-  daily_drop_pct: -4.0
-  relative_to_benchmark_pct: -3.0
+  daily_drop_pct: -3.0
+  relative_to_benchmark_pct: -2.0
 language: en

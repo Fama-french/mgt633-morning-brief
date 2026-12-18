@@ -1,0 +1,89 @@
+{
+  "probed_at": "2026-12-12T13:43:52-05:00",
+  "note": "Free Alpha Vantage key. 'message_not_data' = the API answered with a message (premium / limit / error) instead of data; message text is quoted.",
+  "results": [
+    {
+      "function": "TIME_SERIES_DAILY",
+      "symbol": "XOP",
+      "params": {
+        "outputsize": "compact"
+      },
+      "status": "fetched",
+      "outcome": "data",
+      "top_level_keys": [
+        "Meta Data",
+        "Time Series (Daily)"
+      ],
+      "records_in_first_collection": 100
+    },
+    {
+      "function": "TIME_SERIES_DAILY",
+      "symbol": "XLRE",
+      "params": {
+        "outputsize": "compact"
+      },
+      "status": "fetched",
+      "outcome": "data",
+      "top_level_keys": [
+        "Meta Data",
+        "Time Series (Daily)"
+      ],
+      "records_in_first_collection": 100
+    },
+    {
+      "function": "DIVIDENDS",
+      "symbol": "XOP",
+      "params": {},
+      "status": "fetched",
+      "outcome": "data",
+      "top_level_keys": [
+        "symbol",
+        "data"
+      ],
+      "records_in_first_collection": 81
+    },
+    {
+      "function": "SPLITS",
+      "symbol": "XOP",
+      "params": {},
+      "status": "fetched",
+      "outcome": "data",
+      "top_level_keys": [
+        "symbol",
+        "data"
+      ],
+      "records_in_first_collection": 1
+    },
+    {
+      "function": "ETF_PROFILE",
+      "symbol": "XOP",
+      "params": {},
+      "status": "fetched",
+      "outcome": "data",
+      "top_level_keys": [
+        "net_assets",
+        "net_expense_ratio",
+        "portfolio_turnover",
+        "dividend_yield",
+        "inception_date",
+        "last_updated"
+      ],
+      "records_in_first_collection": 11
+    },
+    {
+      "function": "NEWS_SENTIMENT",
+      "symbol": "XOP",
+      "params": {
+        "tickers": "XOP",
+        "time_from": "20261201T0000",
+        "time_to": "20261210T0600",
+        "sort": "EARLIEST",
+        "limit": "50"
+      },
+      "status": "av_message",
+      "outcome": "message_not_data",
+      "message_key": "Information",
+      "message": "Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints"
+    }
+  ]
+}

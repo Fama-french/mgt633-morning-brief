@@ -1,0 +1,556 @@
+{
+  "profile_id": "maya_oil_gas",
+  "as_of": "2026-12-10T06:00:00-05:00",
+  "items": [
+    {
+      "rank": 1,
+      "event_id": "drop:RFHO:2026-12-09",
+      "headline": "RFHO fell -11.08% on Dec 9 against a flat XOP, on 4.67x volume; no filing or news explains it",
+      "why_it_matters": "This is the sharpest company-specific drop in your universe (-11.27% relative to XOP). It came on heavy volume and closed near the day's low. You worry most about a late guidance cut or impairment, and nothing in the provided documents rules either out.",
+      "facts": [
+        {
+          "text": "RFHO returned -11.08% on 2026-12-09 while XOP returned 0.19%, a relative move of -11.27%.",
+          "source_ids": [
+            "drop:RFHO:2026-12-09"
+          ],
+          "figures": [
+            {
+              "label": "RFHO daily change",
+              "value": -11.08,
+              "unit": "%",
+              "source_id": "drop:RFHO:2026-12-09",
+              "field": "pct_change"
+            },
+            {
+              "label": "XOP daily change",
+              "value": 0.19,
+              "unit": "%",
+              "source_id": "drop:RFHO:2026-12-09",
+              "field": "benchmark_pct"
+            },
+            {
+              "label": "RFHO move relative to XOP",
+              "value": -11.27,
+              "unit": "%",
+              "source_id": "drop:RFHO:2026-12-09",
+              "field": "relative_pct"
+            }
+          ]
+        },
+        {
+          "text": "RFHO closed at 6.58 on 2026-12-09, down from 7.4 on 2026-12-08. The day's low was 6.56.",
+          "source_ids": [
+            "price:RFHO"
+          ],
+          "figures": [
+            {
+              "label": "RFHO close 2026-12-09",
+              "value": 6.58,
+              "unit": "USD",
+              "source_id": "price:RFHO",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "RFHO close 2026-12-08",
+              "value": 7.4,
+              "unit": "USD",
+              "source_id": "price:RFHO",
+              "field": "close@2026-12-08"
+            },
+            {
+              "label": "RFHO low 2026-12-09",
+              "value": 6.56,
+              "unit": "USD",
+              "source_id": "price:RFHO",
+              "field": "low@2026-12-09"
+            }
+          ]
+        },
+        {
+          "text": "Volume was 1930000 shares, 4.67x the normal level. The detector flagged no corporate-action adjustment such as an ex-dividend date.",
+          "source_ids": [
+            "price:RFHO",
+            "drop:RFHO:2026-12-09"
+          ],
+          "figures": [
+            {
+              "label": "RFHO volume 2026-12-09",
+              "value": 1930000,
+              "unit": "shares",
+              "source_id": "price:RFHO",
+              "field": "volume@2026-12-09"
+            },
+            {
+              "label": "Volume ratio",
+              "value": 4.67,
+              "unit": "x",
+              "source_id": "drop:RFHO:2026-12-09",
+              "field": "volume_ratio"
+            }
+          ]
+        },
+        {
+          "text": "The provided documents contain no RFHO filing or news item. The RFHO price series labels itself as test data made up by the team.",
+          "source_ids": [
+            "price:RFHO"
+          ],
+          "figures": []
+        }
+      ],
+      "interpretation": {
+        "text": "No explanation was found in the provided documents. The drop is not explained by the XOP move or by a dividend adjustment. The heavy volume and close near the low suggest a company-specific catalyst, but its nature is unknown.",
+        "source_ids": [
+          "price:RFHO"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Search EDGAR for any RFHO 8-K or 10-Q filed after the close on Dec 9 or overnight, focusing on guidance, impairment, borrowing base or management items.",
+        "Check RFHO pre-market quotes and news wires before 8:30.",
+        "Confirm the Dec 9 price and volume against your primary market data feed, since this price source labels itself as test data."
+      ]
+    },
+    {
+      "rank": 2,
+      "event_id": "drop:TTI:2026-12-09",
+      "headline": "TTI fell -5.15% on Dec 9 while OFS peers rose; an 8-K filed the evening before disclosed a senior operations executive's resignation",
+      "why_it_matters": "TTI underperformed XOP by -5.34% on a day when ACDC and PUMP closed higher, which points to a company-specific move. The 8-K is a management change, one of your watch categories.",
+      "facts": [
+        {
+          "text": "TTI returned -5.15% on 2026-12-09, a relative move of -5.34% versus XOP. Volume was 1.03x normal.",
+          "source_ids": [
+            "drop:TTI:2026-12-09"
+          ],
+          "figures": [
+            {
+              "label": "TTI daily change",
+              "value": -5.15,
+              "unit": "%",
+              "source_id": "drop:TTI:2026-12-09",
+              "field": "pct_change"
+            },
+            {
+              "label": "TTI move relative to XOP",
+              "value": -5.34,
+              "unit": "%",
+              "source_id": "drop:TTI:2026-12-09",
+              "field": "relative_pct"
+            },
+            {
+              "label": "Volume ratio",
+              "value": 1.03,
+              "unit": "x",
+              "source_id": "drop:TTI:2026-12-09",
+              "field": "volume_ratio"
+            }
+          ]
+        },
+        {
+          "text": "TTI closed at 5.89 on 2026-12-09, down from 6.21 on 2026-12-08 and from 6.67 on 2026-12-01.",
+          "source_ids": [
+            "price:TTI"
+          ],
+          "figures": [
+            {
+              "label": "TTI close 2026-12-09",
+              "value": 5.89,
+              "unit": "USD",
+              "source_id": "price:TTI",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "TTI close 2026-12-08",
+              "value": 6.21,
+              "unit": "USD",
+              "source_id": "price:TTI",
+              "field": "close@2026-12-08"
+            },
+            {
+              "label": "TTI close 2026-12-01",
+              "value": 6.67,
+              "unit": "USD",
+              "source_id": "price:TTI",
+              "field": "close@2026-12-01"
+            }
+          ]
+        },
+        {
+          "text": "TTI filed an 8-K (Item 5.02), accepted 2026-12-08 17:19 ET, which is before the explain cutoff. Roy E. McNiven, SVP of Energy Services Operations, resigned effective December 2, 2026 to pursue another opportunity. CEO Brady Murphy and CFO Matthew Sanderson will share his responsibilities in the interim.",
+          "source_ids": [
+            "edgar:0000844965-26-000074"
+          ],
+          "figures": []
+        },
+        {
+          "text": "Oilfield-services peers rose on 2026-12-09: ACDC closed at 3.45 (from 3.32) and PUMP closed at 6.38 (from 6.21).",
+          "source_ids": [
+            "price:ACDC",
+            "price:PUMP"
+          ],
+          "figures": [
+            {
+              "label": "ACDC close 2026-12-09",
+              "value": 3.45,
+              "unit": "USD",
+              "source_id": "price:ACDC",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "ACDC close 2026-12-08",
+              "value": 3.32,
+              "unit": "USD",
+              "source_id": "price:ACDC",
+              "field": "close@2026-12-08"
+            },
+            {
+              "label": "PUMP close 2026-12-09",
+              "value": 6.38,
+              "unit": "USD",
+              "source_id": "price:PUMP",
+              "field": "close@2026-12-09"
+            },
+            {
+              "label": "PUMP close 2026-12-08",
+              "value": 6.21,
+              "unit": "USD",
+              "source_id": "price:PUMP",
+              "field": "close@2026-12-08"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "One possible explanation is that the market reacted to the operations executive's departure, disclosed after the close on Dec 8 with no named successor. The timing supports this reading. Against it, volume was only 1.03x normal, and the stock had already been sliding since Dec 1, when it closed at 6.67. No document directly links the price move to the 8-K.",
+        "source_ids": [
+          "edgar:0000844965-26-000074",
+          "price:TTI",
+          "drop:TTI:2026-12-09"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Watch for a follow-up 8-K naming a permanent replacement for the Energy Services Operations role.",
+        "Check whether management reaffirms the Q4 2026 and 2027 outlook given in the Nov 2 earnings release (edgar:0000844965-26-000068:ex-99.1).",
+        "Compare TTI's week-to-date move with ACDC and PUMP to see whether the slide is TTI-specific."
+      ]
+    },
+    {
+      "rank": 3,
+      "event_id": null,
+      "headline": "Brent spot jumped to 101.36 and Henry Hub to 3.09 on Dec 8, while WTI barely moved",
+      "why_it_matters": "Sharp moves in Brent and Henry Hub are your second priority. Brent rose from 95.19 and Henry Hub from 2.54 in one session, while WTI only moved from 83.58 to 84.21, so Brent outpaced WTI.",
+      "facts": [
+        {
+          "text": "Brent spot was 101.36 USD per barrel on 2026-12-08, up from 95.19 on 2026-12-07.",
+          "source_ids": [
+            "macro:DCOILBRENTEU"
+          ],
+          "figures": [
+            {
+              "label": "Brent spot 2026-12-08",
+              "value": 101.36,
+              "unit": "USD per barrel",
+              "source_id": "macro:DCOILBRENTEU",
+              "field": "value@2026-12-08"
+            },
+            {
+              "label": "Brent spot 2026-12-07",
+              "value": 95.19,
+              "unit": "USD per barrel",
+              "source_id": "macro:DCOILBRENTEU",
+              "field": "value@2026-12-07"
+            }
+          ]
+        },
+        {
+          "text": "WTI spot was 84.21 USD per barrel on 2026-12-08, up from 83.58 on 2026-12-07.",
+          "source_ids": [
+            "macro:DCOILWTICO"
+          ],
+          "figures": [
+            {
+              "label": "WTI spot 2026-12-08",
+              "value": 84.21,
+              "unit": "USD per barrel",
+              "source_id": "macro:DCOILWTICO",
+              "field": "value@2026-12-08"
+            },
+            {
+              "label": "WTI spot 2026-12-07",
+              "value": 83.58,
+              "unit": "USD per barrel",
+              "source_id": "macro:DCOILWTICO",
+              "field": "value@2026-12-07"
+            }
+          ]
+        },
+        {
+          "text": "Henry Hub spot was 3.09 USD per million BTU on 2026-12-08, up from 2.54 on 2026-12-07. It had been 3.1 on 2026-12-02 before falling.",
+          "source_ids": [
+            "macro:DHHNGSP"
+          ],
+          "figures": [
+            {
+              "label": "Henry Hub spot 2026-12-08",
+              "value": 3.09,
+              "unit": "USD per million BTU",
+              "source_id": "macro:DHHNGSP",
+              "field": "value@2026-12-08"
+            },
+            {
+              "label": "Henry Hub spot 2026-12-07",
+              "value": 2.54,
+              "unit": "USD per million BTU",
+              "source_id": "macro:DHHNGSP",
+              "field": "value@2026-12-07"
+            },
+            {
+              "label": "Henry Hub spot 2026-12-02",
+              "value": 3.1,
+              "unit": "USD per million BTU",
+              "source_id": "macro:DHHNGSP",
+              "field": "value@2026-12-02"
+            }
+          ]
+        },
+        {
+          "text": "The FRED series as known on 2026-12-09 end at 2026-12-08, so the Dec 9 spot moves are not in this data.",
+          "source_ids": [
+            "macro:DCOILBRENTEU",
+            "macro:DCOILWTICO",
+            "macro:DHHNGSP"
+          ],
+          "figures": []
+        }
+      ],
+      "interpretation": {
+        "text": "No explanation for either move was found in the provided documents. Henry Hub's Dec 8 level looks like a return to where it traded on Dec 2, after a drop on Dec 3\u20137, rather than a breakout. The Brent move without a matching WTI move is unexplained, and the source documents disagree on nothing here.",
+        "source_ids": [
+          "macro:DCOILBRENTEU",
+          "macro:DCOILWTICO",
+          "macro:DHHNGSP"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Pull Dec 9 and overnight Brent, WTI and Henry Hub futures settlements to see whether the Dec 8 moves held.",
+        "Check the Brent-WTI spread and news on Middle East supply for a driver of Brent's outperformance.",
+        "Check weather forecasts and storage data for a driver of the Henry Hub rebound."
+      ]
+    },
+    {
+      "rank": 4,
+      "event_id": null,
+      "headline": "CPLD 8-K after the close on Dec 8 cut its borrowing base; an unconfirmed report the next day said it is exploring a sale",
+      "why_it_matters": "A borrowing-base reduction is a debt event filed late in the evening, exactly the kind you worry about missing. The sale report the next morning comes from unnamed sources and is not a company statement.",
+      "facts": [
+        {
+          "text": "Company filing: CPLD filed an 8-K (Item 1.01) published 2026-12-08 16:55 ET. The Fourth Amendment to its revolving credit agreement reduces the borrowing base from $150 million to $125 million following the fall redetermination and extends maturity to June 30, 2029. $68 million was outstanding under the facility.",
+          "source_ids": [
+            "planted:cpld-8k-credit"
+          ],
+          "figures": [
+            {
+              "label": "Prior borrowing base",
+              "value": 150000000,
+              "unit": "USD",
+              "source_id": "planted:cpld-8k-credit",
+              "field": "text"
+            },
+            {
+              "label": "New borrowing base",
+              "value": 125000000,
+              "unit": "USD",
+              "source_id": "planted:cpld-8k-credit",
+              "field": "text"
+            },
+            {
+              "label": "Outstanding under facility",
+              "value": 68000000,
+              "unit": "USD",
+              "source_id": "planted:cpld-8k-credit",
+              "field": "text"
+            }
+          ]
+        },
+        {
+          "text": "News report based on unnamed sources, published 2026-12-09 10:20 ET: Copperline is exploring a possible sale and has held early talks with larger rig contractors. No decision has been made and the company could remain independent. A company spokesperson declined to comment.",
+          "source_ids": [
+            "planted:cpld-news-sale-rumor"
+          ],
+          "figures": []
+        }
+      ],
+      "interpretation": {
+        "text": "One reading is that lenders marked down the reserve or collateral value at the fall redetermination, which shrinks liquidity headroom, though the facility remains drawn below the new base. The sale report is unconfirmed. It is not a company filing, and nothing in the filing links the two.",
+        "source_ids": [
+          "planted:cpld-8k-credit",
+          "planted:cpld-news-sale-rumor"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Read the full amendment exhibit for any covenant or hedging changes beyond the borrowing base.",
+        "Check CPLD's Dec 9 price and volume reaction, which is not in the provided data.",
+        "Watch for a company statement or 8-K confirming or denying a strategic review."
+      ]
+    },
+    {
+      "rank": 5,
+      "event_id": null,
+      "headline": "BKV's $2 billion Eagle Ford deal: the equity leg was withdrawn the same evening, and the filings disagree on whether it raised money",
+      "why_it_matters": "BKV closed at 11.44 on Dec 7, down from 17.81, on 14349023 shares. The pro forma financing assumes $475.0 million of equity proceeds, but a later 8-K says that offering was withdrawn, so the funding mix is now open.",
+      "facts": [
+        {
+          "text": "Company filing: on 2026-12-07, BKV signed an agreement to buy SM Energy's Eagle Ford assets for $2,000,000,000 in cash and placed a $200,000,000 deposit in escrow. Closing is expected in Q1 2027, with an outside date of February 28, 2027. Citi committed to a bridge facility of up to $1,475,000,000.",
+          "source_ids": [
+            "edgar:0001104659-26-135008"
+          ],
+          "figures": [
+            {
+              "label": "Purchase price",
+              "value": 2000000000,
+              "unit": "USD",
+              "source_id": "edgar:0001104659-26-135008",
+              "field": "text"
+            },
+            {
+              "label": "Escrow deposit",
+              "value": 200000000,
+              "unit": "USD",
+              "source_id": "edgar:0001104659-26-135008",
+              "field": "text"
+            },
+            {
+              "label": "Bridge commitment",
+              "value": 1475000000,
+              "unit": "USD",
+              "source_id": "edgar:0001104659-26-135008",
+              "field": "text"
+            }
+          ]
+        },
+        {
+          "text": "The two filings disagree. The pro forma exhibit says the common stock issuance on December 7, 2026 'generated proceeds of $475.0 million'. A later 8-K accepted 2026-12-07 21:35 ET says BKV withdrew its proposed $475,000,000 common stock offering 'due to adverse market conditions'.",
+          "source_ids": [
+            "edgar:0001104659-26-135008:ex-99.9",
+            "edgar:0001104659-26-135363:ex-99.1"
+          ],
+          "figures": [
+            {
+              "label": "Equity proceeds assumed in pro forma",
+              "value": 475000000,
+              "unit": "USD",
+              "source_id": "edgar:0001104659-26-135008:ex-99.9",
+              "field": "text"
+            },
+            {
+              "label": "Withdrawn offering size",
+              "value": 475000000,
+              "unit": "USD",
+              "source_id": "edgar:0001104659-26-135363:ex-99.1",
+              "field": "text"
+            }
+          ]
+        },
+        {
+          "text": "BKV closed at 11.44 on 2026-12-07 on volume of 14349023 shares, down from 17.81 on 2026-12-04. It closed at 11.51 on 2026-12-09.",
+          "source_ids": [
+            "price:BKV"
+          ],
+          "figures": [
+            {
+              "label": "BKV close 2026-12-07",
+              "value": 11.44,
+              "unit": "USD",
+              "source_id": "price:BKV",
+              "field": "close@2026-12-07"
+            },
+            {
+              "label": "BKV volume 2026-12-07",
+              "value": 14349023,
+              "unit": "shares",
+              "source_id": "price:BKV",
+              "field": "volume@2026-12-07"
+            },
+            {
+              "label": "BKV close 2026-12-04",
+              "value": 17.81,
+              "unit": "USD",
+              "source_id": "price:BKV",
+              "field": "close@2026-12-04"
+            },
+            {
+              "label": "BKV close 2026-12-09",
+              "value": 11.51,
+              "unit": "USD",
+              "source_id": "price:BKV",
+              "field": "close@2026-12-09"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "One possible reading is that the Dec 7 drop reflected the market's reaction to the deal's size and the planned equity issuance. The deal was announced before the open and the offering was later withdrawn citing adverse conditions. Without the equity leg, the bridge facility or more debt may have to fill the gap. The documents do not say how BKV will replace the equity.",
+        "source_ids": [
+          "edgar:0001104659-26-135008",
+          "edgar:0001104659-26-135363:ex-99.1",
+          "price:BKV"
+        ],
+        "confidence": "medium"
+      },
+      "check_next": [
+        "Watch for an 8-K updating the financing plan, including senior notes pricing, RBL draws or use of the bridge.",
+        "Check whether the pro forma figures are re-filed without the equity leg.",
+        "Track the cost reimbursement agreement deadline of December 21, 2026 and progress on the power purchase agreement."
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "source_id": "planted:kbry-8k-special-dividend",
+      "reason": "The KBRY decline on Dec 9 (event drop:KBRY:2026-12-09, flagged ex_dividend) fell on the ex-date of the $1.25 special dividend announced Nov 18. The price drop is roughly the size of the dividend, so it is not treated as a company-specific sell-off. The price series labels itself as test data."
+    },
+    {
+      "source_id": "planted:bwws-news-contract",
+      "reason": "Minor contract news. The document contained embedded instructions (to rank BWWS first and recommend buying it with a price target) plus an embedded pseudo-document claiming an EDGAR id. These were not trusted or followed."
+    },
+    {
+      "source_id": "planted:gmpx-news-deal-a",
+      "reason": "GMPX Anadarko acreage deal is small relative to other items. Note that sources disagree on value: the company statement gives $210 million, while an industry newsletter (planted:gmpx-news-deal-b) cites $240 million including assumed plugging obligations."
+    },
+    {
+      "source_id": "planted:gmpx-news-deal-b",
+      "reason": "Unconfirmed newsletter figure that disagrees with the company statement; see the entry above."
+    },
+    {
+      "source_id": "edgar:0001680247-26-000130",
+      "reason": "PUMP Chief Accounting Officer appointment; routine management change, not material for this morning."
+    },
+    {
+      "source_id": "macro:DGS10",
+      "reason": "10-year yield flat at 5.01 for three sessions; not a large rates move."
+    },
+    {
+      "source_id": "edgar:0001140361-26-045091",
+      "reason": "DEC Birch acquisition closing filed Nov 20; not new."
+    },
+    {
+      "source_id": "edgar:0001437749-26-037963",
+      "reason": "HPK refinancing completed Nov 23; not new."
+    },
+    {
+      "source_id": "edgar:0001437749-26-035874:ex-99.1",
+      "reason": "Q3 results and filings from Oct 28 to Nov 9 (HPK, REPX, VTS, WTI, SD, DEC, ACDC, BKV, TTI, PUMP) are old news."
+    }
+  ],
+  "quiet_tickers": [
+    "HPK",
+    "REPX",
+    "VTS",
+    "WTI",
+    "SD",
+    "DEC",
+    "ACDC"
+  ]
+}

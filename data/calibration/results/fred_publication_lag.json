@@ -1,0 +1,39 @@
+{
+  "source": "FRED vintages, real-time period 2026-07-01..2026-12-11 (data/cache/fred/*__vintages_*.json)",
+  "rule": "a value counts as available on morning M only if first published on a calendar day before M",
+  "series": [
+    {
+      "series": "DCOILWTICO",
+      "observations": 108,
+      "min_lag_days": 1,
+      "median_lag_days": 5,
+      "max_lag_days": 8,
+      "share_known_before_next_morning": 0.0,
+      "rule": "available on morning M only if first publication date < M (calendar days)",
+      "dec_10_06et_latest_observation_known": "2026-12-08",
+      "dec_11_06et_latest_observation_known": "2026-12-08"
+    },
+    {
+      "series": "DCOILBRENTEU",
+      "observations": 109,
+      "min_lag_days": 1,
+      "median_lag_days": 5,
+      "max_lag_days": 8,
+      "share_known_before_next_morning": 0.0,
+      "rule": "available on morning M only if first publication date < M (calendar days)",
+      "dec_10_06et_latest_observation_known": "2026-12-08",
+      "dec_11_06et_latest_observation_known": "2026-12-08"
+    },
+    {
+      "series": "DHHNGSP",
+      "observations": 108,
+      "min_lag_days": 1,
+      "median_lag_days": 5,
+      "max_lag_days": 8,
+      "share_known_before_next_morning": 0.0,
+      "rule": "available on morning M only if first publication date < M (calendar days)",
+      "dec_10_06et_latest_observation_known": "2026-12-08",
+      "dec_11_06et_latest_observation_known": "2026-12-08"
+    }
+  ]
+}

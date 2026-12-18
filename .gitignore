@@ -15,5 +15,17 @@ Thumbs.db
 .idea/
 # local Claude settings
 .claude/settings.local.json
+# node deps for the video/screenshot production tooling (npm install to restore)
+video/production/node_modules/
+# large regenerable video-production intermediates (run assemble_video.py to rebuild)
+video/production/captures/
+video/production/work/
+video/production/audio/
+video/production/frames/
+video/production/assets/*.png
 # report build artifacts (commit only the final PDF explicitly)
 report/*.docx
+report/_report_render.html
+tools/report-build/node_modules/
+tools/report-build/preview_*.png
+tools/report-build/package-lock.json

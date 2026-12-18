@@ -1,0 +1,49 @@
+[
+  {
+    "event_id": "drop:RFHO:2026-12-09",
+    "ticker": "RFHO",
+    "type": "price_decline",
+    "date": "2026-12-09",
+    "close": 6.58,
+    "prev_close": 7.4,
+    "pct_change": -11.08,
+    "benchmark": "XOP",
+    "benchmark_pct": 0.19,
+    "relative_pct": -11.27,
+    "volume_ratio": 4.67,
+    "adjustments": [],
+    "explain_cutoff": "2026-12-09T16:00:00-05:00"
+  },
+  {
+    "event_id": "drop:KBRY:2026-12-09",
+    "ticker": "KBRY",
+    "type": "price_decline",
+    "date": "2026-12-09",
+    "close": 18.7,
+    "prev_close": 20.0,
+    "pct_change": -6.5,
+    "benchmark": "XOP",
+    "benchmark_pct": 0.19,
+    "relative_pct": -6.69,
+    "volume_ratio": 2.22,
+    "adjustments": [
+      "ex_dividend"
+    ],
+    "explain_cutoff": "2026-12-09T16:00:00-05:00"
+  },
+  {
+    "event_id": "drop:TTI:2026-12-09",
+    "ticker": "TTI",
+    "type": "price_decline",
+    "date": "2026-12-09",
+    "close": 5.89,
+    "prev_close": 6.21,
+    "pct_change": -5.15,
+    "benchmark": "XOP",
+    "benchmark_pct": 0.19,
+    "relative_pct": -5.34,
+    "volume_ratio": 1.03,
+    "adjustments": [],
+    "explain_cutoff": "2026-12-09T16:00:00-05:00"
+  }
+]

@@ -1,0 +1,331 @@
+[
+  {
+    "ticker": "ONL",
+    "10k_filed": "2026-03-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1873923/000187392326000038/onl-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 3
+  },
+  {
+    "ticker": "NLOP",
+    "10k_filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952976/000195297626000012/nlop-20251231.htm",
+    "houston_mentions": 8,
+    "texas_mentions": 14
+  },
+  {
+    "ticker": "DEA",
+    "10k_filed": "2026-02-23",
+    "url": "https://www.sec.gov/Archives/edgar/data/1622194/000119312526064115/dea-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 1
+  },
+  {
+    "ticker": "CDP",
+    "10k_filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/860546/000086054626000011/cdp-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 5
+  },
+  {
+    "ticker": "HIW",
+    "10k_filed": "2026-02-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/921082/000092108226000005/hiw-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "CUZ",
+    "10k_filed": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/25232/000002523226000014/cuz-20251231.htm",
+    "houston_mentions": 4,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "DEI",
+    "10k_filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1364250/000136425026000011/nysedei-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "KRC",
+    "10k_filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1025996/000162828026007051/krc-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 16
+  },
+  {
+    "ticker": "BXP",
+    "10k_filed": "2026-02-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1037540/000103754026000006/bxp-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "JBGS",
+    "10k_filed": "2026-02-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1689796/000110465926016450/jbgs-20251231x10k.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "ESRT",
+    "10k_filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1541401/000154140126000008/esrt-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "SLG",
+    "10k_filed": "2026-02-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1040971/000162828026008669/slg-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "VNO",
+    "10k_filed": "2026-02-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/899689/000089968926000009/vno-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "AAT",
+    "10k_filed": "2026-02-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1500217/000150021726000008/aat-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 14
+  },
+  {
+    "ticker": "BDN",
+    "10k_filed": "2026-02-23",
+    "url": "https://www.sec.gov/Archives/edgar/data/790816/000079081626000008/bdn-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 27
+  },
+  {
+    "ticker": "CBL",
+    "10k_filed": "2026-03-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/910612/000119312526087049/cbl-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "AKR",
+    "10k_filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/899629/000119312526051677/akr-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 2
+  },
+  {
+    "ticker": "IVT",
+    "10k_filed": "2026-02-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1307748/000130774826000045/ivtp-20251231.htm",
+    "houston_mentions": 10,
+    "texas_mentions": 2
+  },
+  {
+    "ticker": "KRG",
+    "10k_filed": "2026-02-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1286043/000128604326000009/krg-20251231.htm",
+    "houston_mentions": 6,
+    "texas_mentions": 9
+  },
+  {
+    "ticker": "BRX",
+    "10k_filed": "2026-02-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1581068/000158106826000007/brx-20251231.htm",
+    "houston_mentions": 18,
+    "texas_mentions": 3
+  },
+  {
+    "ticker": "KIM",
+    "10k_filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/879101/000119312526060760/kim-20251231.htm",
+    "houston_mentions": 1,
+    "texas_mentions": 8
+  },
+  {
+    "ticker": "REG",
+    "10k_filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/910606/000119312526051668/reg-20251231.htm",
+    "houston_mentions": 20,
+    "texas_mentions": 3
+  },
+  {
+    "ticker": "MAC",
+    "10k_filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/912242/000091224226000016/mac-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 4
+  },
+  {
+    "ticker": "FVR",
+    "10k_filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1988494/000119312526072181/fvr-20251231.htm",
+    "houston_mentions": 1,
+    "texas_mentions": 4
+  },
+  {
+    "ticker": "PECO",
+    "10k_filed": "2026-02-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/1476204/000147620426000005/cik0001476204-20251231.htm",
+    "houston_mentions": 3,
+    "texas_mentions": 1
+  },
+  {
+    "ticker": "SKT",
+    "10k_filed": "2026-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/899715/000162828026012252/skt-20251231.htm",
+    "houston_mentions": 10,
+    "texas_mentions": 8
+  },
+  {
+    "ticker": "BFS",
+    "10k_filed": "2026-02-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/907254/000090725426000006/bfs-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "CTO",
+    "10k_filed": "2026-02-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/23795/000110465926017560/cto-20251231x10k.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 12
+  },
+  {
+    "ticker": "NTST",
+    "10k_filed": "2026-02-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/1798100/000162828026006901/ntst-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 7
+  },
+  {
+    "ticker": "KREF",
+    "10k_filed": "2026-02-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1631596/000162828026005092/kref-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 1
+  },
+  {
+    "ticker": "TRTX",
+    "10k_filed": "2026-02-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1630472/000163047226000004/trtx-20251231.htm",
+    "houston_mentions": 4,
+    "texas_mentions": 3
+  },
+  {
+    "ticker": "FBRT",
+    "10k_filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1562528/000156252826000008/bsprt-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 56
+  },
+  {
+    "ticker": "LADR",
+    "10k_filed": "2026-02-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1577670/000157767026000011/ladr-20251231.htm",
+    "houston_mentions": 1,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "ABR",
+    "10k_filed": "2026-02-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1253986/000125398626000019/abr-20251231.htm",
+    "houston_mentions": 6,
+    "texas_mentions": 16
+  },
+  {
+    "ticker": "BXMT",
+    "10k_filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1061630/000106163026000009/bxmt-20251231.htm",
+    "houston_mentions": 1,
+    "texas_mentions": 1
+  },
+  {
+    "ticker": "STWD",
+    "10k_filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1465128/000146512826000009/stwd-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 7
+  },
+  {
+    "ticker": "SEVN",
+    "10k_filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1452477/000145247726000010/sevn-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 0
+  },
+  {
+    "ticker": "NREF",
+    "10k_filed": "2026-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1786248/000119312526134672/nref-20251231.htm",
+    "houston_mentions": 4,
+    "texas_mentions": 15
+  },
+  {
+    "ticker": "RC",
+    "10k_filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1527590/000162828026013256/rc-20251231.htm",
+    "houston_mentions": 0,
+    "texas_mentions": 7
+  },
+  {
+    "ticker": "SPFI",
+    "10k_filed": "2026-03-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1163668/000114036126008087/ef20060591_10k.htm",
+    "houston_mentions": 15,
+    "texas_mentions": 68
+  },
+  {
+    "ticker": "SBSI",
+    "10k_filed": "2026-02-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/705432/000070543226000034/sbsi-20251231.htm",
+    "houston_mentions": 7,
+    "texas_mentions": 83
+  },
+  {
+    "ticker": "HTH",
+    "10k_filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1265131/000110465926015264/hth-20251231x10k.htm",
+    "houston_mentions": 3,
+    "texas_mentions": 59
+  },
+  {
+    "ticker": "FFIN",
+    "10k_filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/36029/000119312526071549/ffin-20251231.htm",
+    "houston_mentions": 3,
+    "texas_mentions": 72
+  },
+  {
+    "ticker": "TXCP",
+    "10k_filed": "2026-02-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/1077428/000107742826000010/tcbi-20251231.htm",
+    "houston_mentions": 4,
+    "texas_mentions": 118
+  },
+  {
+    "ticker": "CFR",
+    "10k_filed": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/39263/000003926326000011/cfr-20251231.htm",
+    "houston_mentions": 13,
+    "texas_mentions": 63
+  },
+  {
+    "ticker": "IBOC",
+    "10k_filed": "2026-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/315709/000110465926020439/iboc-20251231x10k.htm",
+    "houston_mentions": 2,
+    "texas_mentions": 57
+  },
+  {
+    "ticker": "PB",
+    "10k_filed": "2026-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1068851/000119312526077437/pb-20251231.htm",
+    "houston_mentions": 15,
+    "texas_mentions": 92
+  }
+]

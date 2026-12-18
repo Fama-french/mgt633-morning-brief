@@ -1,0 +1,292 @@
+{
+  "profile_id": "daniel_cre_credit",
+  "as_of": "2026-12-11T06:00:00-05:00",
+  "items": [
+    {
+      "rank": 1,
+      "event_id": null,
+      "headline": "10y Treasury held near 5% through early December and IG spreads widened slightly into Dec 10",
+      "why_it_matters": "A 10y yield around 5.01 to 5.08 keeps refinancing costs high for CRE borrowers and office/retail REITs. Corporate spreads at 0.97 on Dec 10 came off the 0.93 low of Dec 3, so funding conditions are not easing.",
+      "facts": [
+        {
+          "text": "The 10-year Treasury constant-maturity yield was 4.85 on 2026-11-25. It rose to 5.06 on 2026-12-01 and 5.08 on 2026-12-03, held at 5.01 from Dec 4 to Dec 8, and was 4.92 on 2026-12-09, the latest observation.",
+          "source_ids": [
+            "macro:DGS10"
+          ],
+          "figures": [
+            {
+              "label": "DGS10 2026-11-25",
+              "value": 4.85,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-11-25"
+            },
+            {
+              "label": "DGS10 2026-12-01",
+              "value": 5.06,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-01"
+            },
+            {
+              "label": "DGS10 2026-12-03",
+              "value": 5.08,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-03"
+            },
+            {
+              "label": "DGS10 2026-12-08",
+              "value": 5.01,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-08"
+            },
+            {
+              "label": "DGS10 2026-12-09",
+              "value": 4.92,
+              "unit": "%",
+              "source_id": "macro:DGS10",
+              "field": "value@2026-12-09"
+            }
+          ]
+        },
+        {
+          "text": "The ICE BofA US corporate OAS fell from 0.97 on 2026-11-27 to 0.93 on 2026-12-03, then widened back to 0.97 on 2026-12-10.",
+          "source_ids": [
+            "macro:BAMLC0A0CM"
+          ],
+          "figures": [
+            {
+              "label": "OAS 2026-11-27",
+              "value": 0.97,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-11-27"
+            },
+            {
+              "label": "OAS 2026-12-03",
+              "value": 0.93,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-12-03"
+            },
+            {
+              "label": "OAS 2026-12-10",
+              "value": 0.97,
+              "unit": "%",
+              "source_id": "macro:BAMLC0A0CM",
+              "field": "value@2026-12-10"
+            }
+          ]
+        },
+        {
+          "text": "The effective fed funds monthly average was 3.63 in August 2026, 3.75 in September, and 3.88 in both October and November.",
+          "source_ids": [
+            "macro:FEDFUNDS"
+          ],
+          "figures": [
+            {
+              "label": "FEDFUNDS Aug 2026",
+              "value": 3.63,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-08-01"
+            },
+            {
+              "label": "FEDFUNDS Sep 2026",
+              "value": 3.75,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-09-01"
+            },
+            {
+              "label": "FEDFUNDS Nov 2026",
+              "value": 3.88,
+              "unit": "%",
+              "source_id": "macro:FEDFUNDS",
+              "field": "value@2026-11-01"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "One possible reading is that the refinancing backdrop for floating-rate CRE lenders and their borrowers got tighter over the last two weeks. Policy rates are higher than in the summer (3.88 vs 3.63), the 10y stayed near 5.01 for most of the period, and spreads have widened back to 0.97. The 4.92 print on Dec 9 shows some relief at the long end. The documents give no cause for these moves.",
+        "source_ids": [
+          "macro:DGS10",
+          "macro:BAMLC0A0CM",
+          "macro:FEDFUNDS"
+        ],
+        "confidence": "medium"
+      },
+      "check_next": [
+        "Check the DGS10 print for 2026-12-10. The latest observation provided is 4.92 on 2026-12-09.",
+        "See whether the corporate OAS keeps widening from 0.97, and check office-REIT bond spreads (for example CUZ's public debt) against it.",
+        "Review the TRTX and HTH CRE loan books for floating-rate exposure and upcoming maturities at current rate levels."
+      ]
+    },
+    {
+      "rank": 2,
+      "event_id": null,
+      "headline": "TRTX and HTH drifted lower over ten sessions with no company news found",
+      "why_it_matters": "Both covered CRE lenders closed near their ten-day lows on Dec 10. No sharp drop was flagged, but a steady decline with no disclosed news is worth watching ahead of year-end credit marks.",
+      "facts": [
+        {
+          "text": "TRTX closed at 6.67 on 2026-11-27, 6.2 on 2026-12-08 and 6.25 on 2026-12-10.",
+          "source_ids": [
+            "price:TRTX"
+          ],
+          "figures": [
+            {
+              "label": "TRTX close 2026-11-27",
+              "value": 6.67,
+              "unit": "USD",
+              "source_id": "price:TRTX",
+              "field": "close@2026-11-27"
+            },
+            {
+              "label": "TRTX close 2026-12-08",
+              "value": 6.2,
+              "unit": "USD",
+              "source_id": "price:TRTX",
+              "field": "close@2026-12-08"
+            },
+            {
+              "label": "TRTX close 2026-12-10",
+              "value": 6.25,
+              "unit": "USD",
+              "source_id": "price:TRTX",
+              "field": "close@2026-12-10"
+            }
+          ]
+        },
+        {
+          "text": "HTH closed at 35.61 on 2026-11-27 and 33.41 on 2026-12-10. The Dec 10 close was its lowest of the ten sessions.",
+          "source_ids": [
+            "price:HTH"
+          ],
+          "figures": [
+            {
+              "label": "HTH close 2026-11-27",
+              "value": 35.61,
+              "unit": "USD",
+              "source_id": "price:HTH",
+              "field": "close@2026-11-27"
+            },
+            {
+              "label": "HTH close 2026-12-10",
+              "value": 33.41,
+              "unit": "USD",
+              "source_id": "price:HTH",
+              "field": "close@2026-12-10"
+            }
+          ]
+        },
+        {
+          "text": "The XLRE benchmark closed at 44.14 on 2026-11-27 and 43.37 on 2026-12-10.",
+          "source_ids": [
+            "price:XLRE"
+          ],
+          "figures": [
+            {
+              "label": "XLRE close 2026-11-27",
+              "value": 44.14,
+              "unit": "USD",
+              "source_id": "price:XLRE",
+              "field": "close@2026-11-27"
+            },
+            {
+              "label": "XLRE close 2026-12-10",
+              "value": 43.37,
+              "unit": "USD",
+              "source_id": "price:XLRE",
+              "field": "close@2026-12-10"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "text": "No explanation was found in the provided documents. There are no TRTX or HTH filings or news in this snapshot. The automated screen flagged no event, so this looks like a gradual drift rather than a sharp drop. The drift happened while rates were elevated (see item 1), but nothing here links the two.",
+        "source_ids": [
+          "price:TRTX",
+          "price:HTH",
+          "price:XLRE"
+        ],
+        "confidence": "low"
+      },
+      "check_next": [
+        "Check EDGAR for any new TRTX or HTH 8-K filings (Item 2.06 impairments, Item 8.01 loan updates) after 2026-12-10.",
+        "Compare TRTX's most recent 10-Q risk ratings, CECL reserve and non-accrual list with the prior quarter.",
+        "Review HTH's latest 10-Q for CRE/office non-accruals and charge-offs."
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "source_id": "edgar:0001307748-26-000209",
+      "reason": "IVT Q3 8-K from 2026-10-27. Old news, already reported; retail REIT with no impairment or credit event."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000209:ex-99.1",
+      "reason": "IVT Q3 earnings release, already reported in October. For reference it shows no 2026 maturities and $26.0 million maturing in 2027."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000209:ex-99.2",
+      "reason": "IVT Q3 supplemental, old. Truncated text shows only disclaimers and table of contents."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000213",
+      "reason": "IVT Q3 10-Q from October, already known; full text not included."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000215",
+      "reason": "IVT investor-presentation cover 8-K from October. Reg FD with no new credit information."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000215:ex-99.1",
+      "reason": "IVT investor presentation, mostly equity marketing; old."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000229",
+      "reason": "IVT board appointment 8-K from November. Governance only, no credit angle."
+    },
+    {
+      "source_id": "edgar:0001307748-26-000229:ex-99.1",
+      "reason": "IVT board appointment press release, not credit-relevant."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000076",
+      "reason": "CUZ Q3 8-K from October, already reported."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000076:ex-99.1",
+      "reason": "CUZ Q3 release, old. Truncated text shows no impairment content."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000079",
+      "reason": "CUZ Q3 10-Q from October; full text not included."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000082",
+      "reason": "CUZ REITWorld presentation 8-K from November. Reg FD, no new credit event."
+    },
+    {
+      "source_id": "edgar:0000025232-26-000082:ex-99.1",
+      "reason": "CUZ investor presentation, mainly equity marketing (FFO multiples, total return); old."
+    },
+    {
+      "source_id": "price:IVT",
+      "reason": "Modest drift with no flagged event."
+    },
+    {
+      "source_id": "price:CUZ",
+      "reason": "Modest drift with no flagged event."
+    }
+  ],
+  "quiet_tickers": [
+    "IVT",
+    "CUZ",
+    "TRTX",
+    "HTH"
+  ]
+}
