@@ -1,0 +1,25 @@
+# Issue #4 final snapshots: build, check, #8 events, full tests. 2026-12-17 19:16 EST
+# Branch 4-snapshot at 8de0da9 (main merged in). FRED rule: day_before. Inputs: data/cache only.
+
+$ python -m pipeline.fetch.snapshot --date 2026-12-10 --build --final --fred-rule day_before
+built ~/Projects/mb-4-snapshot/data/snapshots/2026-12-10: {'sources': 99, 'filing': 69, 'price': 16, 'macro': 6, 'news': 0, 'planted': 8}
+$ python -m pipeline.fetch.snapshot --date 2026-12-11 --build --final --fred-rule day_before --allow-no-planted
+built ~/Projects/mb-4-snapshot/data/snapshots/2026-12-11: {'sources': 88, 'filing': 66, 'price': 16, 'macro': 6, 'news': 0, 'planted': 0}
+
+$ python -m pipeline.fetch.snapshot --date 2026-12-10 --check
+OK
+$ python -m pipeline.fetch.snapshot --date 2026-12-11 --check
+OK
+
+$ python -m pipeline.detect.events --date 2026-12-10   (profiles on main; summary)
+  drop:RFHO:2026-12-09 -11.08 vs XOP -11.27 []
+  drop:KBRY:2026-12-09 -6.5 vs XOP -6.69 ['ex_dividend']
+  drop:TTI:2026-12-09 -5.15 vs XOP -5.34 []
+$ python -m pipeline.detect.events --date 2026-12-11   (profiles on main; summary)
+  drop:HPK:2026-12-10 -6.56 vs XOP -4.71 []
+  drop:TTI:2026-12-10 -5.43 vs XOP -3.59 []
+
+$ python -m unittest discover -s . -p "test_*.py"
+Ran 202 tests in 0.698s
+
+OK
