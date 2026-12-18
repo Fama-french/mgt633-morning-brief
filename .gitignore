@@ -17,3 +17,7 @@ Thumbs.db
 .claude/settings.local.json
 # report build artifacts (commit only the final PDF explicitly)
 report/*.docx
+report/_report_render.html
+tools/report-build/node_modules/
+tools/report-build/preview_*.png
+tools/report-build/package-lock.json
