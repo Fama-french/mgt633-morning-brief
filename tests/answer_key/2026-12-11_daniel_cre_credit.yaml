@@ -1,0 +1,17 @@
+# Answer key: daniel_cre_credit, morning 2026-12-11 06:00 ET (second locked morning). Owner: Anna.
+# Written BEFORE any pipeline run on this snapshot. Never edit to match an output: log genuine corrections in
+# tests/answer_key/CHANGELOG.md.
+
+snapshot: 2026-12-11
+profile_id: daniel_cre_credit
+written_by: Anna
+
+extra_coverage: []
+
+expectations:
+  T04:
+    # PENDING: filled from the final 12-11 snapshot (Karl, PR #38) and frozen BEFORE the first run on it.
+    - type: top3_overlap
+      ids: []
+      min_overlap: 2
+      status: pending

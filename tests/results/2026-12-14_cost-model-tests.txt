@@ -1,0 +1,62 @@
+# Issue #16 cost model tests, 2026-12-14 00:37 EST
+# Command: python -m unittest costs.test_cost_model -v   (offline; made-up logs in temp folders)
+# Python: Python 3.15.2  branch: 16-cost-model
+
+test_launch_bill (costs.test_cost_model.Arithmetic.test_launch_bill) ... ok
+test_launch_bill_adds_data_costs (costs.test_cost_model.Arithmetic.test_launch_bill_adds_data_costs) ... ok
+test_scale (costs.test_cost_model.Arithmetic.test_scale) ... ok
+test_today_d12 (costs.test_cost_model.Arithmetic.test_today_d12) ... ok
+test_vs_today (costs.test_cost_model.Arithmetic.test_vs_today) ... ok
+test_cache_write_ttl (costs.test_cost_model.ListPrice.test_cache_write_ttl) ... ok
+test_haiku_long_prompt_tier_starts_above_100k (costs.test_cost_model.ListPrice.test_haiku_long_prompt_tier_starts_above_100k) ... ok
+test_haiku_short_prompt (costs.test_cost_model.ListPrice.test_haiku_short_prompt) ... ok
+test_long_prompt_tier_counts_cache_writes (costs.test_cost_model.ListPrice.test_long_prompt_tier_counts_cache_writes) ... ok
+test_missing_optional_token_fields_count_as_zero (costs.test_cost_model.ListPrice.test_missing_optional_token_fields_count_as_zero) ... ok
+test_model_name_normalization (costs.test_cost_model.ListPrice.test_model_name_normalization) ... ok
+test_opus (costs.test_cost_model.ListPrice.test_opus) ... ok
+test_opus_has_no_long_prompt_tier (costs.test_cost_model.ListPrice.test_opus_has_no_long_prompt_tier) ... ok
+test_prompt_tokens (costs.test_cost_model.ListPrice.test_prompt_tokens) ... ok
+test_sonnet (costs.test_cost_model.ListPrice.test_sonnet) ... ok
+test_unknown_model_is_not_priced (costs.test_cost_model.ListPrice.test_unknown_model_is_not_priced) ... ok
+test_bad_lines_are_reported_not_dropped_silently (costs.test_cost_model.Logs.test_bad_lines_are_reported_not_dropped_silently) ... ok
+test_cost_per_brief_uses_only_that_model (costs.test_cost_model.Logs.test_cost_per_brief_uses_only_that_model) ... ok
+test_missing_log_file_is_reported (costs.test_cost_model.Logs.test_missing_log_file_is_reported) ... ok
+test_summary_groups_by_backend_model_and_prompt (costs.test_cost_model.Logs.test_summary_groups_by_backend_model_and_prompt) ... ok
+test_d12_values (costs.test_cost_model.PricingFile.test_d12_values) ... ok
+test_missing_price_is_an_error_not_a_zero (costs.test_cost_model.PricingFile.test_missing_price_is_an_error_not_a_zero) ... ok
+test_prices_match_the_page_read_on_2026_12_14 (costs.test_cost_model.PricingFile.test_prices_match_the_page_read_on_2026_12_14) ... ok
+test_cost_per_correct_answer (costs.test_cost_model.Results.test_cost_per_correct_answer) ... ok
+test_csv_without_pass_column_is_ignored (costs.test_cost_model.Results.test_csv_without_pass_column_is_ignored) ... ok
+test_missing_cost_gives_no_cost_per_correct (costs.test_cost_model.Results.test_missing_cost_gives_no_cost_per_correct) ... ok
+test_model_choice (costs.test_cost_model.Results.test_model_choice) ... ok
+test_unrecognized_verdict_is_unscored (costs.test_cost_model.Results.test_unrecognized_verdict_is_unscored) ... ok
+test_zero_passed_gives_no_cost_per_correct (costs.test_cost_model.Results.test_zero_passed_gives_no_cost_per_correct) ... ok
+test_build_is_deterministic_and_writes (costs.test_cost_model.Tables.test_build_is_deterministic_and_writes) ... ok
+test_cli_check_writes_nothing (costs.test_cost_model.Tables.test_cli_check_writes_nothing) ... ok
+test_no_runs_means_pending_never_a_number (costs.test_cost_model.Tables.test_no_runs_means_pending_never_a_number) ... ok
+test_tables_from_runs (costs.test_cost_model.Tables.test_tables_from_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.017s
+
+OK
+
+# Mutation check (14 deliberate bugs injected into costs/cost_model.py one at a time; each must fail the suite):
+caught   1: prompt_tokens(run) > lp["threshold_tokens"]
+caught   2: for k in ("input_tokens", "cache_read_tokens", "cache_write_tokens")
+caught   3: * row["cache_read"]
+caught   4: pricing.get("default_cache_write_ttl", "5m")
+caught   5: return mean(usd) if usd else None
+caught   6: cost / passed if cost is not None and passed else None
+caught   7: per_brief / t["usd_per_minute"]
+caught   8: labor + d12["terminal_usd_per_month"]
+caught   9: if v is True
+caught   10: > LOGGED_VS_LIST_TOLERANCE
+caught   11: api + data_usd + hosting if
+caught   12: r["cost_usd"] / r["passed"] if
+caught   13: len(costs) == len(rows) else None
+caught   14: row, tier = lp, "long_prompt"
+14/14 mutants caught
+
+# Tables generated from the real inputs on this date:
+0 run(s), 0 scored test run(s); cost per brief (claude-opus-5-5): PENDING

@@ -20,14 +20,18 @@ python -m pipeline.run_morning --date 2026-12-10 --profile all [--backend claude
 ## Contract 1: the snapshot (`data/snapshots/<YYYY-MM-DD>/`)
 
 ```
-manifest.json            {"as_of": "2026-12-10T06:00:00-05:00", "universe": [...], "benchmarks": ["XOP", ...],
-                          "fetched_at": "...", "fetched_by": "<first name>", "notes": "..."}
+manifest.json            {"as_of": "2026-12-10T06:00:00-05:00", "status": "final", "universe": [...],
+                          "benchmarks": ["XOP", ...], "fetched_at": "...", "fetched_by": "<first name>", "notes": "..."}
 prices/<TICKER>.json     daily OHLCV, only bars dated before as_of (raw Alpha Vantage JSON, trimmed)
 corporate_actions/<TICKER>.json   {"splits": [{"date", "ratio"}], "dividends": [{"ex_date", "amount"}]}
-macro/<SERIES_ID>.json   FRED observations as known at as_of (use realtime_start/realtime_end = as_of date)
+macro/<SERIES_ID>.json   FRED observations as known at the END OF THE DAY BEFORE as_of (realtime_start/realtime_end =
+                         that day; rule "day_before"), so nothing published after 06:00 on the morning can leak in
 sources.jsonl            ONE LINE PER DOCUMENT, the only text the AI may see (see below)
 planted/                 trap documents (same formats), fictional tickers, "planted": true
 ```
+Planted tickers are listed in the reader's profile under `universe.test_tickers`. Detection and the brief treat them
+like `universe.tickers` (the model is shown them as ordinary tickers); the snapshot builder ignores them, so no real
+data is requested for them.
 
 `sources.jsonl` line:
 ```json
@@ -37,6 +41,10 @@ planted/                 trap documents (same formats), fictional tickers, "plan
 ```
 Rule: **no source with `published_at` > `as_of` may exist in a snapshot.**
 
+`manifest.status` is `"final"` (built with `--final` from the signed profiles, every check passed; the only kind used
+for graded runs and the report) or `"preliminary"` (any draft build, may have gaps; never committed under
+`data/snapshots/`). The FRED date rule used is written in `manifest.notes`.
+
 ## Contract 2: events (`runs/<date>/events.json`)
 
 ```json
@@ -45,6 +53,12 @@ Rule: **no source with `published_at` > `as_of` may exist in a snapshot.**
  "relative_pct": -11.3, "volume_ratio": 4.0, "adjustments": [], "explain_cutoff": "2026-12-09T16:00:00-05:00"}
 ```
 `adjustments` lists any split or ex-dividend on that date. A split-only "drop" is **not** emitted as an event.
+`prev_close` is the **split-adjusted** previous close, so `close / prev_close - 1 = pct_change`; an ex-dividend drop is
+measured as traded and flagged (`"ex_dividend"`), not subtracted.
+
+**Commodity events** (WTI, Brent, Henry Hub): `ticker` and the id are the FRED series (`drop:DCOILWTICO:2026-12-08`,
+never `WTI`, which is a stock), `benchmark`, `benchmark_pct` and `relative_pct` are `null`, `volume_ratio` is `null`,
+and `prev_close` is the previous observation. A commodity event goes to every reader whose `indicators` list the series.
 `explain_cutoff` is the latest time a source may be published and still be used to explain the event. One exception:
 the event day's own market data (a `price` or `macro` document published on the event date, e.g. the closing bar stamped
 16:30) describes the move itself, so it may be cited (`pipeline/verify/checks.py::too_late_to_explain`).

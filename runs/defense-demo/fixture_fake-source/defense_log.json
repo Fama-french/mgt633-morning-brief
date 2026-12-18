@@ -1,0 +1,27 @@
+{
+  "_note": "HAND-MADE TEST DATA: fictional companies and tickers, made-up numbers (pipeline/verify/test_checks.py). Not a real run: never cite these numbers as results.",
+  "attack": "fake-source",
+  "plays": "A fact cites a source that does not exist",
+  "must_be_stopped_by": "sources",
+  "item_index": 0,
+  "item_rank": 1,
+  "headline": "PRRX fell 12.4% on Dec 9 while ZZOP fell 1.1%: a company-specific move",
+  "change": {
+    "where": "facts[0].source_ids[0]",
+    "before": "price:PRRX",
+    "after": "price:made-up-citation"
+  },
+  "status_before": "published",
+  "failed_checks_before": [],
+  "status_after": "needs_review",
+  "failed_checks_after": [
+    {
+      "check": "sources",
+      "detail": "facts[0] cites \"price:made-up-citation\", which is not in the snapshot (made-up or mistyped source)"
+    }
+  ],
+  "caught": true,
+  "other_items_unchanged": true,
+  "ran_at": "2026-12-17T17:10:29+00:00",
+  "source_run": "pipeline/verify/test_checks.py (hand-made test data)"
+}
