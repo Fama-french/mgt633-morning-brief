@@ -84,27 +84,22 @@ data/snapshots/<date>/planted/
 Put the folder in place, then re-run the final build: the trap data is copied into `prices/` and `corporate_actions/`
 and the documents into `sources.jsonl`. A planted ticker that is real (in the universe or at the SEC) is refused.
 
-## Before the final snapshots can be committed
+## Final snapshots (2026-12-17)
 
-The builder and checker are done and tested. **No final snapshot is committed yet**, because a final build refuses to
-run until all of these hold:
+`2026-12-10/` and `2026-12-11/` are **final** (`manifest.status = "final"`), built with `--final --fred-rule day_before`
+from the profiles on main (D5 tickers) and the cache (48/48 Alpha Vantage items; no request made for the build).
+Evidence: `tests/results/2026-12-17_final-snapshots-check.txt` (build, `--check` OK, #8 events, full test suite).
 
-| # | Dependency | Owner | Status (Dec 13) |
-|---|---|---|---|
-| 1 | Missing Alpha Vantage data fetched: `TIME_SERIES_DAILY` for DEC, `SPLITS` for XLRE, PUMP, ACDC, TTI, IVT, CUZ, TRTX, HTH | Karl (scheduled batch) | Scheduled for Dec 14, 15:00 ET (9 requests, within the 25/day budget). If DEC fails again, GRNT (already cached) is the fallback |
-| 2 | Tickers (D5) signed and `profiles/*.yaml` updated with them (no `OG1`/`CRE1` placeholders) | Team; Karl via Issue #1 | Draft only (`data/calibration/universe_draft.yaml`, not merged) |
-| 3 | Thresholds (D6) signed | Team; Karl via Issue #1 | Calibration runs after the Dec 14 batch. Doesn't block the snapshot build, but does block event detection (Issue #8) |
-| 4 | FRED date rule chosen (`day_before` recommended, or `as_of_date`) | Team (Contract 1 owner) | Open. `day_before` is a Contract change to `docs/architecture.md` |
-| 5 | Planted traps in `data/snapshots/<date>/planted/` (layout above) | Anna | Not received. Without them, a final build needs `--allow-no-planted` |
-| 6 | News fallback approved (8-K press releases + planted docs instead of `NEWS_SENTIMENT`) | Leo | Open. Not a blocker: snapshots build without `news` documents |
-
-Once 1, 2, 4 and 5 are done: run the two final builds and `--check` (commands above), save the check output to
-`tests/results/`, and commit `data/snapshots/2026-12-10/` and `2026-12-11/` in a follow-up commit on this PR.
+| # | Dependency | Status |
+|---|---|---|
+| 1 | Missing Alpha Vantage data (DEC prices, 8 split histories) | Done: fetched 2026-12-14 15:06 ET, 9 requests |
+| 2 | Tickers (D5) in `profiles/*.yaml` | Profiles on main (#5); proposal for sign-off in #1 |
+| 3 | Thresholds (D6) | Not needed to build a snapshot; proposal in #1 |
+| 4 | FRED date rule | `day_before`, agreed by Leo 12-17 (Contract 1, contract-change PR) |
+| 5 | Planted traps | 12-10: Anna's `planted/` (8 documents). 12-11: none (all five traps are on 12-10, per `2026-12-10/planted/README.md`), built with `--allow-no-planted` |
+| 6 | News fallback (8-K press releases + planted documents) | Used; Alpha Vantage news is premium-only |
 
 ## Open decisions (not changed here)
 
-- **FRED date rule** (`as_of_date` = Contract 1 as written, or `day_before`): `as_of_date` can include values published
-  after 06:00 on the snapshot day; `day_before` cannot. Final builds must name the rule. See `data/README.md`.
 - **News**: no `news` documents until Leo approves the fallback (8-K press releases + planted documents).
-- A `status` field in `manifest.json` would be cleaner than the `PRELIMINARY:`/`FINAL:` prefix in `notes`, but it is
-  a Contract change, so it is only proposed.
+- `manifest.status` (`final` / `preliminary`) is written and checked (Contract 1, agreed 12-17); the `notes` prefix stays for people.

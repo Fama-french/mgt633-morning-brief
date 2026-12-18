@@ -168,6 +168,7 @@ class PreliminaryBuildTests(Base):
         self.assertFalse((self.snaps / DATE).exists())
         manifest = json.loads((self.dir / "manifest.json").read_text())
         self.assertTrue(manifest["notes"].startswith("PRELIMINARY"))
+        self.assertEqual(manifest["status"], "preliminary")
         self.assertEqual(manifest["as_of"], AS_OF)
         self.assertEqual(self.r["problems"], [p for p in self.r["problems"] if "PRELIMINARY" in p])
         self.assertEqual(len(self.r["problems"]), 1)
@@ -265,6 +266,7 @@ class FinalBuildTests(Base):
         self.assertEqual(json.loads((planted / "sources.jsonl").read_text().splitlines()[0]), PLANTED[0])
         self.assertTrue((self.snaps / DATE / "prices" / "ZZPL.json").exists())
         self.assertTrue(json.loads((self.snaps / DATE / "manifest.json").read_text())["notes"].startswith("FINAL"))
+        self.assertEqual(json.loads((self.snaps / DATE / "manifest.json").read_text())["status"], "final")
 
     def test_rebuild_never_touches_planted_folder(self):
         self.final()
@@ -402,6 +404,19 @@ class CheckTests(Base):
     def test_bad_corporate_action_format(self):
         (self.dir / "corporate_actions" / "FAKEA.json").write_text('{"dividends": [{"ex_date": "2026-12-01", "amount": "0.25"}], "splits": []}')
         self.assertFlags("needs 'ex_date' and a numeric 'amount'")
+
+    def edit_manifest(self, fn):
+        m = json.loads((self.dir / "manifest.json").read_text())
+        fn(m)
+        (self.dir / "manifest.json").write_text(json.dumps(m), encoding="utf-8")
+
+    def test_manifest_status_is_required_and_checked(self):
+        self.edit_manifest(lambda m: m.pop("status"))
+        self.assertFlags("missing 'status'")
+        self.edit_manifest(lambda m: m.update(status="draft"))
+        self.assertFlags("status 'draft' is not one of final, preliminary")
+        self.edit_manifest(lambda m: m.update(status="preliminary"))
+        self.assertFlags("PRELIMINARY")
 
     def test_preliminary_never_prints_ok(self):
         r = snapshot.build_snapshot(DATE, fred_rule="day_before")

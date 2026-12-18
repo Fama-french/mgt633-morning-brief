@@ -48,7 +48,8 @@ TYPES = {"filing", "news", "price", "macro", "planted"}
 ORIGINS = {"edgar", "alpha_vantage", "fred", "team"}
 REQUIRED = {"source_id": str, "type": str, "tickers": list, "published_at": str, "url": str, "title": str,
             "text": str, "planted": bool, "origin": str}
-MANIFEST_KEYS = ("as_of", "universe", "benchmarks", "fetched_at", "fetched_by", "notes")
+MANIFEST_KEYS = ("as_of", "status", "universe", "benchmarks", "fetched_at", "fetched_by", "notes")
+STATUSES = ("final", "preliminary")          # manifest.status (Contract 1, agreed 12-17)
 BAR_FIELDS = {"open": "1. open", "high": "2. high", "low": "3. low", "close": "4. close", "volume": "5. volume"}
 
 SERIES_NAMES = {"DCOILWTICO": "Crude oil, WTI spot price (USD per barrel)",
@@ -165,7 +166,10 @@ def check_snapshot(date: str, root: Path | None = None, *, preliminary: bool = F
     as_of_day = as_of.astimezone(ET).date().isoformat()
     if as_of_day != date:
         problems.append(f"manifest: as_of {manifest['as_of']} is not on the snapshot date {date}")
-    if str(manifest.get("notes", "")).startswith(PRELIMINARY):
+    status = manifest.get("status")
+    if "status" in manifest and status not in STATUSES:
+        problems.append(f"manifest: status {status!r} is not one of {', '.join(STATUSES)}")
+    if status == "preliminary" or str(manifest.get("notes", "")).startswith(PRELIMINARY):
         problems.append("manifest: this snapshot is PRELIMINARY (draft universe or incomplete data); "
                         "only a --final build can be committed")
     universe = [str(t).upper() for t in manifest.get("universe") or []]
@@ -675,7 +679,7 @@ def build_snapshot(date: str, as_of: str | None = None, *, universe: Path | None
             for s in sources:
                 f.write(json.dumps(s, ensure_ascii=False, sort_keys=True) + "\n")
         _write(work / "manifest.json", {
-            "as_of": as_of, "universe": uni["tickers"], "benchmarks": uni["benchmarks"],
+            "as_of": as_of, "status": status.lower(), "universe": uni["tickers"], "benchmarks": uni["benchmarks"],
             "fetched_at": max((x for x in fetched if x), default=""), "fetched_by": fetched_by,
             "notes": " ".join(notes)})
 
