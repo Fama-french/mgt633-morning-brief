@@ -1,11 +1,11 @@
 [theme]
-base = "light"
-primaryColor = "#176B52"
-backgroundColor = "#F7F8FA"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#142338"
+base = "dark"
+primaryColor = "#3B6CF0"
+backgroundColor = "#0B0C10"
+secondaryBackgroundColor = "#16171C"
+textColor = "#EEF0F5"
 font = "sans serif"
-borderColor = "#E2E7EC"
+borderColor = "#262833"
 
 [browser]
 gatherUsageStats = false

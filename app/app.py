@@ -166,6 +166,110 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# ---------------------------------------------------------------------------
+# Theme (Dec 18): dark fintech look, after the "Fintech Dashboard Design" shot by Vlad Bahatskyi for VALMAX
+# (dribbble.com/shots/27209479). Layered over the base styles above: dark rounded cards, a blue gradient hero
+# with glass KPI tiles, light numbers, blue accents. Facts stay visibly different from interpretation.
+# ---------------------------------------------------------------------------
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    :root {
+        --mb-bg: #0B0C10;
+        --mb-surface: #16171C;
+        --mb-surface-2: #1D1F26;
+        --mb-navy: #EEF0F5;
+        --mb-slate: #8E94A3;
+        --mb-green: #3B6CF0;
+        --mb-blue: #3B6CF0;
+        --mb-magenta: #C53CE8;
+        --mb-pos: #34D399;
+        --mb-burgundy: #F2555A;
+        --mb-amber: #E2A94B;
+        --mb-border: #262833;
+    }
+    html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+        background: var(--mb-bg) !important;
+        color: var(--mb-navy);
+        font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif !important;
+    }
+    [data-testid="stSidebar"], [data-testid="stSidebar"] > div {background: #111217 !important; border-right: 1px solid var(--mb-border);}
+    [data-testid="stSidebar"] * {color: #C9CDD8 !important;}
+    [data-testid="stSidebar"] [data-baseweb="select"] > div {background: var(--mb-surface-2) !important; border-color: var(--mb-border) !important; border-radius: 12px !important;}
+    .stMarkdown, .stMarkdown p, .stMarkdown li, label, .stCaption, [data-testid="stCaptionContainer"] {color: var(--mb-navy);}
+    .mb-wordmark {font-family: Inter, sans-serif !important; font-weight: 600; font-size: 1.5rem; letter-spacing: -0.02em; color: #FFFFFF;}
+    .mb-wordmark::before {content: "\\2733"; color: #FFFFFF; margin-right: 0.45rem; font-weight: 400;}
+    .mb-greeting, .mb-headline, .mb-rank {font-family: Inter, sans-serif !important;}
+
+    /* Hero: blue gradient panel with glass KPI tiles */
+    .st-key-mb_hero {
+        background: radial-gradient(120% 140% at 85% 0%, #7FA6FF 0%, #3E6FE8 38%, #2448B8 70%, #1A2F7A 100%);
+        border-radius: 26px;
+        padding: 1.6rem 1.8rem 1.4rem 1.8rem;
+        margin: 0.4rem 0 1.4rem 0;
+        box-shadow: 0 10px 40px rgba(40, 80, 200, 0.25);
+    }
+    .st-key-mb_hero .mb-dateline {color: rgba(255,255,255,0.72) !important; margin-bottom: 0.2rem;}
+    .st-key-mb_hero .mb-greeting {color: #FFFFFF !important; font-size: 2.3rem; font-weight: 300; letter-spacing: -0.02em; margin-top: 0.2rem;}
+    .st-key-mb_hero .mb-subgreeting {color: rgba(255,255,255,0.8) !important;}
+    .st-key-mb_hero [data-testid="stMetric"] {
+        background: rgba(255,255,255,0.10);
+        border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 16px;
+        padding: 0.8rem 1rem;
+        backdrop-filter: blur(6px);
+    }
+    .st-key-mb_hero [data-testid="stMetricLabel"] * {color: rgba(255,255,255,0.75) !important; font-size: 0.8rem;}
+    .st-key-mb_hero [data-testid="stMetricValue"] * {color: #FFFFFF !important; font-weight: 300; font-size: 2rem;}
+    [data-testid="stMetricValue"] * {color: var(--mb-navy); font-weight: 300;}
+
+    /* Reader switch: pill buttons */
+    [data-testid="stButtonGroup"] button {border-radius: 999px !important; background: var(--mb-surface-2) !important; color: #C9CDD8 !important; border: 1px solid var(--mb-border) !important;}
+    [data-testid="stButtonGroup"] button[aria-checked="true"], [data-testid="stButtonGroup"] button[kind*="Active"] {background: var(--mb-blue) !important; color: #FFFFFF !important; border-color: var(--mb-blue) !important;}
+    .stButton button {border-radius: 999px !important; background: var(--mb-blue) !important; color: #FFFFFF !important; border: none !important;}
+
+    /* Items */
+    .mb-divider {border-top: 1px solid var(--mb-border) !important;}
+    .mb-rank {background: var(--mb-blue); color: #FFFFFF !important; border-radius: 999px; padding: 0.02rem 0.62rem; font-size: 0.9rem !important;}
+    .mb-headline {color: #FFFFFF !important; font-weight: 600; font-size: 1.22rem; letter-spacing: -0.01em;}
+    .mb-why, .mb-dateline, .mb-subgreeting, .mb-footer {color: var(--mb-slate) !important;}
+    .mb-section-label {color: var(--mb-slate) !important;}
+    .mb-fact-card {
+        background: var(--mb-surface) !important;
+        border: 1px solid var(--mb-border) !important;
+        border-left: 3px solid var(--mb-pos) !important;
+        border-radius: 18px !important;
+        color: var(--mb-navy);
+    }
+    .mb-interp-card {
+        background: linear-gradient(160deg, rgba(197,60,232,0.14), rgba(59,108,240,0.10)) !important;
+        border: 1px solid rgba(197,60,232,0.35) !important;
+        border-left: 3px solid var(--mb-magenta) !important;
+        border-radius: 18px !important;
+        color: var(--mb-navy);
+    }
+    .mb-interp-label {color: #E08BF5 !important;}
+    .mb-source-chip {background: var(--mb-surface-2) !important; border: 1px solid var(--mb-border) !important; color: #9DB5FF !important; border-radius: 999px !important; padding: 0.1rem 0.6rem !important;}
+    a.mb-source-chip:hover {border-color: var(--mb-blue) !important; color: #FFFFFF !important;}
+    a {color: #9DB5FF;}
+    .mb-demo-banner {background: rgba(226,169,75,0.10) !important; border: 1px solid rgba(226,169,75,0.4) !important; color: #F0C27A !important; border-radius: 14px !important;}
+    .mb-discrepancy {background: rgba(242,85,90,0.10) !important; border: 1px solid rgba(242,85,90,0.4) !important; border-left: 3px solid var(--mb-burgundy) !important; border-radius: 14px !important; color: var(--mb-navy);}
+    .mb-check-ok {color: var(--mb-pos) !important;}
+    .mb-check-fail {color: var(--mb-burgundy) !important;}
+    .mb-flow-step {background: var(--mb-surface) !important; border: 1px solid var(--mb-border) !important; border-radius: 14px !important; color: var(--mb-navy) !important;}
+    [data-testid="stExpander"] {background: var(--mb-surface); border: 1px solid var(--mb-border) !important; border-radius: 18px !important;}
+    [data-testid="stExpander"] summary, [data-testid="stExpander"] p {color: var(--mb-navy) !important;}
+    [data-testid="stJson"], pre, code {background: var(--mb-surface-2) !important; color: #D7DBE5 !important; border-radius: 12px;}
+    input, textarea, [data-baseweb="input"] > div, [data-baseweb="textarea"] > div, [data-baseweb="select"] > div {background: var(--mb-surface-2) !important; color: var(--mb-navy) !important; border-color: var(--mb-border) !important; border-radius: 12px !important;}
+    [data-testid="stForm"] {border: 1px solid var(--mb-border) !important; border-radius: 18px !important; background: var(--mb-surface);}
+    [data-testid="stTable"] *, [data-testid="stDataFrame"] * {color: var(--mb-navy);}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
 READER_LABELS = {
     "maya_oil_gas": "Oil & Gas Research",
     "daniel_cre_credit": "Commercial Real Estate Credit",
@@ -308,35 +412,37 @@ if page_key == "brief":
         when = datetime.fromisoformat(as_of).strftime("%A, %B %-d, %Y · %-I:%M %p %Z")
     except ValueError:
         when = as_of
-    st.markdown(f'<div class="mb-dateline">As of {when}</div>', unsafe_allow_html=True)
+    hero = st.container(key="mb_hero")
+    with hero:
+        st.markdown(f'<div class="mb-dateline">As of {when}</div>', unsafe_allow_html=True)
 
-    if verified.get("_note"):
-        st.markdown(f'<div class="mb-demo-banner">Illustrative sample — {verified["_note"]}</div>', unsafe_allow_html=True)
+        if verified.get("_note"):
+            st.markdown(f'<div class="mb-demo-banner">Illustrative sample — {verified["_note"]}</div>', unsafe_allow_html=True)
 
-    defense_log_path = run_dir / "defense_log.json"
-    defense_log = json.loads(defense_log_path.read_text(encoding="utf-8")) if defense_log_path.exists() else None
-    if defense_log:
+        defense_log_path = run_dir / "defense_log.json"
+        defense_log = json.loads(defense_log_path.read_text(encoding="utf-8")) if defense_log_path.exists() else None
+        if defense_log:
+            st.markdown(
+                '<div class="mb-demo-banner">Safety demonstration — one figure below was changed on purpose to show '
+                "the number-checker catching it. It is not a real model mistake.</div>",
+                unsafe_allow_html=True,
+            )
+
+        name_only = reader_display(profile).split(" — ")[0] if date != "defense-demo" else "there"
+        published = [i for i in verified.get("items", []) if i.get("status") == "published"]
+        queue = [i for i in verified.get("items", []) if i.get("status") == "needs_review"]
+        quiet = verified.get("quiet_tickers", [])
+
+        st.markdown(f'<div class="mb-greeting">Good morning, {name_only}.</div>', unsafe_allow_html=True)
         st.markdown(
-            '<div class="mb-demo-banner">Safety demonstration — one figure below was changed on purpose to show '
-            "the number-checker catching it. It is not a real model mistake.</div>",
+            '<div class="mb-subgreeting">Here are the developments that deserve your attention before today\'s meeting.</div>',
             unsafe_allow_html=True,
         )
 
-    name_only = reader_display(profile).split(" — ")[0] if date != "defense-demo" else "there"
-    published = [i for i in verified.get("items", []) if i.get("status") == "published"]
-    queue = [i for i in verified.get("items", []) if i.get("status") == "needs_review"]
-    quiet = verified.get("quiet_tickers", [])
-
-    st.markdown(f'<div class="mb-greeting">Good morning, {name_only}.</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="mb-subgreeting">Here are the developments that deserve your attention before today\'s meeting.</div>',
-        unsafe_allow_html=True,
-    )
-
-    m1, m2, m3 = st.columns(3)
-    m1.metric("Published", len(published))
-    m2.metric("Needs your review", len(queue))
-    m3.metric("Quiet — nothing to report", len(quiet))
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Published", len(published))
+        m2.metric("Needs your review", len(queue))
+        m3.metric("Quiet — nothing to report", len(quiet))
     st.markdown('<hr class="mb-divider">', unsafe_allow_html=True)
 
     for item in published:
