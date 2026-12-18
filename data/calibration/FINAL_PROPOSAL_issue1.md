@@ -1,8 +1,10 @@
 # Issue #1: final proposal for sign-off (D5 universe, D6 thresholds, FRED date rule)
 
-Karl, 2026-12-17. To post in issue #1. **Not signed yet.** Every number below comes from a file in
+Karl, 2026-12-17. To post in issue #1. **D5/D6 not signed yet.** Every number below comes from a file in
 `data/calibration/results/` (calibration run 2026-12-14 15:06 ET, all 48 Alpha Vantage items cached, 0 missing),
-or from a final-mode rehearsal build of both snapshots on 2026-12-17 (a scratch copy, nothing committed).
+or from the final snapshots `data/snapshots/2026-12-10/` and `2026-12-11/` (`manifest.status: "final"`, PR #38).
+Leo confirmed four contract changes in the group chat on 2026-12-17 (FRED `day_before`, null commodity benchmarks,
+split-adjusted `prev_close`, `manifest.status`); they are in the separate contract PR (branch `8-contract-changes`).
 Calibration uses exactly the Issue #8 detection rule (split-adjusted; ex-dividend flagged, not subtracted),
 checked at 0 differences on 2,250 ticker-days (`python -m data.calibration.check_parity`).
 
@@ -36,7 +38,7 @@ Rule: an event when the day's move ≤ `daily_drop_pct` **and** the move minus t
 - **Daniel −3/−2** is the most sensitive pair we tested. No pair reaches 0.5 a day: CRE names rarely fall 3% in a
   day. This is a finding, not a defect: Daniel's brief rests mainly on filings and rates, and price drops are rare
   events for him. Changing his profile from −4/−3 to −3/−2 means 8 alerts instead of 1 over 97 days.
-- **Effect on the locked mornings: none.** On the rehearsal snapshots the events are the same under both
+- **Effect on the locked mornings: none.** On the final snapshots the events are the same under both
   Daniel settings (no Daniel event on either morning):
   - 12-10: RFHO −11.08% (planted), KBRY −6.50% flagged `ex_dividend` (planted), TTI −5.15% (−5.34 pp vs XOP)
   - 12-11: HPK −6.56% (−4.71 pp), TTI −5.43% (−3.59 pp)
@@ -51,28 +53,32 @@ Rule: an event when the day's move ≤ `daily_drop_pct` **and** the move minus t
 
 - **Proposed: −5% for all three.** Maya's stocks (−5/−3) plus commodities (−5%) together give 0.928 alerts a day
   over the 97 days (in band, `maya_combined_grid.csv`).
-- **Proposed: commodity events stay OFF in the class build.** Turning them on needs a Contract 2 change (null
-  benchmark fields) and a `context.py` change (Leo's). Also, under the FRED rule below, the newest commodity price
-  known at 06:00 on Dec 10 and Dec 11 is from **Dec 8**, so a commodity "event" would be two days stale.
-  Commodity prices still reach Maya's brief as `macro:` sources. The report states this as a limit (§7).
-  The detector already supports it (`--commodities`, `commodity_drop_pct`) for next month.
-- **Leaving them off changes nothing on our two mornings.** With commodity detection switched on, the final
-  snapshots give **0 commodity events** on 12-10 and 12-11, even at −2%: the latest prices known (Dec 7 → Dec 8)
-  all rose (WTI 83.58 → 84.21, Brent 95.19 → 101.36, Henry Hub 2.54 → 3.09). Issue #8's commodity criterion
-  ("same logic for WTI / Brent / Henry Hub") is met in code and tests (3,774 series-days, 0 differences with the
-  calibration); it is just not switched on.
+- **Commodity events are ON** (agreed contract change: null benchmark fields for commodity events). The contract
+  PR switches them on by default (`--no-commodities` turns them off) and routes them to readers whose
+  `indicators` list the series (Maya only). −5% is the detector default, so no profile edit is needed.
+- **Effect on our two mornings: none.** The final snapshots give **0 commodity events** on 12-10 and 12-11, even at
+  −2%: the latest prices known (Dec 7 → Dec 8) all rose (WTI 83.58 → 84.21, Brent 95.19 → 101.36, Henry Hub
+  2.54 → 3.09). Checked end to end on main + contract PR + #38 + this branch combined: events 12-10 = RFHO, KBRY,
+  TTI; 12-11 = HPK, TTI; all reach Maya, none reach Daniel.
+- **Limit for the report (§7):** under the FRED rule below, the newest commodity price known at 06:00 on Dec 10 and
+  Dec 11 is from **Dec 8** (FRED publishes with a lag, median 5 days, `data_quality.md`), so a commodity event can be
+  a few days stale. Issue #8's commodity criterion is met in code and tests (3,774 series-days, 0 differences).
 
-## 4. FRED date rule: `day_before` (recommended)
+## 4. FRED date rule: `day_before` (agreed, Leo 2026-12-17)
 
 A series is taken **as known at the end of the day before the morning** (Dec 9 for the 12-10 snapshot, Dec 10 for
 12-11). The alternative, `as_of_date`, could include values published after 06:00 on the snapshot day, which is
-look-ahead. `day_before` can't. This adds one note to Contract 1 in `docs/architecture.md` (in the #4 PR).
+look-ahead. `day_before` can't. The note is in Contract 1 of `docs/architecture.md` (contract PR), and both final
+snapshots were built with it.
 
 ## 5. What I need
 
 | Who | Decision |
 |---|---|
-| Team (2 thumbs up are enough tonight) | D5 universe as above; D6 Maya −5/−3, Daniel −3/−2; commodities −5%, off in the class build; FRED `day_before` |
-| Leo (Contract 1 owner) | OK for the `day_before` note in `docs/architecture.md`, and for the news fallback the snapshots already use (8-K press releases + planted documents; Alpha Vantage news is premium-only) |
+| Team (2 thumbs up are enough tonight) | D5 universe as above; D6 Maya −5/−3, Daniel −3/−2; commodities −5% |
+| Leo | News fallback the snapshots already use (8-K press releases + planted documents; Alpha Vantage news is premium-only). The `day_before` rule is already agreed. |
 | Lourdes (profiles owner) | OK for me to change Daniel's thresholds to −3/−2 in `profiles/daniel_cre_credit.yaml` and drop the "pending validation" comments |
-| Anna | Confirm 12-11 has no planted traps (all 5 are on 12-10), so the 12-11 snapshot is built with `--allow-no-planted` |
+| Anna (non-blocking) | Confirm 12-11 has no planted traps (all 5 are on 12-10; her `planted/README.md` says so), which is why 12-11 is built with `--allow-no-planted` |
+
+Once the team and Lourdes say yes, I edit `profiles/daniel_cre_credit.yaml` and log D5/D6 in `docs/decisions.md`
+with the approvers' names, on this branch, before it is merged.
