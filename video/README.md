@@ -10,17 +10,10 @@
 2. **One test it fails** (honest)
 3. **One defense working**
 
-## Draft shot list (≈ 4:45)
+## Script (signed shot list + full voiceover)
 
-| Time | Shot | Who |
-|---|---|---|
-| 0:00–0:30 | Maya (oil & gas) and Daniel (CRE credit): the problem in one sentence; what exists and why it isn't enough | Lourdes |
-| 0:30–1:45 | Run `run_morning` on the 12-10 snapshot → open the app → Maya's top 3, click a source link | Leo |
-| 1:45–2:15 | **Same morning, Daniel's brief: a different top 3** (the signature moment) | Leo |
-| 2:15–3:00 | Defense: hidden instruction or number mismatch caught → "Needs review" section | Charles |
-| 3:00–3:40 | Test results table; one failing case and why | Anna |
-| 3:40–4:15 | Cost per brief, per correct answer, at 10k/month vs analyst time | Karl |
-| 4:15–4:45 | What it must never do; limits; next steps | Leo |
+[video/script.md](script.md) — my segment (0:00–0:30) is scripted in full; Leo/Anna/Karl fill their
+segments' real numbers in from their own evidence as it lands. Timing: ≈ 4:45.
 
 ## Checklist before recording
 - [ ] No `.env`, keys, emails or terminal history with secrets on screen
