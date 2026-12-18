@@ -60,6 +60,10 @@ today_d12:
   mornings_per_month: 22
   terminal_usd_per_month: 2500
   source: "docs/decisions.md, D12 (signed 2026-12-10)"
+  # Range of the analyst's manual workflow today, as confirmed by Leo in the team chat (2026-12-17).
+  # D12's 45 min stays the base case; the range is shown as a second row.
+  minutes_range: [30, 45]
+  minutes_range_source: "Leo, team chat 2026-12-17: manual workflow takes 30-45 min per morning"
 
 # Volumes the issue asks for (#16), and the class launch (2 readers x 22 mornings).
 volumes:

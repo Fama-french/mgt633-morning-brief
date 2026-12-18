@@ -7,7 +7,9 @@
 **Today.** An analyst spends 45 minutes each morning on the scan Morning Brief replaces, at a loaded cost of
 $120 an hour (team decision D12). That is **$90 a morning** and **$1,980 a month** over 22 mornings, on top of a
 terminal seat of about **$2,500 a month**: **$4,480 per analyst per month**
-([vs today](../costs/tables/vs_today.md)). Morning Brief does not replace the terminal; it targets the 45 minutes.
+([vs today](../costs/tables/vs_today.md)). The analyst's manual workflow actually takes **30 to 45 minutes** a
+morning (confirmed by Leo, 2026-12-17); at 30 minutes, labor is **$1,320 a month** and the total **$3,820**.
+Morning Brief does not replace the terminal; it targets those minutes.
 
 **One brief.** A brief costs **PENDING** with Claude Opus 5.5, our default model (D8), using **PENDING** input and
 **PENDING** output tokens on average over **PENDING** real runs ([tokens](../costs/tables/tokens_per_brief.md),

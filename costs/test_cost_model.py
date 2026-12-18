@@ -300,6 +300,13 @@ class Arithmetic(unittest.TestCase):
         self.assertEqual((t["usd_per_minute"], t["labor_usd_per_morning"], t["labor_usd_per_month"],
                           t["total_usd_per_month"]), (2.0, 90.0, 1980.0, 4480.0))
 
+    def test_today_range(self):
+        lo, hi = cm.today_range({**PRICING["today_d12"], "minutes_range": [30, 45]})
+        self.assertEqual((lo["minutes"], lo["labor_usd_per_morning"], lo["labor_usd_per_month"],
+                          lo["total_usd_per_month"]), (30, 60.0, 1320.0, 3820.0))
+        self.assertEqual((hi["labor_usd_per_month"], hi["total_usd_per_month"]), (1980.0, 4480.0))
+        self.assertEqual(cm.today_range({**PRICING["today_d12"], "minutes_range": None}), [])
+
     def test_vs_today(self):
         v = cm.vs_today(0.026, PRICING["today_d12"])
         self.assertAlmostEqual(v["ai_usd_per_month"], 0.572, places=12)                  # 0.026 × 22
@@ -337,6 +344,7 @@ class Tables(TmpCase):
             self.assertNotIn("$", tables[name].replace("`", ""), name)   # no dollar figure without runs
         self.assertIn("PENDING", tables["launch_bill.md"])
         self.assertIn("$4,480.00", tables["vs_today.md"])                # D12 needs no run
+        self.assertIn("| 30 min | $60.00 | $1,320.00 | $3,820.00 |", tables["vs_today.md"])  # Leo's 30-45 min range
 
     def test_tables_from_runs(self):
         self.write_logs([run(), run(input_tokens=3000)])

@@ -208,6 +208,11 @@ def today_cost(d12: dict) -> dict:
             "total_usd_per_month": labor + d12["terminal_usd_per_month"]}
 
 
+def today_range(d12: dict) -> list[dict]:
+    """Today's cost at each end of the reported minutes range (same rate, mornings and seat as D12)."""
+    return [{"minutes": m, **today_cost({**d12, "minutes_per_morning": m})} for m in d12.get("minutes_range") or []]
+
+
 def vs_today(per_brief: float | None, d12: dict) -> dict:
     t = today_cost(d12)
     out = {**t, "ai_usd_per_morning": per_brief, "ai_usd_per_month": None,
@@ -285,6 +290,7 @@ def build(logs: Path = LOGS, results_dir: Path = RESULTS, pricing_path: Path = P
         "by_backend_model": groups, "default_model": DEFAULT_MODEL, "cost_per_brief_default": per_brief,
         "scale": scale(per_brief, pricing["volumes"]["briefs_per_month"]),
         "vs_today": vs_today(per_brief, d12),
+        "today_range": today_range(d12),
         "model_choice": model_choice(runs, results, pricing),
         "cost_per_correct": [{**{k: r[k] for k in ("file", "label", "model", "models", "prompt_version", "backend",
                                                    "mode", "cases", "passed", "failed", "unscored", "pass_rate", "runs")},
@@ -356,7 +362,15 @@ def build(logs: Path = LOGS, results_dir: Path = RESULTS, pricing_path: Path = P
              f"| Terminal seat (Morning Brief doesn't replace it) | – | {_usd(v['terminal_usd_per_month'], 2)} |",
              f"| **Today, total** | – | **{_usd(v['total_usd_per_month'], 2)}** |",
              f"| Morning Brief API cost ({DEFAULT_MODEL}) | {_usd(v['ai_usd_per_morning'])} | {_usd(v['ai_usd_per_month'], 2)} |",
-             "", f"One minute of analyst time = {_usd(v['usd_per_minute'], 2)}. Break-even: the brief pays for its API cost "
+             ]
+    rng = today_range(d12)
+    if rng:
+        lo, hi = rng[0], rng[-1]
+        lines += ["", f"Range: {d12.get('minutes_range_source', 'reported range')}. Same rate, mornings and seat.", "",
+                  "| Analyst time today | Labor per morning | Labor per month | Today, total per month |", "|---|---|---|---|"]
+        lines += [f"| {r['minutes']} min | {_usd(r['labor_usd_per_morning'], 2)} | {_usd(r['labor_usd_per_month'], 2)} | "
+                  f"{_usd(r['total_usd_per_month'], 2)} |" for r in (lo, hi)]
+    lines += ["", f"One minute of analyst time = {_usd(v['usd_per_minute'], 2)}. Break-even: the brief pays for its API cost "
              f"if it saves **{'PENDING' if be is None else format(be, '.3f')} minutes** per morning. How many minutes it "
              "really saves is **not measured**; the analyst interview (#19) is the closest evidence."]
     t["vs_today.md"] = "\n".join(lines) + "\n"

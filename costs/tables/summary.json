@@ -90,6 +90,24 @@
       "usd_per_month": null
     }
   ],
+  "today_range": [
+    {
+      "labor_usd_per_month": 1320.0,
+      "labor_usd_per_morning": 60.0,
+      "minutes": 30,
+      "terminal_usd_per_month": 2500,
+      "total_usd_per_month": 3820.0,
+      "usd_per_minute": 2.0
+    },
+    {
+      "labor_usd_per_month": 1980.0,
+      "labor_usd_per_morning": 90.0,
+      "minutes": 45,
+      "terminal_usd_per_month": 2500,
+      "total_usd_per_month": 4480.0,
+      "usd_per_minute": 2.0
+    }
+  ],
   "vs_today": {
     "ai_share_of_today_labor": null,
     "ai_usd_per_month": null,

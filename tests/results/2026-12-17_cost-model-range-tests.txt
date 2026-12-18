@@ -1,0 +1,7 @@
+# 2026-12-17 cost model tests after adding Leo's 30-45 min range (#16)
+## python -m unittest costs.test_cost_model
+Ran 37 tests in 0.031s
+OK
+## python -m unittest discover (whole repo)
+Ran 200 tests in 0.363s
+OK (skipped=1)

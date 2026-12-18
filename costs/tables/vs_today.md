@@ -9,4 +9,11 @@ Today: decision D12 (`docs/decisions.md`, signed; the terminal seat is "~$2.5k" 
 | **Today, total** | – | **$4,480.00** |
 | Morning Brief API cost (claude-opus-5-5) | PENDING | PENDING |
 
+Range: Leo, team chat 2026-12-17: manual workflow takes 30-45 min per morning. Same rate, mornings and seat.
+
+| Analyst time today | Labor per morning | Labor per month | Today, total per month |
+|---|---|---|---|
+| 30 min | $60.00 | $1,320.00 | $3,820.00 |
+| 45 min | $90.00 | $1,980.00 | $4,480.00 |
+
 One minute of analyst time = $2.00. Break-even: the brief pays for its API cost if it saves **PENDING minutes** per morning. How many minutes it really saves is **not measured**; the analyst interview (#19) is the closest evidence.
