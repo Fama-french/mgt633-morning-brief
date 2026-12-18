@@ -3,9 +3,11 @@
 > Owner: Anna. Filled 2026-12-18 (Lourdes, with Claude Code) from the baseline and after
 > runs (`tests/results/`). Every number links to a results file; none is estimated. Target ≈ 500 words.
 
-**How we tested.** We wrote down what a good brief must contain *before* running anything (answer key merged
-PR #44, before the first results file), scored in code — [`tests/answer_key/`](../tests/answer_key/) fixes
-each reader's top 3 per locked morning, judged from [`profiles/`](../profiles/) and the snapshot alone. **22
+**How we tested.** We wrote down what a good brief must contain before running anything (answer key, PR #44),
+scored in code; [`tests/answer_key/`](../tests/answer_key/) fixes each reader's top 3 per locked morning from
+[`profiles/`](../profiles/) and the snapshot alone. **Exception:** those top-3 keys (T01–T04) waited for the final
+snapshot and were committed after the first real runs ([CHANGELOG](../tests/answer_key/CHANGELOG.md)), so they
+are weaker evidence. **22
 test cases** ([`tests/cases/cases.yaml`](../tests/cases/cases.yaml)):
 
 | Group | Cases | What they test |
