@@ -4,58 +4,58 @@
       "id": "01_problem",
       "label": "The problem",
       "wav": "video/production/audio/01_problem.wav",
-      "duration_s": 33.0,
+      "duration_s": 33.88,
       "words": 74,
-      "wpm": 134.5
+      "wpm": 131.1
     },
     {
       "id": "02_how_it_works",
       "label": "How it works",
       "wav": "video/production/audio/02_how_it_works.wav",
-      "duration_s": 32.14,
+      "duration_s": 32.72,
       "words": 73,
-      "wpm": 136.3
+      "wpm": 133.9
     },
     {
       "id": "03_signature_moment",
       "label": "The signature moment",
       "wav": "video/production/audio/03_signature_moment.wav",
-      "duration_s": 51.33,
+      "duration_s": 52.14,
       "words": 105,
-      "wpm": 122.7
+      "wpm": 120.8
     },
     {
       "id": "04_trust_and_safety",
       "label": "Trust and safety",
       "wav": "video/production/audio/04_trust_and_safety.wav",
-      "duration_s": 43.06,
+      "duration_s": 43.72,
       "words": 98,
-      "wpm": 136.6
+      "wpm": 134.5
     },
     {
       "id": "05_real_failure",
       "label": "A real failure, measured",
       "wav": "video/production/audio/05_real_failure.wav",
-      "duration_s": 42.4,
+      "duration_s": 43.25,
       "words": 97,
-      "wpm": 137.3
+      "wpm": 134.6
     },
     {
       "id": "06_economics",
       "label": "Economics",
       "wav": "video/production/audio/06_economics.wav",
-      "duration_s": 38.85,
+      "duration_s": 39.33,
       "words": 78,
-      "wpm": 120.5
+      "wpm": 119.0
     },
     {
       "id": "07_limits_and_conclusion",
       "label": "Limits and conclusion",
       "wav": "video/production/audio/07_limits_and_conclusion.wav",
-      "duration_s": 37.26,
+      "duration_s": 38.02,
       "words": 82,
-      "wpm": 132.0
+      "wpm": 129.4
     }
   ],
-  "total_s": 278.04
+  "total_s": 283.06
 }
