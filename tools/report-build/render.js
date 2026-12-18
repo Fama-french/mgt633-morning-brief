@@ -39,7 +39,12 @@ function main() {
   let totalWords = 0;
   for (const file of SECTIONS) {
     const full = path.join(REPORT_DIR, file);
-    const md = fs.readFileSync(full, 'utf8');
+    let md = fs.readFileSync(full, 'utf8');
+    if (file === 'appendix.md') {
+      const claudeMd = fs.readFileSync(path.join(ROOT, 'CLAUDE.md'), 'utf8').trim();
+      const systemPrompt = fs.readFileSync(path.join(ROOT, 'pipeline/brief/prompts/system_v1.md'), 'utf8').trim();
+      md = md.replace('{{CLAUDE_MD}}', claudeMd).replace('{{SYSTEM_PROMPT}}', systemPrompt);
+    }
     if (file !== 'appendix.md') totalWords += countWords(md);
     let html = marked.parse(md);
     html = stripOwnerNote(html);

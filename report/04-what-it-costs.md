@@ -12,44 +12,36 @@ terminal seat of about **$2,500 a month**: **$4,480 per analyst per month**
 morning (confirmed by Leo, 2026-12-17); at 30 minutes, labor is **$1,320 a month** and the total **$3,820**.
 Morning Brief does not replace the terminal; it targets those minutes.
 
-**One brief.** A brief costs **$0.49** on average with Claude Opus 5.5, our default model (D8), over the 12 real
-runs logged so far (7 on prompt v1, 5 on v2): **60,335** input tokens and **9,578** output tokens, mean, on v1;
-**58,077** input and **10,074** output on v2 ([tokens](../costs/tables/tokens_per_brief.md),
-[cost per brief](../costs/tables/cost_per_brief.md)). Token counts come from the run logs, not estimates, and are
-priced at Anthropic's list prices read on 2026-12-14: $4 per million input tokens and $20 per million output
-tokens for Opus 5.5 ([pricing.yaml](../costs/pricing.yaml)). Claude Code's own subscription-login estimate runs
-noticeably higher than list price ($0.667 mean on v1 vs. $0.489 list) — it bills the login's own context
-overhead (an Agent SDK preamble etc., `pipeline/README.md`), not just our prompt. Each correct test answer costs
-**$0.16** on both v1 and v2 ([cost per correct answer](../costs/tables/cost_per_correct_answer.md)).
+**One brief.** A brief costs **$0.49** on average with Claude Opus 5.5 (D8), over 12 real runs (7 on v1, 5 on v2):
+**60,335** input / **9,578** output tokens mean on v1; **58,077** / **10,074** on v2
+([tokens](../costs/tables/tokens_per_brief.md), [cost per brief](../costs/tables/cost_per_brief.md)). Priced at
+Anthropic's list rates read 2026-12-14: $4/$20 per million input/output tokens
+([pricing.yaml](../costs/pricing.yaml)). Claude Code's own subscription estimate runs higher than list price
+($0.667 vs. $0.489 mean on v1) — it bills the login's own context overhead, not just our prompt. Each correct
+test answer costs **$0.16** on both versions ([cost per correct answer](../costs/tables/cost_per_correct_answer.md)).
 
-**Break-even.** A minute of analyst time is worth $2. The brief pays for its API cost (**$0.49**) if it saves
-just **0.24 minutes** (about 15 seconds) a morning — a very low bar. How many minutes it actually saves is not
-measured directly; the closest evidence is the interviewed analyst's own estimate that her scan takes 30-45
-minutes (`docs/research/analyst-interviews.md`, #19), against which even a partial time saving clears break-even
-easily.
+**Break-even.** A minute of analyst time is worth $2. The brief pays for its API cost if it saves just **0.24
+minutes** (about 15 seconds) a morning — a very low bar. We haven't measured the actual time saved directly; the
+closest evidence is the interviewed analyst's own 30-45 minute estimate (`docs/research/analyst-interviews.md`,
+#19), against which even a partial saving clears break-even easily.
 
-**At scale.** 100 briefs a month cost **$48.77**; 10,000 (about 455 analysts) cost **$4,876.61**
-([scale](../costs/tables/scale.md)), at list prices with no batch discount.
+**At scale.** 100 briefs/month: **$48.77**; 10,000 (≈455 analysts): **$4,876.61**
+([scale](../costs/tables/scale.md)), list prices, no batch discount.
 
-**Model choice.** At list price, Sonnet 5.5 costs half as much as Opus 5.5 per token ($2/$10 per million) and
-Haiku 5.5 one-fortieth ($0.10/$0.50). We could not measure Sonnet/Haiku pass rates on this snapshot: that
-requires the OpenRouter backend and Leo's privately-held `OPENROUTER_API_KEY` (D7), which isn't available in
-this environment and we were not authorized to purchase a new key
-([model choice](../costs/tables/model_choice.md) — still PENDING). **Leo, this is the one number in this
-section that needs you specifically:** `python -m tests.run_tests --label sonnet --backend openrouter --model
-claude-sonnet-5-5` and the same for haiku, then re-run `python -m costs.cost_model`.
+**Model choice.** Sonnet 5.5 costs half of Opus per token ($2/$10 per million), Haiku 1/40th ($0.10/$0.50). We
+couldn't measure their pass rates on this snapshot — that needs the OpenRouter backend and Leo's private key
+(D7), not available here, and we weren't authorized to buy a new one
+([model choice](../costs/tables/model_choice.md) — **PENDING**). **Leo:** `python -m tests.run_tests --label
+sonnet --backend openrouter --model claude-sonnet-5-5` (and haiku), then re-run `python -m costs.cost_model`.
 
-**Data.** Prices, filings and macro data are free for the class: Alpha Vantage's free tier (25 requests a day),
-SEC EDGAR and FRED. A firm running every morning would need Alpha Vantage's cheapest premium plan at $49.99 a
-month ([data costs](../costs/tables/data_costs.md)).
+**Data.** Free for class use: Alpha Vantage's free tier, EDGAR, FRED. A firm running daily needs Alpha Vantage's
+cheapest premium plan, $49.99/month ([data costs](../costs/tables/data_costs.md)).
 
-**Launch bill.** Class launch, 2 readers × 22 mornings = 44 briefs a month: **$21.46** in API, $0 in data and
-$0 for hosting on Streamlit Community Cloud. A firm at 10,000 briefs a month: **$4,876.61** in API plus $49.99 in
-data, plus its own server, which we have not priced ([launch bill](../costs/tables/launch_bill.md)).
+**Launch bill.** Class launch, 44 briefs/month: **$21.46** in API, $0 data, $0 hosting (not deployed, §2). A firm
+at 10,000 briefs/month: **$4,876.61** in API plus $49.99 data, plus its own server, not priced
+([launch bill](../costs/tables/launch_bill.md)).
 
-**What these numbers are, honestly.** `claude_code_list_price_estimate` (the `cost_source` on every logged run)
-is Claude Code's own estimate from a Yale subscription login, not an itemized bill — we have no invoice to
-check it against. The *list-price* re-pricing from raw tokens (what every number above uses) is the
-apples-to-apples figure the report should lean on; the logged estimate is shown in `cost_per_brief.md` only as
-a cross-check. Both exclude human review time for `needs_review` items, which the launch plan (report §2) and
-the "how much should it do on its own" section still need to price in as ongoing labor, not just API spend.
+**Honestly:** `claude_code_list_price_estimate` is Claude Code's own estimate from a subscription login, not an
+itemized bill — we have no invoice to check it against. The list-price re-pricing from raw tokens is the
+apples-to-apples figure used above; the logged estimate appears only as a cross-check in `cost_per_brief.md`.
+Both exclude human review time for `needs_review` items, which §5 and the launch plan still need to price in.

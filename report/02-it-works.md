@@ -1,6 +1,6 @@
 # 2. It works
 
-> Owner: Leo. **Draft, Dec 13.** The parts marked **TO FILL** need the first real run (#12) and the cost tables (#16).
+> Owner: Leo. Filled 2026-12-18 (Lourdes, with Claude Code) from the real run (#12/#28) and the cost tables (#16).
 > Every number links to a file. Target ≈ 400 words.
 
 **What happens at 06:00.** One command, `python -m pipeline.run_morning --date 2026-12-10 --profile all`, builds both
@@ -8,32 +8,54 @@ briefs from a frozen snapshot of that morning. Each step writes a file the next 
 
 | Step | Done by | What it does | Evidence |
 |---|---|---|---|
-| Load | Code | Prices, SEC filings and rates as known at 06:00 ET, nothing later | [snapshot](../data/README.md) |
-| Detect | Code | Sharp price declines, adjusted for splits and dividends, vs the sector ETF | `events.json` |
-| Select | Code | Only this reader's companies and indicators; documents fenced as data | `prompt.txt` |
-| Write | **AI** | Ranked brief as structured data: sourced facts, labeled interpretation, what to check next | `brief.json` |
-| Check | Code | Numbers, sources, timeline, advice, hidden instructions (§5) | `verified.json` |
-| Show | App | Published items; stopped items under "Needs review" | [app](../app/README.md) |
+| Load | Code | Prices, filings, rates as of 06:00 ET only | [snapshot](../data/README.md) |
+| Detect | Code | Price declines vs. the sector ETF, split/dividend-adjusted | `events.json` |
+| Select | Code | This reader's companies/indicators only; documents fenced as data | `prompt.txt` |
+| Write | **AI** | Ranked brief: sourced facts, labeled interpretation, what to check next | `brief.json` |
+| Check | Code | Numbers, sources, timeline, advice, injection (§5) | `verified.json` |
+| Show | App | Published items; stopped ones under "Needs review" | [app](../app/README.md) |
 
-The AI does one step. The code before it decides what the AI may see; the code after it decides what the reader sees.
+The AI does one step; code decides what it sees before, and what the reader sees after.
 
-**One real run, start to finish.** **TO FILL** from [runs/2026-12-10/](../runs/README.md): Maya's brief (screenshot);
-her top item traced from event to checked figures; one item a check stopped, and why; Daniel's different top 3 on the
-same morning (screenshot); tokens, cost and time from `run_log.json`.
+**One real run, start to finish.** `python -m pipeline.run_morning --date 2026-12-10 --profile all` on the final
+snapshot ([runs/2026-12-10/](../runs/README.md)) gave Maya 4 published items, 1 stopped; Daniel 2 published, 2
+stopped — same morning, two different briefs:
 
-**How the AI lives in the app: behind the scenes.** A script builds the brief before the analyst arrives; the app only
-displays it (**TO CHECK:** name the assignment's other two options). This means every item is checked *before* anyone
-reads it, a run can be repeated exactly (which is what makes our tests possible, §3), and the cost is one logged call per
-reader per morning (§4). The trade-off: no follow-up questions in v1 (§7).
+![Maya's brief: Brent and Henry Hub jump, ranked and sourced, facts separated from interpretation.](../app/screenshots/1440x900_02_brief_maya.png)
 
-**Launch plan.** For the class, we launch once on the web: the script builds the briefs on a laptop, the outputs are
-committed to GitHub, and a free hosted app displays them. Because the AI runs *before* deployment, the web server
-never holds an API key. A firm would keep the same design and change only the operations:
+Maya's top item traces to checked figures: Brent $95.19→$101.36, Henry Hub $2.54→$3.09, while WTI barely moved
+($83.58→$84.21) — flagged unexplained (confidence: low) rather than guessed.
 
-| | What we did (class demo) | What a firm would change |
+**One item a check stopped, and why.** Maya's *highest-ranked* item — RFHO down 11.08% on 4.67x volume — was itself
+sent to "Needs review": not a wrong fact, but its "what to check next" text named SEC item numbers ("8-K Items 2.02,
+2.06, 7.01, 8.01") the number checker read as unverified figures. A real, useful item stopped by a false alarm
+([`verified.json`](../runs/2026-12-10/maya_oil_gas/verified.json); more in §7).
+
+![Daniel's brief on the same morning: Treasury yields and credit spreads, not oil and gas.](../app/screenshots/1440x900_01_brief_daniel.png)
+
+Daniel's top item is the 10-year Treasury above 5% while IG spreads widen — absent from Maya's brief entirely.
+Two of his four items hit the same SEC-citation false alarm. Tokens/cost/time: Maya 15,627 output tokens, $1.10,
+129.5s; Daniel 7,932 tokens, $0.42, 63.1s ([`run_log.json`](../runs/2026-12-10/maya_oil_gas/run_log.json); §4).
+
+**Behind the scenes.** A script builds the brief before the analyst arrives; the app only displays it (vs. the
+assignment's other two options — our own live Claude Code login, or our own server API key — chosen because a
+reproducible, pre-checked run is what makes our tests possible, §3). Every item is checked *before* anyone reads
+it, a run repeats exactly, and cost is one logged call per reader per morning (§4). Trade-off: no follow-up
+questions in v1 (§7).
+
+**Launch plan.** For the class we don't deploy online: the script builds the briefs on a laptop, outputs are
+committed to GitHub, and each of us runs the app locally (`streamlit run app/app.py`,
+[app/README.md](../app/README.md)) to satisfy "everyone runs it" (#28). We scoped Streamlit Community Cloud
+hosting but didn't execute it — not required, and not published without the whole team's sign-off. Because the AI
+runs *before* deployment, the server would never hold an API key even if hosted. A firm keeps the design, changes
+only the operations:
+
+| | Class demo | A firm |
 |---|---|---|
-| Hosting | App on Streamlit Community Cloud, deployed from our GitHub repo (**TO FILL:** URL); briefs built locally with `run_morning` | A scheduled job runs the pipeline at 06:00 ET on trading days, on the firm's own server |
-| Accounts | Private app; viewers invited by email (team and instructor) | Firm single sign-on; each analyst sees only their own profile |
-| Key | Only on the laptop that runs the pipeline (`.env`, git-ignored); none on the web server | The server's secrets store; a firm API key, not a personal Claude Code login |
-| Monitoring | Each run's log, kept in the repo: tokens, cost, schema errors, stopped items | Alerts on a failed run, a broken reply, a jump in stopped items or a daily cost cap; ten source links spot-checked weekly |
-| Monthly bill | Hosting free; AI cost **TO FILL** from `costs/logs/runs.jsonl` | **TO FILL** from [costs/tables/](../costs/README.md): API cost at expected volume + paid Alpha Vantage tier + hosting |
+| Hosting | Not deployed; local `run_morning` + app | Scheduled 06:00 ET job, firm's own server, hosted continuously |
+| Accounts | Local only | Firm SSO; each analyst sees only their profile |
+| Key | `.env`, git-ignored, laptop only | Server secrets store; firm API key |
+| Monitoring | Run log in repo: tokens, cost, errors, stopped items | Alerts on failures, cost cap; 10 links spot-checked weekly |
+| Monthly bill | $0 (not deployed); **$21.46** AI at class volume | **$4,876.61** AI at 10k briefs, + $49.99 data, + server (not priced) |
+
+([launch bill](../costs/tables/launch_bill.md))
