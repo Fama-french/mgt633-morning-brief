@@ -7,6 +7,27 @@ Team: Leo · Lourdes · Anna · Karl · Charles
 
 ---
 
+## For the grader: see it in 2 minutes (no API key, no account)
+
+- **Watch:** [`video/Morning_Brief_Demo.mp4`](video/Morning_Brief_Demo.mp4) (4:38). **Read:** `report/MorningBrief_Report.pdf`.
+- **Try the app** on the real runs already saved in `runs/` (Python 3.11+):
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate     Mac/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app/app.py          # opens http://localhost:8501
+```
+Pick the morning of Dec 10 in the sidebar, then switch the reader between Maya and Daniel at the top of the page: same
+data, two different briefs. **Behind the Scenes** shows the prompt, tokens and cost of that run; "Needs review" shows
+what the checks stopped.
+
+- **Check it offline:** `python -m unittest discover -s pipeline -t .` and `python -m pipeline.brief.check` run on frozen
+  data with no network. Re-running the AI step itself (`python -m pipeline.run_morning ...`) needs Claude Code or an
+  OpenRouter key, so the saved runs are what the app shows.
+
+---
+
 ## What we are building (one paragraph)
 
 Every morning, an analyst has ~5 minutes before the 8:30 meeting to answer: *"What happened overnight
