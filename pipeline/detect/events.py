@@ -3,7 +3,7 @@
     python -m pipeline.detect.events --date 2026-12-10                       # official profiles' thresholds
     python -m pipeline.detect.events --date 2026-12-10 --daily-drop-pct -6 --relative-pct -4
     python -m pipeline.detect.events --date 2026-12-10 --backtest            # events per threshold, recent history
-    python -m pipeline.detect.events --date 2026-12-10 --commodities         # + WTI/Brent/Henry Hub (see below)
+    python -m pipeline.detect.events --date 2026-12-10 --no-commodities      # stocks only (commodities are on by default)
     python -m pipeline.detect.events --date 2026-12-10 --root data/cache/preliminary_snapshots \
         --universe data/calibration/universe_draft.yaml --allow-unadjusted   # preliminary snapshots only
 
@@ -23,10 +23,10 @@ Stocks (thresholds per profile in profiles/*.yaml, decision D6):
   - A ticker without corporate actions in the snapshot is skipped (an unrecorded split would look like a crash),
     unless allow_unadjusted=True (preliminary snapshots only).
 
-Commodities (WTI, Brent, Henry Hub = FRED series in macro/), OFF by default (commodities=True / --commodities):
+Commodities (WTI, Brent, Henry Hub = FRED series in macro/), ON by default (commodities=False / --no-commodities):
   - Same rule on the latest observation known at as_of vs the previous one: % change <= commodity_drop_pct
     (profile `thresholds:`, default -5.0). There is no benchmark, so benchmark, benchmark_pct and relative_pct are
-    null; Contract 2 types them as non-null, so this stays off until that Contract change is approved.
+    null (Contract 2 allows this for commodity events). prev_close is the previous observation (no splits).
   - ticker = the FRED series id (DCOILWTICO...), never "WTI" (W&T Offshore is a stock ticker in the draft universe).
     A series is checked for each profile whose `indicators` list it.
 """
@@ -299,7 +299,7 @@ def _commodity_move(p: _Prepared, s: str, day: str | None = None) -> dict | None
 
 
 def scan(snapshot: dict, daily_drop_pct: float | None = None, relative_pct: float | None = None, *,
-         profiles: list[dict] | None = None, allow_unadjusted: bool = False, commodities: bool = False,
+         profiles: list[dict] | None = None, allow_unadjusted: bool = False, commodities: bool = True,
          commodity_drop_pct: float | None = None) -> tuple[list[dict], list[str]]:
     """(events, notes). Notes say what could not be checked and why; they are not part of Contract 2."""
     profiles = profiles if profiles is not None else load_profiles()
@@ -347,11 +347,11 @@ def scan(snapshot: dict, daily_drop_pct: float | None = None, relative_pct: floa
 
 def detect_events(snapshot: dict, daily_drop_pct: float | None = None, relative_pct: float | None = None, *,
                   profiles: list[dict] | None = None, allow_unadjusted: bool = False,
-                  commodities: bool = False) -> list[dict]:
+                  commodities: bool = True) -> list[dict]:
     """Return a list of Event dicts (pipeline/schemas.py) for the last trading day in the snapshot.
 
     Thresholds: the arguments if given (they override every profile), else each ticker's profile in profiles/*.yaml.
-    commodities=True adds WTI/Brent/Henry Hub events (pending the Contract 2 change for their null benchmark)."""
+    commodities=True (default) adds WTI/Brent/Henry Hub events, with null benchmark fields (Contract 2)."""
     return scan(snapshot, daily_drop_pct, relative_pct, profiles=profiles, allow_unadjusted=allow_unadjusted,
                 commodities=commodities)[0]
 
@@ -401,8 +401,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--universe", help="profiles YAML or draft universe (default profiles/*.yaml)")
     ap.add_argument("--daily-drop-pct", type=float, help="override every profile's daily_drop_pct")
     ap.add_argument("--relative-pct", type=float, help="override every profile's relative_to_benchmark_pct")
-    ap.add_argument("--commodities", action="store_true",
-                    help="also check WTI/Brent/Henry Hub (null benchmark fields: pending a Contract 2 change)")
+    ap.add_argument("--no-commodities", dest="commodities", action="store_false",
+                    help="skip WTI/Brent/Henry Hub (checked by default; their benchmark fields are null)")
+    ap.add_argument("--commodities", dest="commodities", action="store_true", help=argparse.SUPPRESS)  # old flag
+    ap.set_defaults(commodities=True)
     ap.add_argument("--backtest", action="store_true", help="count events per threshold over recent history")
     ap.add_argument("--days", type=int, default=BACKTEST_DAYS, help="backtest window in trading days")
     ap.add_argument("--allow-unadjusted", action="store_true",

@@ -1,0 +1,79 @@
+# Contract changes (agreed 12-17): tests, 2026-12-17 19:15 EST. Base origin/main b7cd6db.
+
+$ python -m unittest pipeline.detect.test_events -v
+test_backtest_counts_commodities (pipeline.detect.test_events.BacktestTests.test_backtest_counts_commodities) ... ok
+test_backtest_matches_detect_on_the_last_day (pipeline.detect.test_events.BacktestTests.test_backtest_matches_detect_on_the_last_day) ... ok
+FAKEA falls 10 % on day -5 and 5.5 % on day -2; FAKEB falls 6 % on day -2. ZZBM flat. ... ok
+The Contract 2 example: 9.61 -> 8.42 is -12.38 %, benchmark -1.1 %, relative -11.28 %. ... ok
+test_deterministic (pipeline.detect.test_events.BasicRuleTests.test_deterministic) ... ok
+FAKED (reader_b: -8 / -6 vs ZZRE) falls 7 %: an event for reader_a's rules, not for reader_b's. ... ok
+test_fields_match_schema (pipeline.detect.test_events.BasicRuleTests.test_fields_match_schema) ... ok
+test_rise_is_not_an_event (pipeline.detect.test_events.BasicRuleTests.test_rise_is_not_an_event) ... ok
+-7 % with the benchmark -6 %: absolute rule met, relative rule not. ... ok
+test_small_drop_is_not_an_event (pipeline.detect.test_events.BasicRuleTests.test_small_drop_is_not_an_event) ... ok
+test_sorted_by_relative_move_then_ticker (pipeline.detect.test_events.BasicRuleTests.test_sorted_by_relative_move_then_ticker) ... ok
+A move exactly at both thresholds counts (the rule is <=); a hair above does not. ... ok
+test_cli_reads_a_snapshot_folder_and_writes_json (pipeline.detect.test_events.CliTests.test_cli_reads_a_snapshot_folder_and_writes_json) ... ok
+ok
+test_commodity_threshold_is_inclusive (pipeline.detect.test_events.CommodityTests.test_commodity_threshold_is_inclusive) ... ok
+test_default_commodity_threshold (pipeline.detect.test_events.CommodityTests.test_default_commodity_threshold) ... ok
+test_least_strict_threshold_across_readers (pipeline.detect.test_events.CommodityTests.test_least_strict_threshold_across_readers) ... ok
+test_observation_not_known_at_as_of_is_ignored (pipeline.detect.test_events.CommodityTests.test_observation_not_known_at_as_of_is_ignored) ... ok
+Contract 2 allows null benchmark fields for commodity events, so they are checked by default. ... ok
+Brent is in the snapshot but in no profile's indicators: not checked. ... ok
+test_schema_allows_null_benchmark_fields (pipeline.detect.test_events.CommodityTests.test_schema_allows_null_benchmark_fields) ... ok
+test_single_observation_is_noted (pipeline.detect.test_events.CommodityTests.test_single_observation_is_noted) ... ok
+-3 % is below reader_a's -4 % threshold; FRED's '.' (no value) is skipped, not read as zero. ... ok
+test_wti_drop_is_an_event (pipeline.detect.test_events.CommodityTests.test_wti_drop_is_an_event) ... ok
+test_allow_unadjusted_for_preliminary_runs (pipeline.detect.test_events.DataQualityTests.test_allow_unadjusted_for_preliminary_runs) ... ok
+A bar dated on the as_of day (not closed at 06:00) must not become the event day. ... ok
+test_benchmarks_are_never_events (pipeline.detect.test_events.DataQualityTests.test_benchmarks_are_never_events) ... ok
+test_empty_snapshot (pipeline.detect.test_events.DataQualityTests.test_empty_snapshot) ... ok
+A ticker whose last bar is older (no trade, or stale data) is not judged on an old move. ... ok
+test_gap_in_trading_is_measured_from_last_bar_with_a_note (pipeline.detect.test_events.DataQualityTests.test_gap_in_trading_is_measured_from_last_bar_with_a_note) ... ok
+test_missing_benchmark_actions_also_skips (pipeline.detect.test_events.DataQualityTests.test_missing_benchmark_actions_also_skips) ... ok
+test_missing_corporate_actions_is_skipped_with_a_note (pipeline.detect.test_events.DataQualityTests.test_missing_corporate_actions_is_skipped_with_a_note) ... ok
+Benchmark data ends a day early: no ticker is judged against it (and none on an older move). ... ok
+test_summer_event_cutoff_uses_daylight_time (pipeline.detect.test_events.DataQualityTests.test_summer_event_cutoff_uses_daylight_time) ... ok
+E.g. a planted ticker: no benchmark or threshold can be chosen for it. ... ok
+test_universe_ticker_without_prices_is_noted (pipeline.detect.test_events.DataQualityTests.test_universe_ticker_without_prices_is_noted) ... ok
+test_volume_ratio_needs_enough_history (pipeline.detect.test_events.DataQualityTests.test_volume_ratio_needs_enough_history) ... ok
+test_zero_volume_history_gives_null_ratio (pipeline.detect.test_events.DataQualityTests.test_zero_volume_history_gives_null_ratio) ... ok
+ZZBM 2-for-1 on the event day (100 -> 50) is 0 %, so FAKEA -6 % is -6 % relative, not +44 %. ... ok
+Issue #8: the ex-dividend trap shows up with adjustments=['ex_dividend']. Raw -7.5 %, all of it the 1.50 ... ok
+The flag never creates an event on its own: -2 % on an ex-dividend day stays below the threshold. ... ok
+test_old_dividend_is_not_flagged (pipeline.detect.test_events.DividendTests.test_old_dividend_is_not_flagged) ... ok
+test_split_and_dividend_same_day (pipeline.detect.test_events.DividendTests.test_split_and_dividend_same_day) ... ok
+test_zero_previous_close_is_reported_not_crashed (pipeline.detect.test_events.DividendTests.test_zero_previous_close_is_reported_not_crashed) ... ok
+test_brief_context_sends_the_event_to_its_reader (pipeline.detect.test_events.IntegrationTests.test_brief_context_sends_the_event_to_its_reader) ... ok
+test_commodity_event_goes_to_readers_with_that_indicator_only (pipeline.detect.test_events.IntegrationTests.test_commodity_event_goes_to_readers_with_that_indicator_only) ... ok
+test_timeline_uses_explain_cutoff (pipeline.detect.test_events.IntegrationTests.test_timeline_uses_explain_cutoff) ... ok
+test_verifier_accepts_a_commodity_event_with_null_benchmark (pipeline.detect.test_events.IntegrationTests.test_verifier_accepts_a_commodity_event_with_null_benchmark) ... ok
+test_verifier_accepts_event_figures (pipeline.detect.test_events.IntegrationTests.test_verifier_accepts_event_figures) ... ok
+test_verifier_knows_the_event_id (pipeline.detect.test_events.IntegrationTests.test_verifier_knows_the_event_id) ... ok
+test_old_split_does_not_touch_the_event_day (pipeline.detect.test_events.SplitTests.test_old_split_does_not_touch_the_event_day) ... ok
+1-for-10 (ratio 0.1): raw 1.00 -> 9.00 looks like +800 %; adjusted 10.00 -> 9.00 is -10 %. ... ok
+Split effective on Saturday Dec 5 with bars Fri Dec 4 and Mon Dec 7 (event day). ... ok
+Split effective on Dec 8: Dec 8's close is already post-split, so Dec 9 is compared as is. ... ok
+2-for-1 on the event day: 100 -> 50 is a 0 % move. ... ok
+test_split_plus_real_drop_is_an_event (pipeline.detect.test_events.SplitTests.test_split_plus_real_drop_is_an_event) ... ok
+2-for-1: 1,000 old shares a day = 2,000 new shares; 8,000 on the event day is 4x, not 8x. ... ok
+test_arguments_override_every_profile (pipeline.detect.test_events.ThresholdConfigTests.test_arguments_override_every_profile) ... ok
+test_both_null_is_refused (pipeline.detect.test_events.ThresholdConfigTests.test_both_null_is_refused) ... ok
+detect_events(snapshot), as run_morning calls it, takes thresholds from profiles/*.yaml. ... ok
+test_draft_universe_keeps_test_tickers_from_official_profile (pipeline.detect.test_events.ThresholdConfigTests.test_draft_universe_keeps_test_tickers_from_official_profile) ... ok
+test_draft_universe_takes_thresholds_from_official_profile (pipeline.detect.test_events.ThresholdConfigTests.test_draft_universe_takes_thresholds_from_official_profile) ... ok
+test_missing_thresholds_fall_back_to_defaults (pipeline.detect.test_events.ThresholdConfigTests.test_missing_thresholds_fall_back_to_defaults) ... ok
+test_null_threshold_is_not_applied (pipeline.detect.test_events.ThresholdConfigTests.test_null_threshold_is_not_applied) ... ok
+universe.test_tickers (Anna's planted fictional names) get the profile's benchmark and thresholds. ... ok
+test_ticker_in_two_profiles_uses_the_first (pipeline.detect.test_events.ThresholdConfigTests.test_ticker_in_two_profiles_uses_the_first) ... ok
+Ran 66 tests in 0.016s
+OK
+
+$ python -m unittest discover -s . -p "test_*.py"
+Ran 167 tests in 0.368s
+
+OK (skipped=1)
+
+$ python -m pipeline.brief.check
+10/10 offline checks passed

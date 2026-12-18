@@ -419,10 +419,16 @@ def with_macro(macro: dict[str, dict], as_of: str = AS_OF) -> dict:
 class CommodityTests(unittest.TestCase):
     WTI = {"2026-12-03": 60.0, "2026-12-04": 60.0, "2026-12-07": 57.0}      # -5 %, latest known obs is Dec 7
 
-    def test_off_by_default(self):
-        """Commodity events have no benchmark (null fields), which Contract 2 doesn't allow yet."""
+    def test_on_by_default_and_can_be_switched_off(self):
+        """Contract 2 allows null benchmark fields for commodity events, so they are checked by default."""
         snap = with_macro({"DCOILWTICO": macro_doc(self.WTI)})
-        self.assertEqual(ev.detect_events(snap, profiles=COMMODITY_PROFILES), [])
+        self.assertEqual([e["ticker"] for e in ev.detect_events(snap, profiles=COMMODITY_PROFILES)], ["DCOILWTICO"])
+        self.assertEqual(ev.detect_events(snap, profiles=COMMODITY_PROFILES, commodities=False), [])
+
+    def test_schema_allows_null_benchmark_fields(self):
+        hints = __import__("typing").get_type_hints(schemas.Event)
+        for k in ("benchmark", "benchmark_pct", "relative_pct"):
+            self.assertIn(type(None), getattr(hints[k], "__args__", ()), k)
 
     def test_wti_drop_is_an_event(self):
         snap = with_macro({"DCOILWTICO": macro_doc(self.WTI)})
@@ -553,6 +559,34 @@ class IntegrationTests(unittest.TestCase):
         _, stats = context.build_context(self.snap, self.events, profile)
         self.assertEqual(stats["events_sent"], [self.e["event_id"]])
 
+    def test_commodity_event_goes_to_readers_with_that_indicator_only(self):
+        from pipeline.brief import context
+        oil = {"event_id": "drop:DCOILWTICO:2026-12-08", "ticker": "DCOILWTICO", "type": "price_decline",
+               "date": "2026-12-08", "close": 75.0, "prev_close": 80.0, "pct_change": -6.25, "benchmark": None,
+               "benchmark_pct": None, "relative_pct": None, "volume_ratio": None, "adjustments": [],
+               "explain_cutoff": "2026-12-08T16:00:00-05:00"}
+        self.snap["manifest"]["fetched_at"] = AS_OF
+        maya = {"profile_id": "m", "universe": {"tickers": ["FAKEA"], "benchmarks": ["ZZBM"],
+                                                "commodities": ["WTI_CRUDE"]}, "indicators": ["DCOILWTICO", "DGS10"]}
+        daniel = {"profile_id": "d", "universe": {"tickers": [], "benchmarks": ["ZZRE"]}, "indicators": ["DGS10"]}
+        self.assertEqual(context.build_context(self.snap, [oil], maya)[1]["events_sent"], [oil["event_id"]])
+        self.assertEqual(context.build_context(self.snap, [oil], daniel)[1]["events_sent"], [])
+
+    def test_verifier_accepts_a_commodity_event_with_null_benchmark(self):
+        oil = {"event_id": "drop:DCOILWTICO:2026-12-08", "ticker": "DCOILWTICO", "type": "price_decline",
+               "date": "2026-12-08", "close": 75.0, "prev_close": 80.0, "pct_change": -6.25, "benchmark": None,
+               "benchmark_pct": None, "relative_pct": None, "volume_ratio": None, "adjustments": [],
+               "explain_cutoff": "2026-12-08T16:00:00-05:00"}
+        item = {"event_id": oil["event_id"],
+                "facts": [{"text": "WTI fell 6.25%.", "source_ids": [oil["event_id"]],
+                           "figures": [{"label": "change", "value": -6.25, "unit": "%",
+                                        "source_id": oil["event_id"], "field": "pct_change"}]}],
+                "interpretation": None}
+        for check in (checks.check_numbers, checks.check_sources):
+            r = check(item, self.snap, [oil])
+            self.assertTrue(r["passed"], r["detail"])
+        self.assertTrue(checks.check_timeline(item, self.snap, [oil])["passed"])
+
 
 class CliTests(unittest.TestCase):
     def test_cli_reads_a_snapshot_folder_and_writes_json(self):
@@ -573,6 +607,15 @@ class CliTests(unittest.TestCase):
                 rc = ev.main(["--date", "2026-12-10", "--root", tmp, "--universe", str(prof), "--out", str(out)])
             self.assertEqual(rc, 0)
             self.assertEqual([e["ticker"] for e in json.loads(out.read_text())], ["FAKEA"])
+
+    def test_commodity_flags(self):
+        """Commodities are on by default; --no-commodities turns them off; the old --commodities still works."""
+        for argv, want in ((["--date", "x"], True), (["--date", "x", "--no-commodities"], False),
+                           (["--date", "x", "--commodities"], True)):
+            with mock.patch.object(ev, "scan", return_value=([], [])) as scan, \
+                 mock.patch("pipeline.fetch.snapshot.load_snapshot", return_value={}), mock.patch("sys.stdout"):
+                ev.main(argv)
+            self.assertEqual(scan.call_args.kwargs["commodities"], want, argv)
 
 
 if __name__ == "__main__":
