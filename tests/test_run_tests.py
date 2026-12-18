@@ -198,7 +198,14 @@ class ScoringTests(unittest.TestCase):
 
     # ---- statuses other than pass/fail
     def test_pending_top3_key_is_no_key_not_pass(self):
-        self.assertEqual(self.score("T01")["result"], rt.NO_KEY)
+        # A synthetic pending assertion, not tied to any real case's current answer-key status (T01-T04 were
+        # genuinely filled in 2026-12-18; this test only checks the scorer's own handling of `status: pending`).
+        write_run(self.root, "maya_oil_gas", good_maya())
+        case = {"id": "T_SYNTH_PENDING", "title": "synthetic", "tests": "", "designed_to_fail": False, "kind": "run"}
+        a = {"type": "top3_overlap", "ids": [], "min_overlap": 2, "status": "pending",
+             "_snapshot": DATE, "_profile": "maya_oil_gas", "_file": "test"}
+        row = rt.score_case(case, [a], self.root, self.keys, {}, {DATE: SOURCES})
+        self.assertEqual(row["result"], rt.NO_KEY)
 
     def test_no_commodity_event_is_not_applicable(self):
         self.assertEqual(self.score("T11")["result"], rt.NA)

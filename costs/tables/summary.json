@@ -1,32 +1,157 @@
 {
-  "by_backend_model": [],
-  "cost_per_brief_default": null,
-  "cost_per_correct": [],
+  "by_backend_model": [
+    {
+      "backend": "claude_code",
+      "cost_sources": [
+        "claude_code_list_price_estimate"
+      ],
+      "dates": [
+        "2026-12-10",
+        "2026-12-11"
+      ],
+      "list_usd": {
+        "max": 0.8026414000000001,
+        "mean": 0.4886425714285715,
+        "min": 0.22197139999999999
+      },
+      "logged_runs": 7,
+      "logged_usd": {
+        "max": 1.0965364,
+        "mean": 0.6667671428571429,
+        "min": 0.3010004
+      },
+      "logged_vs_list_apart": 7,
+      "long_prompt_runs": 0,
+      "model": "claude-opus-5-5",
+      "output_tokens": {
+        "max": 15627,
+        "mean": 9578.42857142857,
+        "min": 4499
+      },
+      "profiles": [
+        "daniel_cre_credit",
+        "maya_oil_gas"
+      ],
+      "prompt_tokens": {
+        "max": 99309,
+        "mean": 60335.42857142857,
+        "min": 27687
+      },
+      "prompt_version": "v1",
+      "runs": 7,
+      "unpriced_runs": 0
+    },
+    {
+      "backend": "claude_code",
+      "cost_sources": [
+        "claude_code_list_price_estimate"
+      ],
+      "dates": [
+        "2026-12-10",
+        "2026-12-11"
+      ],
+      "list_usd": {
+        "max": 0.8006336,
+        "mean": 0.48628647999999997,
+        "min": 0.2296636
+      },
+      "logged_runs": 5,
+      "logged_usd": {
+        "max": 1.0945226,
+        "mean": 0.65702368,
+        "min": 0.3086986
+      },
+      "logged_vs_list_apart": 5,
+      "long_prompt_runs": 0,
+      "model": "claude-opus-5-5",
+      "output_tokens": {
+        "max": 15526,
+        "mean": 10074.2,
+        "min": 4882
+      },
+      "profiles": [
+        "daniel_cre_credit",
+        "maya_oil_gas"
+      ],
+      "prompt_tokens": {
+        "max": 99418,
+        "mean": 58076.8,
+        "min": 27800
+      },
+      "prompt_version": "v2",
+      "runs": 5,
+      "unpriced_runs": 0
+    }
+  ],
+  "cost_per_brief_default": 0.4876608666666667,
+  "cost_per_correct": [
+    {
+      "backend": "claude_code",
+      "cases": 22,
+      "cost_basis": "list price",
+      "cost_usd": 2.2931686,
+      "failed": 6,
+      "file": "tests/results/2026-12-18_1452_baseline.json",
+      "label": "baseline",
+      "mode": "ran the pipeline",
+      "model": "claude-opus-5-5",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "pass_rate": 0.7,
+      "passed": 14,
+      "per_correct": 0.16379775714285713,
+      "prompt_version": "v1",
+      "runs": 5,
+      "unscored": 2
+    },
+    {
+      "backend": "claude_code",
+      "cases": 22,
+      "cost_basis": "list price",
+      "cost_usd": 2.4314324,
+      "failed": 5,
+      "file": "tests/results/2026-12-18_1459_after.json",
+      "label": "after",
+      "mode": "ran the pipeline",
+      "model": "claude-opus-5-5",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "pass_rate": 0.75,
+      "passed": 15,
+      "per_correct": 0.1620954933333333,
+      "prompt_version": "v2",
+      "runs": 5,
+      "unscored": 2
+    }
+  ],
   "default_model": "claude-opus-5-5",
   "inputs": {
     "cache_write_ttl_assumed": "5m",
-    "log_problems": [
-      "runs.jsonl does not exist yet"
-    ],
+    "log_problems": [],
     "pricing_checked_on": "2026-12-14",
-    "results_files": [],
-    "runs": 0
+    "results_files": [
+      "tests/results/2026-12-18_1452_baseline.json",
+      "tests/results/2026-12-18_1459_after.json"
+    ],
+    "runs": 12
   },
   "launch_bill": [
     {
-      "api_plus_data_usd": null,
-      "api_usd": null,
+      "api_plus_data_usd": 21.457078133333333,
+      "api_usd": 21.457078133333333,
       "briefs_per_month": 44,
       "data_note": "free tiers: Alpha Vantage, EDGAR, FRED",
       "data_usd": 0.0,
       "hosting_note": "Streamlit Community Cloud, free",
       "hosting_usd": 0.0,
       "plan": "Class launch",
-      "total_usd": null
+      "total_usd": 21.457078133333333
     },
     {
-      "api_plus_data_usd": null,
-      "api_usd": null,
+      "api_plus_data_usd": 4926.598666666667,
+      "api_usd": 4876.608666666667,
       "briefs_per_month": 10000,
       "data_note": "Alpha Vantage cheapest premium plan; EDGAR, FRED free",
       "data_usd": 49.99,
@@ -38,18 +163,18 @@
   ],
   "model_choice": [
     {
-      "cases": 0,
-      "cost_basis": "\u2013",
-      "cost_per_brief": null,
-      "cost_per_correct": null,
-      "failed": 0,
+      "cases": 22,
+      "cost_basis": "list price",
+      "cost_per_brief": 0.4876608666666667,
+      "cost_per_correct": 0.1620954933333333,
+      "failed": 5,
       "model": "claude-opus-5-5",
-      "pass_rate": null,
-      "passed": 0,
-      "prompt_version": null,
-      "runs_logged": 0,
-      "suite_cost": null,
-      "test_run": null
+      "pass_rate": 0.75,
+      "passed": 15,
+      "prompt_version": "v2",
+      "runs_logged": 12,
+      "suite_cost": 2.4314324,
+      "test_run": "tests/results/2026-12-18_1459_after.json"
     },
     {
       "cases": 0,
@@ -83,11 +208,11 @@
   "scale": [
     {
       "briefs_per_month": 100,
-      "usd_per_month": null
+      "usd_per_month": 48.766086666666666
     },
     {
       "briefs_per_month": 10000,
-      "usd_per_month": null
+      "usd_per_month": 4876.608666666667
     }
   ],
   "today_range": [
@@ -109,10 +234,10 @@
     }
   ],
   "vs_today": {
-    "ai_share_of_today_labor": null,
-    "ai_usd_per_month": null,
-    "ai_usd_per_morning": null,
-    "breakeven_minutes_saved_per_morning": null,
+    "ai_share_of_today_labor": 0.005418454074074075,
+    "ai_usd_per_month": 10.728539066666666,
+    "ai_usd_per_morning": 0.4876608666666667,
+    "breakeven_minutes_saved_per_morning": 0.24383043333333335,
     "labor_usd_per_month": 1980.0,
     "labor_usd_per_morning": 90.0,
     "terminal_usd_per_month": 2500,
