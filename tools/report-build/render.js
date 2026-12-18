@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const REPORT_DIR = path.join(ROOT, 'report');
+const REPO_URL = 'https://github.com/Fama-french/mgt633-morning-brief';
 
 const SECTIONS = [
   '01-user-and-job.md',
@@ -48,6 +49,12 @@ function main() {
     if (file !== 'appendix.md') totalWords += countWords(md);
     let html = marked.parse(md);
     html = stripOwnerNote(html);
+    // Evidence links: point at the repo on GitHub, never at a local file:// path (which would leak the
+    // builder's folder and break for the reader). Images (src=) stay local so they are embedded.
+    html = html.replace(/href="(?![a-z]+:|#)([^"]+)"/gi, (m, rel) => {
+      const repoPath = path.posix.normalize(path.posix.join('report', rel)).replace(/^\.\//, '');
+      return `href="${REPO_URL}/blob/main/${repoPath}"`;
+    });
     const sectionClass = file === 'appendix.md' ? 'section appendix' : 'section';
     bodyHtml += `<section class="${sectionClass}">${html}</section>\n`;
   }
