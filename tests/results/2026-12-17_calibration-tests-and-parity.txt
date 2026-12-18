@@ -1,0 +1,23 @@
+# Issue #1 calibration: unit tests and parity with the Issue #8 detector, 2026-12-17 18:43 EST
+# Inputs: data/cache (48/48 Alpha Vantage items cached on 2026-12-14; no request made for this check). Base: origin/main b7cd6db
+
+$ python -m unittest data.calibration.test_calibration -v
+test_daily_budget_is_enforced (data.calibration.test_calibration.FetchSafetyTests.test_daily_budget_is_enforced) ... ok
+test_data_is_cached_without_key_and_not_refetched (data.calibration.test_calibration.FetchSafetyTests.test_data_is_cached_without_key_and_not_refetched) ... ok
+test_network_error_message_has_no_url (data.calibration.test_calibration.FetchSafetyTests.test_network_error_message_has_no_url) ... ok
+test_rate_limit_message_is_not_cached_and_key_never_leaks (data.calibration.test_calibration.FetchSafetyTests.test_rate_limit_message_is_not_cached_and_key_never_leaks) ... ok
+test_absolute_and_relative_counts (data.calibration.test_calibration.GridTests.test_absolute_and_relative_counts) ... ok
+test_same_day_release_is_not_counted_as_available_that_morning (data.calibration.test_calibration.LagTests.test_same_day_release_is_not_counted_as_available_that_morning) ... ok
+test_missing_adjustment_data_is_reported_not_hidden (data.calibration.test_calibration.MoveTests.test_missing_adjustment_data_is_reported_not_hidden) ... ok
+test_split_and_dividend_adjustments (data.calibration.test_calibration.MoveTests.test_split_and_dividend_adjustments) ... ok
+test_unexpected_format_fails_loudly (data.calibration.test_calibration.MoveTests.test_unexpected_format_fails_loudly) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.009s
+
+OK
+
+$ python -m data.calibration.check_parity
+daily moves: 2250 ticker-days, 0 differences (pct and adjustment labels)
+maya_oil_gas: 31 threshold pairs over 97 days (2026-07-24..2026-12-09): 0 count differences []
+daniel_cre_credit: 31 threshold pairs over 97 days (2026-07-24..2026-12-09): 0 count differences []
