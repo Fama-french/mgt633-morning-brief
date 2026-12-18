@@ -8,7 +8,7 @@ the code does, before the AI sees anything.
 python -m pipeline.detect.events --date 2026-12-10                 # thresholds from profiles/*.yaml
 python -m pipeline.detect.events --date 2026-12-10 --daily-drop-pct -6 --relative-pct -4   # override (what-if)
 python -m pipeline.detect.events --date 2026-12-10 --backtest      # events per threshold, last 60 trading days (D6)
-python -m pipeline.detect.events --date 2026-12-10 --commodities   # + WTI / Brent / Henry Hub (pending, see below)
+python -m pipeline.detect.events --date 2026-12-10 --no-commodities   # stocks only (commodities are on by default)
 python -m unittest pipeline.detect.test_events -v                  # offline, fictional tickers, hand-made series
 ```
 `run_morning` calls `detect_events(snapshot)` and writes `runs/<date>/events.json`. The CLI prints the same events plus
@@ -36,7 +36,7 @@ python -m pipeline.detect.events --date 2026-12-10 --root data/cache/preliminary
 | `explain_cutoff` | 16:00 ET on the event date, with the right offset (−05:00 in winter, −04:00 in summer). |
 | Missing data | A ticker without corporate actions (its own or its benchmark's) is **skipped with a note**: an unrecorded split would look like a crash. `--allow-unadjusted` lifts this for preliminary snapshots only. |
 
-## Commodities (WTI, Brent, Henry Hub): built, off by default
+## Commodities (WTI, Brent, Henry Hub): on by default
 
 Same rule on FRED's latest observation known at `as_of` vs the previous one: `pct_change <= commodity_drop_pct`
 (optional key in a profile's `thresholds:`, default −5.0). FRED's missing values (`.`) are skipped.
@@ -44,8 +44,10 @@ Same rule on FRED's latest observation known at `as_of` vs the previous one: `pc
   in the draft universe, so a commodity event called `drop:WTI:...` would collide with it. The `macro:<series>`
   document holds the same values, so the brief can cite them.
 - A series is checked if a profile lists it in `indicators` (Maya does, Daniel doesn't).
-- There is no benchmark, so `benchmark`, `benchmark_pct` and `relative_pct` are `null`. Contract 2 types them as
-  non-null, so commodity events stay **off** (`commodities=False`) until that Contract change is approved.
+- There is no benchmark, so `benchmark`, `benchmark_pct` and `relative_pct` are `null` (Contract 2, agreed 12-17).
+  `pipeline/brief/context.py` sends a commodity event to every reader whose `indicators` list the series.
+- With the FRED `day_before` rule, the newest value known at 06:00 is usually two or more days old (FRED publishes
+  these series with a lag; see `data/calibration/data_quality.md`), so a commodity event is often about an older day.
 
 ## Backtest (threshold proposal, D6)
 
@@ -60,11 +62,5 @@ are identical.
 
 ## Open items (team)
 
-- **D6 thresholds are not signed.** The profiles still hold the placeholders −5.0 / −3.0, with no `commodity_drop_pct`.
-  Changing them is a profile edit, with no code change.
-- **Commodity events need a Contract 2 change** (null benchmark fields). `context.py` would also need to match a
-  commodity event's series id against the reader's `indicators`. Today it matches only tickers, benchmarks and
-  commodity names.
-- **Planted traps (cases 6 and 10):** a planted ticker is in no profile, so it has no benchmark or threshold and is
-  listed in the notes rather than checked. `context.py` also only sends a reader events and documents for that reader's
-  tickers. The team has to decide how a planted ticker is assigned to a reader (a profile change, not made here).
+- **Planted traps:** assigned to Maya through `universe.test_tickers` (#47), so they get her benchmark and thresholds.
+- **D6 thresholds:** proposed in Issue #1 (Maya −5/−3, Daniel −3/−2, commodities −5%); profiles change only after sign-off.

@@ -24,11 +24,11 @@ class Event(TypedDict):
     type: Literal["price_decline"]
     date: str
     close: float
-    prev_close: float
+    prev_close: float              # split-adjusted previous close, so close / prev_close - 1 = pct_change
     pct_change: float
-    benchmark: str
-    benchmark_pct: float
-    relative_pct: float
+    benchmark: str | None          # None for commodity events (ticker = FRED series id): no benchmark
+    benchmark_pct: float | None
+    relative_pct: float | None
     volume_ratio: float | None
     adjustments: list[str]         # e.g. ["ex_dividend"]; split-only moves are not emitted at all
     explain_cutoff: str            # latest published_at allowed to EXPLAIN this event

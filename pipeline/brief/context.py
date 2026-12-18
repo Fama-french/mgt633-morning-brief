@@ -113,7 +113,9 @@ def build_context(snapshot: dict, events: list[dict], profile: dict) -> tuple[st
     as_of = snapshot["manifest"]["as_of"]
     universe = reader_universe(profile)
     sources, stats = select_sources(snapshot, profile)
-    reader_events = [e for e in events if e["ticker"] in universe]
+    # Stock events by ticker; commodity events (Contract 2: ticker = FRED series id) by the reader's indicators.
+    indicators = set(profile.get("indicators") or [])
+    reader_events = [e for e in events if e["ticker"] in universe or e["ticker"] in indicators]
     stats["events_sent"] = [e["event_id"] for e in reader_events]
 
     shown_profile = profile_for_writer(profile)
