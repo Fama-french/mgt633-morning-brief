@@ -1,9 +1,9 @@
 # video/ — ≤ 5 minutes, screen recording with voice
 
-**Status: final.** [`Morning_Brief_Demo.mp4`](Morning_Brief_Demo.mp4) (4:38, 1920×1080) is done. It was produced
-end to end with one synthesized narrator (macOS `say`, not any teammate's voice and not a clone of a real
-person) reading a single script that covers every planned segment below, built from real evidence files —
-not the originally planned plan of each person recording their own part. See
+**Status: final.** [`Morning_Brief_Demo.mp4`](Morning_Brief_Demo.mp4) (4:43, 1920×1080) is done. It was produced
+end to end with one synthesized narrator (macOS `say`, voice Ava — Enhanced quality; not any teammate's voice
+and not a clone of a real person) reading a single script that covers every planned segment below, built from
+real evidence files — not the originally planned plan of each person recording their own part. See
 [`production/`](production/) for the scripts that built it (`script.py` has the final narration text,
 sourced per line; `capture_demo.js` drives the real app recording; `assemble_video.py` does the edit).
 [`script.md`](script.md) below is kept as the original planning record signed by the team.

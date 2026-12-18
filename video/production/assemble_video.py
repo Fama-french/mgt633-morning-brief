@@ -21,6 +21,7 @@ W, H, FPS = 1920, 1080, 30
 
 manifest = json.loads((HERE / "voiceover_manifest.json").read_text())
 durations = {s["id"]: s["duration_s"] for s in manifest["scenes"]}
+marks = json.loads((HERE / "captures" / "marks.json").read_text())
 from script import SCENES
 texts = {s["id"]: s["text"] for s in SCENES}
 
@@ -71,7 +72,7 @@ def mux(video, audio, out):
 # ---- Scene 1: The problem — cover card, then real app load, held ----
 d = durations["01_problem"]
 image_clip(ASSETS / "s_cover.png", 4.0, WORK / "s1_a.mp4")
-video_subclip(2.72, 5.72, WORK / "s1_b.mp4", hold_to=d - 4.0)
+video_subclip(marks["app_loaded"], marks["daniel_default_seen"], WORK / "s1_b.mp4", hold_to=d - 4.0)
 concat_videos([WORK / "s1_a.mp4", WORK / "s1_b.mp4"], WORK / "s1_video.mp4")
 
 # ---- Scene 2: How it works — pipeline diagram, static ----
@@ -81,9 +82,9 @@ image_clip(ASSETS / "s_pipeline.png", d, WORK / "s2_video.mp4")
 # ---- Scene 3: The signature moment — Maya, the real switch, Daniel ----
 d = durations["03_signature_moment"]
 maya_hold, transition_hold, daniel_hold = 27.0, 10.0, d - 27.0 - 10.0
-video_subclip(8.28, 10.29, WORK / "s3_a.mp4", hold_to=maya_hold, hold="end")
-video_subclip(10.29, 13.12, WORK / "s3_b.mp4", hold_to=transition_hold, hold="end")
-video_subclip(13.12, 15.13, WORK / "s3_c.mp4", hold_to=daniel_hold, hold="end")
+video_subclip(marks["maya_switched"], marks["maya_sources_visible"], WORK / "s3_a.mp4", hold_to=maya_hold, hold="end")
+video_subclip(marks["maya_sources_visible"], marks["daniel_switched_back"], WORK / "s3_b.mp4", hold_to=transition_hold, hold="end")
+video_subclip(marks["daniel_switched_back"], marks["daniel_top_story_visible"], WORK / "s3_c.mp4", hold_to=daniel_hold, hold="end")
 concat_videos([WORK / "s3_a.mp4", WORK / "s3_b.mp4", WORK / "s3_c.mp4"], WORK / "s3_video.mp4")
 
 # ---- Scene 4: Trust and safety — explainer card, then real review queue ----
@@ -91,7 +92,7 @@ d = durations["04_trust_and_safety"]
 card_hold = 20.0
 video_hold = d - card_hold
 image_clip(ASSETS / "s_defense.png", card_hold, WORK / "s4_a.mp4")
-video_subclip(16.95, 20.04, WORK / "s4_b.mp4", hold_to=video_hold, hold="end")
+video_subclip(marks["review_queue_start"], marks["review_detail_visible"], WORK / "s4_b.mp4", hold_to=video_hold, hold="end")
 concat_videos([WORK / "s4_a.mp4", WORK / "s4_b.mp4"], WORK / "s4_video.mp4")
 
 # ---- Scene 5: A real failure, measured — before/after card, static ----
@@ -106,8 +107,8 @@ image_clip(ASSETS / "s_economics.png", d, WORK / "s6_video.mp4")
 d = durations["07_limits_and_conclusion"]
 profile_hold, bts_hold = 8.0, 10.0
 outro_hold = d - profile_hold - bts_hold - 0.0
-video_subclip(22.58, 22.78, WORK / "s7_a.mp4", hold_to=profile_hold, hold="end")  # near-static hold on My Profile
-video_subclip(22.58, 25.62, WORK / "s7_b.mp4", hold_to=bts_hold, hold="end")
+video_subclip(marks["profile_visible"], marks["profile_visible"] + 0.2, WORK / "s7_a.mp4", hold_to=profile_hold, hold="end")  # near-static hold on My Profile
+video_subclip(marks["profile_visible"], marks["behind_scenes_visible"], WORK / "s7_b.mp4", hold_to=bts_hold, hold="end")
 image_clip(ASSETS / "s_outro.png", outro_hold, WORK / "s7_c.mp4")
 concat_videos([WORK / "s7_a.mp4", WORK / "s7_b.mp4", WORK / "s7_c.mp4"], WORK / "s7_video.mp4")
 
