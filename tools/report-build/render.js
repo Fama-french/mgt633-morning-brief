@@ -63,11 +63,14 @@ function main() {
     line-height: 1.55;
   }
   .cover {
-    height: 100vh;
+    /* Fixed physical height, not 100vh: in Chromium's print-to-PDF, vh units resolve against the
+       live viewport, not the @page content box, which left a near-blank page 2 after this cover. */
+    height: 9.2in;
     display: flex;
     flex-direction: column;
     justify-content: center;
     page-break-after: always;
+    overflow: hidden;
   }
   .cover .wordmark {
     font-family: Georgia, 'Times New Roman', serif;
