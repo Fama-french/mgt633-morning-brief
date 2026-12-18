@@ -13,6 +13,25 @@
 2. **Behind the scenes**: exact prompt sent, model, tokens in/out, cost, check report.
 3. **My profile**: edit tickers, priorities and thresholds; saves YAML to `profiles/`.
 
+## Visual identity (2026-12-18 redesign)
+Institutional-research look: warm off-white canvas (`#F7F8FA`), navy type (`#142338`), an editorial
+serif (Georgia) for the wordmark/headlines paired with system sans for body text, forest green for
+verified facts, amber for AI interpretation and demo banners, burgundy for flagged discrepancies.
+Theme lives in `.streamlit/config.toml`; the rest is CSS injected once at the top of `app.py`.
+
+- **Header**: "Morning Brief" wordmark + a big `st.segmented_control` to switch analysts (Maya/Daniel
+  shown by name and beat, never the raw `profile_id`) — this is the core personalization demo moment.
+- **Sources**: resolved to the document's real `title`, with the raw `source_id` + publish date only in
+  the hover tooltip. `price:`/`drop:` ids (no document) get a plain, non-link label — never a fake URL.
+- **Needs review**: shows a green/red checklist per rule (numbers/sources/timeline/advice/injection).
+  A failed `advice` or `injection` check (non-overridable) disables the Approve button outright. The
+  video's number-checker demo (`runs/defense-demo/*/defense_log.json`, if present for that run) renders
+  as an explicit Reported value / Source value / Reason panel, captioned as a deliberate demonstration.
+- **Demo-mode labeling**: a `verified.json` `_note` field (hand-made fixtures) or a sibling
+  `defense_log.json` renders an amber banner so sample/safety-demo data is never mistaken for a real run.
+- QA: `video/production/screenshot.js` (Playwright + Node, `npm install` in that folder first) captures
+  every page at 1440×900 / 1920×1080 / 1280×720 into `app/screenshots/` for design review.
+
 ## Design notes
 - Facts and interpretation must *look* different (e.g., interpretation in an outlined box labeled "Interpretation, not fact").
 - A small footer on every brief: "Not investment advice. Decisions stay with the analyst."
